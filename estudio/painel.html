@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oficina · Estúdio</title><meta name="color-scheme" content="dark">
+<style>
+:root{color-scheme:dark;--ink:#fcf8ef;--mut:#bec1cc;--dim:#999fad;--gold:#ffcf91;--mint:#91e8cb;--bg:#0b0e15;--edge:#ffffff22;--deep:#141922;--sky:#a6d0ff;--radius:21px;--pad:clamp(18px,1.65vw,29px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--bg);scrollbar-gutter:stable;scroll-padding-top:20px}
+body{margin:0;font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);overflow-wrap:anywhere}
+button,a,input,textarea{font:inherit;color:inherit}
+button,.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--edge);border-radius:12px;padding:10px 14px;cursor:pointer;background:#ffffff08;font-size:14px;font-weight:550;line-height:1.25;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s,transform .18s}
+button:hover:not(:disabled),.btn:hover{background:#ffffff17}
+button:active:not(:disabled){transform:scale(.978)}
+button:disabled{cursor:not-allowed;opacity:.43}
+button svg,.btn svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.rail{width:min(92%,1610px);margin:auto}.spread,.flex,nav,.bottom{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.spread,.bottom{justify-content:space-between}.flex{gap:8px}
+h1,h2,h3,p,pre{margin:0}h1,h2,h3{line-height:1.08;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(43px,4.4vw,76px);letter-spacing:-.056em;line-height:1.02}
+h2{font-size:clamp(22px,1.72vw,31px);font-weight:570}
+h3{font-size:18px;font-weight:550;letter-spacing:-.026em}
+p{color:var(--mut);margin-top:9px;line-height:1.45}
+small,.small{font-size:13px;color:var(--mut);line-height:1.44}
+.eyebrow,.mini,.clock{font:500 11px/1.45 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.mini{font-size:10.5px;color:var(--mut);letter-spacing:.075em}.clock{font-size:11px;color:var(--dim);letter-spacing:0;white-space:nowrap}
+.plain{background:none;border-color:transparent;padding:9px;color:var(--mut)}.glass{background:#090d18a8;backdrop-filter:blur(22px);border-color:#ffffff30}
+.warm,.ivory{padding:12px 17px;border-color:#ffffff35;color:#1c1917;background:var(--gold);font-weight:610;box-shadow:inset 0 1px 0 #fff5,0 3px 14px #08050330}
+.ivory{background:var(--ink)}
+.warm:hover:not(:disabled),.ivory:hover:not(:disabled){background:#ffdfb1;box-shadow:0 0 20px #ffb04c25}
+.danger{color:#ffb49d;border-color:#ffb49d55}
+header{position:absolute;z-index:7;left:0;right:0;top:0;padding:21px 0}
+header.spread{display:grid;grid-template-columns:1fr auto 1fr}
+.brand{letter-spacing:-.06em;font-weight:600;font-size:24px;color:white;padding:4px 3px 4px 0;border:0;background:none;text-shadow:0 2px 14px #000}
+.brand svg{height:33px;width:39px;color:var(--gold)}.chev{font-size:16px;color:#fff9;transform:translateY(-3px);font-weight:500;margin-left:2px}
+nav{gap:2px;padding:4px;border-radius:17px;background:#0e111ac4;border:1px solid #ffffff29;backdrop-filter:blur(24px);box-shadow:0 2px 30px #0002}
+nav button{background:none;border:none;border-radius:12px;padding:10px 17px;color:#e1e2e8}nav button[aria-pressed=true],#filters button[aria-pressed=true]{background:#ffffff21;color:white;box-shadow:inset 0 1px 0 #fff1}
+.right{justify-content:flex-end}.plus{font-size:20px;font-weight:400;line-height:.85}
+.signal{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#ececf1;padding:6px 10px;border-radius:20px;background:#0a101980;border:1px solid #ffffff28;backdrop-filter:blur(14px)}
+.signal:before,.led{content:'';display:inline-block;flex:none;width:7px;height:7px;background:var(--light,var(--dim));border-radius:50%;box-shadow:0 0 10px var(--light,#ffffff30)}
+.signal.on{--light:var(--mint)}.signal.off{--light:#ef987f}
+#scene{isolation:isolate;position:relative;min-height:clamp(510px,60svh,820px);display:flex;align-items:flex-end;overflow:hidden;padding:clamp(296px,35svh,520px) 0 0;background:var(--bg);transition:min-height .5s,padding .5s}
+.sky{position:absolute;inset:0;z-index:-3;opacity:0;background-size:cover;background-position:center 49%;transition:opacity .85s ease}
+#scene[data-sky=estudio] #estudio,#scene[data-sky=conselho] #conselho,#scene[data-sky=amanhecer] #amanhecer,#scene[data-sky=reparo] #reparo{opacity:1}
+#scene:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#080b14c2,transparent 32%,#0b0e150c 48%,#0b0e159c 74%,var(--bg) 100%),linear-gradient(40deg,#090d18ab,transparent 50%)}
+.bottom{gap:25px;align-items:flex-end;flex-wrap:nowrap;padding:10px 0 22px;margin:0 auto}
+.caption{min-width:0;flex:1;text-shadow:0 1px 12px #030711bb,0 2px 45px #03071199}
+.caption .eyebrow{margin-bottom:10px;font-weight:610;letter-spacing:.125em}
+.caption p{font-size:clamp(16px,1.38vw,23px);max-width:72ch;line-height:1.33;color:#f2f1f4;margin-top:13px;text-wrap:pretty}
+#actions{justify-content:flex-end}#actions button{padding:15px 22px;font-size:15px;border-radius:50px;backdrop-filter:blur(14px)}
+#actions .glass{background:#101621ba}
+.tags{position:absolute;inset:0;pointer-events:none;z-index:1}
+.tag{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);color:#fff9f4;background:#0c111eca;backdrop-filter:blur(18px);border-radius:40px;box-shadow:0 5px 14px #0005;border:1px solid #ffffff4a;font-size:12px;gap:7px;padding:7px 11px;white-space:nowrap;transition:left .52s,top .52s,background .2s}
+.tag:active:not(:disabled),.tag:hover:not(:disabled){transform:translate(-50%,-50%);background:#0b111f}
+.tag.running,.tag.speaking{border-color:var(--light)}
+.tag.running .led,.tag.speaking .led,.busy .led{animation:glow 2.3s infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 var(--light)}75%,100%{box-shadow:0 0 0 8px transparent}}
+@keyframes rise{from{transform:translateY(6px);opacity:.5}to{transform:none;opacity:1}}
+.appear{animation:rise .42s ease-out}
+#steps{display:flex;gap:7px}#steps button{background:none;border:0;border-radius:0;border-top:2px solid var(--edge);flex:1;justify-content:flex-start;padding:10px 0 5px;color:var(--dim);font-size:12px;gap:7px}
+#steps button.past{color:#e6e4df;border-color:#c5ad8a80}
+#steps button.current{border-color:var(--gold);color:var(--gold);text-shadow:0 0 11px #ffc77433}
+#steps button:not(:disabled):hover{color:var(--ink);border-color:var(--ink)}
+.toolbar{margin:16px 0 19px}.toolbar button{font-size:13px;padding:8px 12px;min-height:36px;border-radius:11px}#missionCount{font-size:11px;opacity:.7}
+.toolbar #focus{padding:8px}#usage{margin-right:10px}.toolbar [aria-pressed=true]{border-color:#ffcf9180;color:var(--gold)}
+#theFloor,.duo{display:grid;gap:16px;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+.surface{padding:var(--pad);border:1px solid var(--edge);border-radius:var(--radius);background:linear-gradient(130deg,#1a202b,#121722 93%);min-width:0}
+#decisionCard{background:linear-gradient(145deg,#24232a,#181b24 72%);border-color:#e7c69942}
+#turns{display:grid;padding-top:5px;max-height:590px;overflow:auto}
+.turn,.record,.timeline,.docrow{display:flex;align-items:flex-start;gap:13px;padding:16px 0;border-bottom:1px solid var(--edge)}
+.turn:last-child,.record:last-child,.timeline:last-child,.docrow:last-child{border:0;padding-bottom:4px}
+.turn>div,.record>div,.docrow>div{min-width:0;flex:1}
+.lens{display:inline-grid;place-items:center;position:relative;width:35px;height:35px;flex:none;border-radius:49% 49% 44% 44%;background:radial-gradient(circle at 26% 18%,#fff8,transparent 30%),linear-gradient(150deg,var(--light) 15%,color-mix(in srgb,var(--light) 70%,black) 70%,#12121e);box-shadow:inset 0 2px 3px #fff6,0 2px 8px #05060dda}
+.lens:before{content:'';width:16px;height:3px;border-radius:6px 6px 0 0;background:var(--light);position:absolute;top:-2px}
+.lens:after{content:'';width:61%;height:61%;border-radius:50%;transform:translateX(9%);background:radial-gradient(circle at 36% 30%,#fcfefa 0 6%,#556180 9%,#0d1425 29%,#080a12 50%,#8d8884 57%,#17181b 64%,#18171c 77%);box-shadow:0 -1px 2px #0007,0 1px 1px #fff4}
+.turn b,.record b{font-weight:570;font-size:15px;line-height:1.28}
+.turn p,.record p{color:#d4d5dc;margin-top:5px;font-size:15px;line-height:1.43;white-space:pre-line}
+.turnHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.turnHead .clock{margin-left:auto}
+.turn .from{font-size:12px;letter-spacing:0;font-weight:470;color:var(--light,var(--gold))}
+.turn .plain,.record .plain{padding:4px 0;margin-top:7px;font-size:12px;color:var(--gold)}
+.floorActions,.voteBox{margin-top:16px}.floorActions{border-top:1px solid var(--edge);padding-top:18px}
+#decisionOptions{display:grid;gap:9px;margin:18px 0 14px}
+.option{display:flex;align-items:center;justify-content:flex-start;background:#10141c66;padding:13px 15px;text-align:left;gap:13px;min-height:67px;border-radius:15px}
+.option>.num{display:grid;place-items:center;flex:none;font-size:13px;width:29px;height:29px;background:#ffffff0d;border-radius:50%;border:1px solid var(--edge);color:var(--gold)}
+.option .txt{line-height:1.35;font-size:15px;font-weight:500}
+.option[aria-pressed=true]{color:var(--ink);border-color:var(--gold);background:#ffcc7212}
+.option[aria-pressed=true] .num{background:var(--gold);color:#111}
+label{display:block;font-size:14px;color:#d6d7df;line-height:1.4}
+textarea{width:100%;resize:vertical;background:#060a12ab;border:1px solid #ffffff35;border-radius:13px;padding:12px 14px;font-size:16px;margin-top:8px;line-height:1.35;color:white;display:block}
+textarea::placeholder{color:#9196a6}.voteBox{margin-top:11px}
+#extras{margin-top:16px}#home>[hidden]+[hidden]+#extras{margin-top:0}
+#frame iframe{width:100%;height:clamp(520px,80vh,1100px);margin-top:18px;border-radius:14px;border:1px solid var(--edge);background:white;display:block}
+.group{border-top:1px solid var(--edge);margin-top:19px;padding-top:17px}
+footer{margin-top:30px;border-top:1px solid var(--edge);padding:20px 0 45px;color:var(--dim);font-size:13px}
+#warning,#offline,#merror{color:#ffcfb8;background:#36201d;border:1px solid #ffb59145;margin-bottom:14px;font-size:14px}
+#offline{position:fixed;z-index:9;top:82px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:16px;width:max-content;max-width:90vw}
+#notice{position:fixed;z-index:11;bottom:22px;left:50%;transform:translateX(-50%);padding:13px 18px;border-radius:14px;color:#111820;background:#fff7e8;box-shadow:0 2px 30px #0007;font-size:14px;width:max-content;max-width:90vw}
+#events{max-height:850px;overflow:auto}#events .record p{font-size:14px}
+#timegrid{padding-top:12px}
+.lane{padding:7px 0;border:0;background:none;display:grid;grid-template-columns:minmax(90px,32%) 1fr 52px;width:100%;text-align:left;font-weight:470;font-size:13px;color:#dedfe6}
+.lane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane i{background:#ffffff0a;border-radius:4px}.lane i:before{content:'';display:block;height:10px;border-radius:4px;background:var(--light);margin-left:var(--a);width:var(--w);min-width:2px}
+.lane .clock{text-align:right}
+.busy{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:15px;color:var(--light,var(--gold))}
+#library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.file,.job{display:block;text-align:left;line-height:1.35;padding:15px;width:100%}
+.file b,.job b{font-size:16px;letter-spacing:-.02em;font-weight:550;display:block;margin:5px 0}
+.file small,.job small{font-size:12px;font-weight:400;color:var(--mut)}
+.job{display:flex;align-items:center;justify-content:flex-start;margin:9px auto;gap:16px}
+.job .miniatura{width:105px;height:72px;object-fit:cover;border-radius:10px}
+.job[aria-pressed=true]{border-color:#ffcf9170}
+#planPanel details{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px}
+summary{font-size:15px;cursor:pointer;color:var(--gold)}details p{white-space:pre-line;font-size:14px}
+dialog{width:min(640px,94vw);max-height:90svh;overflow:auto;border:1px solid #ffffff35;background:linear-gradient(145deg,#232835,#121722 80%);border-radius:26px;padding:clamp(20px,2vw,34px);color:var(--ink);box-shadow:0 14px 96px #02040adb}
+dialog[open]{animation:rise .27s ease-out}dialog::backdrop{background:#050911ad;backdrop-filter:blur(11px)}
+dialog.big{width:min(920px,94vw)}dialog h2{font-size:clamp(26px,2.4vw,39px);margin-bottom:16px}
+.mtop{margin-bottom:12px}#close{font-size:21px;line-height:1;padding:7px 11px;border-radius:50%}
+dialog label,dialog .lineBtns{margin-top:18px}
+dialog pre{font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#04071177;padding:16px;margin-top:15px;border-radius:14px;color:#ede8de}
+dialog p{white-space:pre-wrap}dialog p.em{color:var(--ink);font-size:18px}
+#merror{border-radius:10px;padding:11px;margin:14px 0 0}
+input[type=checkbox]{accent-color:var(--gold);width:17px;height:17px;vertical-align:middle;margin:0 8px 0 0}
+#modal.composing:before{content:'';display:block;position:absolute;inset:0 0 auto;height:210px;background-image:linear-gradient(transparent,#232835 99%),var(--photo);background-size:cover;background-position:center;z-index:-1;border-radius:26px 26px 0 0}
+#modal.composing{isolation:isolate;background:#232835}#modal.composing #close{background:#0d131ec0}#modal.composing .mtop{margin-bottom:102px;text-shadow:0 2px 8px #000}
+body.focus #scene{min-height:calc(100svh - 117px);padding-top:42vh}body.focus .caption p{font-size:clamp(18px,1.65vw,29px)}
+body.focus .caption h1{font-size:clamp(38px,3.25vw,60px)}
+body.compact #scene{min-height:clamp(240px,30svh,355px);padding-top:130px}
+body.compact #title{font-size:clamp(33px,3.5vw,60px)}
+body.compact .sky{background-position:50% 38%;opacity:.29!important}
+body.compact #anchors,body.compact #subtitle,body.compact #scene .sky:not(#estudio){display:none}
+@media(min-width:1700px){#scene{min-height:min(72svh,48vw)}}
+@media(max-width:1120px){header.spread{grid-template-columns:1fr auto auto}.tag{font-size:11px}.wide{display:none}#newMission{height:40px;width:40px}.rail{width:94%}#theFloor,.duo{gap:10px}.caption p{font-size:17px}}
+@media(max-width:920px){#theFloor,.duo{grid-template-columns:minmax(0,1fr)}.bottom{gap:16px;align-items:start;flex-direction:column}#actions button{padding:13px 18px}.caption p{margin-top:8px}#scene{min-height:570px}.tag{padding:6px 9px}#library{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:21px}.brand svg{width:30px}#online{font-size:11px;padding:6px 8px}nav button{font-size:13px;padding:9px 12px}#talk{padding:10px;font-size:13px}#usage{font-size:10px}.media{margin-left:auto}.toolbar{gap:9px}body.compact #actions{display:none}body.compact .bottom{flex-direction:row}}
+@media(max-width:760px){
+ header.spread{grid-template-columns:1fr auto;padding:13px 0;gap:10px}.right{grid-column:2;grid-row:1}nav{grid-column:1/-1;justify-self:center;width:min(440px,100%)}nav button{flex:1}#online{font-size:0;padding:0;border:none;background:none;gap:0;backdrop-filter:none}
+ .rail{width:91%}
+ #scene{min-height:0;padding-top:clamp(318px,88vw,400px)}
+ .sky{inset:88px 0 auto;height:clamp(310px,86vw,435px);background-position:center}
+ .sky:after{content:'';position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 23%,transparent 60%,var(--bg) 100%)}
+ #estudio{background-position:18% 50%}
+ #scene:before{background:linear-gradient(transparent 48%,#0b0e156b 62%,var(--bg) 82%)}
+ .bottom{padding-bottom:18px;gap:14px}h1{font-size:clamp(32px,8.6vw,48px)}
+ .caption .eyebrow{font-size:10px;letter-spacing:.09em;margin-bottom:8px}.caption p{font-size:16px;line-height:1.38;max-width:48ch}
+ #actions{justify-content:flex-start}#actions button{font-size:14px;padding:12px 15px}.tags{inset:108px 0 auto;height:clamp(200px,53vw,300px);display:flex;align-items:end;justify-content:center;gap:6px}
+ .tag,.tag:active:not(:disabled),.tag:hover:not(:disabled){position:static;transform:none;padding:6px 8px;font-size:11px;gap:5px}
+ #steps{gap:5px}#steps button{font-size:11px;letter-spacing:-.01em;justify-content:center}#steps .idx{display:none}
+ #usage{font-size:10px;margin-right:auto}.toolbar{margin:10px 0 14px}.toolbar button{padding:8px 11px;font-size:12px}.leftTools,.media{width:100%;gap:6px}
+ .surface{border-radius:17px}.turn p,.record p{font-size:14px}.turn,.record{gap:10px;padding:14px 0}.lens{height:27px;width:27px}.turnHead{gap:6px}
+ .turn .clock{font-size:10px}.turn .from{font-size:11px}
+ .turnHead b{font-size:14px}#turns{max-height:460px}#theFloor,.duo,.stack{gap:12px}
+ #library{grid-template-columns:1fr}.job .miniatura{width:74px;height:59px}.job{padding:10px;gap:10px}
+ #filters button{padding:8px;font-size:12px}#filters{gap:5px}
+ #frame iframe{height:73svh}.voteBox button{font-size:13px}
+ #offline{top:110px}body.compact #scene{min-height:218px;padding-top:135px}
+ body.focus #scene{padding-top:350px;min-height:calc(100svh - 165px)}body.focus .sky{height:70%;min-height:320px}
+ body.focus .caption p{font-size:17px}.turn .plain,.record .plain{font-size:12px}
+}
+@media(max-width:380px){:root{--pad:14px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}#online{display:none}.tag{padding:6px;font-size:10px;gap:4px}.toolbar button{padding:8px 7px}#actions button{font-size:13px}#steps button{font-size:10px}.right{gap:5px}#usage{font-size:9px}.job .miniatura{width:55px}.turn .clock{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#title.long{font-size:clamp(32px,3.2vw,54px)}
+#subtitle.long{font-size:clamp(16px,1.25vw,21px);line-height:1.43}
+#locked{font-size:14px;color:var(--mut)}
+#theFloor .option:disabled{opacity:.8}
+#desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#desk .branch{display:flex;align-items:stretch;text-align:left;flex-direction:column;justify-content:start;border:1px solid color-mix(in srgb,var(--light) 29%,transparent);min-height:172px}
+.branch .turnHead{gap:9px}.branch .turnHead b{font-size:16px}.branch .clock{margin-top:auto}
+#desk .branch p{font-weight:410;margin:4px 0 8px}.branch .from{font-weight:510;font-size:12px;color:var(--light);margin-left:auto}
+#scene:has(#subtitle.long):before{background:linear-gradient(to bottom,#080b14c2,transparent 31%,#0b0e1529 43%,#0b0e15ae 73%,var(--bg) 100%),linear-gradient(40deg,#090d18ab,transparent 50%)}
+#openQuestion{font-size:15px;color:#e7dbce;margin-top:13px}
+@media(max-width:760px){#desk{grid-template-columns:minmax(0,1fr);gap:10px}#desk .branch{min-height:0}#scene:has(#subtitle.long):before{background:linear-gradient(transparent 40%,#0b0e1588 62%,var(--bg) 84%)}}
+
+
+.sky{background-image:radial-gradient(ellipse 78% 22% at 23% 49%,#efb37199 0%,#e48f5c4f 24%,transparent 77%),radial-gradient(ellipse 80% 40% at 70% 50%,#85516b88,transparent 75%),linear-gradient(180deg,#0b0e15,#20334b 29%,#804755 50%,#132233 54%,#0b0d14 90%)}
+/* Conselho de voz */
+.toolbar #liveVoice{background:linear-gradient(112deg,#193433,#172b31);color:#b8f7df;border-color:#80ebcb66}
+.toolbar #liveVoice:hover{background:#24514e}
+#liveVoice svg,.lvMark svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+body:has(#liveRoom[open]){overflow:hidden}
+#liveRoom{width:min(780px,94vw);max-height:94svh;max-height:94dvh;padding:0;background:#10151e;border-color:#f4ddc23d;overscroll-behavior:contain;--lvPad:clamp(18px,3vw,30px);scrollbar-width:thin}
+#liveRoom::backdrop{backdrop-filter:blur(22px);background:#070b10bd}
+#liveRoom button{min-height:42px;border-radius:40px}
+#liveRoom h2{font-size:clamp(27px,4vw,44px);line-height:1.08;letter-spacing:-.048em;margin:0;text-shadow:0 1px 14px #07101ccc}
+.lvScene{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:space-between;padding:18px var(--lvPad) 0;min-height:clamp(264px,43svh,384px);gap:18px}
+.lvScene:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#080d17c9,transparent 40%,#0a0e1673 62%,#10151e 100%),var(--lvImage,linear-gradient(45deg,#715243,#1a2036));background-position:center 49%;background-size:cover}
+.lvMark{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:520;text-shadow:0 2px 9px #000}
+.lvMark svg{color:var(--mint)}
+#liveRoom .lvTop button{font-size:13px;padding:8px 17px;min-height:38px}
+#liveRoom .lvTop .danger{background:#451a23c7;color:#ffdac8}
+#liveRoom .lvTop .danger:hover{background:#892f36}
+.lvPeople{margin-bottom:16px}
+.lvPeople>span{display:flex;align-items:center;gap:7px;background:#0a111cc4;backdrop-filter:blur(18px);border:1px solid #ffffff36;border-radius:30px;padding:6px 12px;font-size:13px;font-weight:540;line-height:1.4}
+#liveRoom [data-person=ceo],#liveRoom [data-seat=ceo]{--light:var(--gold)}
+#liveRoom [data-person=produto],#liveRoom [data-seat=produto]{--light:var(--mint)}
+#liveRoom [data-person=engenharia],#liveRoom [data-seat=engenharia]{--light:#ffad87}
+#liveRoom .lvOn{color:var(--light);border-color:var(--light);box-shadow:0 0 28px color-mix(in srgb,var(--light) 22%,transparent)}
+.lvOn .led{animation:glow 1.1s infinite}
+.lvSub{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-top:9px;color:var(--gold);font-size:14px}
+#liveTimer{font:13px ui-monospace,Menlo,monospace;color:var(--mut)}
+#liveLobby,.lvConsole{padding:20px var(--lvPad) calc(20px + env(safe-area-inset-bottom))}
+#liveLobby .lvIntro{font-size:clamp(16px,2vw,19px);color:var(--ink);margin:0;max-width:56ch;text-wrap:pretty}
+#liveAccess:empty{display:none}
+#liveAccess{font-size:15px;color:var(--mut)}
+.lvJoinButtons{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+#liveJoin,#liveListen{padding:14px 21px;min-height:48px}
+#liveTerms{margin-top:19px;max-width:70ch;color:#a9b3c2}
+#liveRetry{margin:14px 8px 0 0;border-radius:28px;color:var(--mint);font-size:13px}
+#liveRoom.lvActive[open]{display:flex;flex-direction:column;height:min(865px,94svh);height:min(865px,94dvh)}
+.lvActive .lvScene{min-height:clamp(170px,33svh,286px);padding-bottom:14px;flex:none}
+.lvActive .lvPeople{margin-bottom:10px}
+.lvActive h2{font-size:clamp(24px,3vw,32px)!important}
+#liveLines{min-height:96px;flex:1;overflow:auto;padding:5px var(--lvPad) 0;scrollbar-width:thin;scrollbar-color:#c2bec242 transparent;overscroll-behavior:contain;border-top:1px solid var(--edge)}
+.lvLine{padding:14px 0 11px}
+.lvLine b{color:var(--light);font-size:14px;letter-spacing:.02em;font-weight:540}
+#liveRoom .lvLine p{color:#c9d2dc;font-size:16px;margin:3px 0;line-height:1.42}
+#liveRoom .lvLine:last-child p{font-size:18px;color:var(--ink)}
+#liveRoom .lvAwait{color:#a5adbc;text-align:center;font-size:15px;padding-top:15px}
+.lvConsole{border-top:1px solid var(--edge);background:#111925;box-shadow:0 -6px 24px #10151eb3;flex:none;padding-top:16px}
+.lvBar{display:flex;gap:8px}
+.lvBar+.lvBar{margin-top:11px}
+.lvBar button{flex:1}
+#liveMic[aria-pressed=true]{color:var(--mint);background:#132e2f;border-color:#73bca76e}
+#liveMic[aria-pressed=true]::before{content:'';width:7px;height:7px;display:block;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+#liveAsk{flex:none;font-size:14px;padding:11px 19px}
+#liveText{min-width:0;flex:1;line-height:1.3;padding:10px 16px;background:#0a101d;color:white;font-size:16px;border-radius:30px;border:1px solid #ffffff36}
+#liveText::placeholder{color:var(--dim)}
+.lvHandoff{gap:5px 9px}
+#liveControls:not([hidden])+.lvHandoff:has(button:not([hidden])){margin-top:10px}
+.lvHandoff button{font-size:13px;padding:8px 13px}
+#liveDraft,#liveChoice{color:var(--gold);border-color:#ffcf9138;background:#ffcf910b}
+#liveDraft:hover,#liveChoice:hover{background:#ffcf911c}
+#liveSave{font-size:13px;padding:8px 2px;color:var(--mut);margin-left:auto}
+#liveHint:not(:empty){font-size:12px;margin-top:5px}
+#liveError{color:#ffb592;font-size:15px;margin-bottom:10px}
+#liveResume{margin-bottom:10px}
+@media(max-width:760px){
+ .toolbar #liveVoice,.toolbar #listen{gap:5px;padding:8px}
+ .toolbar .media{gap:5px}
+ .toolbar #usage{font-size:9px;letter-spacing:.01em}
+ .lvMark{font-size:11px}
+ .lvPeople{gap:5px}
+ .lvPeople>span{font-size:12px;gap:6px;padding:6px 9px}
+ #liveRoom{--lvPad:18px}
+ .lvJoinButtons{gap:7px;flex-wrap:nowrap}
+ #liveJoin,#liveListen{padding:14px;font-size:14px}
+ #liveJoin{flex:1}
+ #liveRoom.lvActive[open]{height:100svh;height:100dvh;max-height:100dvh;max-width:100vw;width:100vw;border:none;border-radius:0;margin:0}
+ .lvScene{padding-top:calc(12px + env(safe-area-inset-top));min-height:clamp(240px,35svh,340px)}
+ .lvActive .lvScene{min-height:clamp(160px,29svh,280px)}
+ #liveRoom .lvLine:last-child p{font-size:17px}
+ .lvConsole{padding-top:13px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ .lvHandoff{gap:2px 6px}
+ .lvHandoff button{font-size:12px;padding:7px 10px}
+ #liveSave{font-size:12px}
+ #liveAsk{padding-inline:13px}
+}
+@media(max-width:374px){
+ #liveRoom{--lvPad:13px}
+ .toolbar #usage{width:100%;text-align:right}
+ .toolbar .media{justify-content:flex-end}
+ #liveJoin,#liveListen{font-size:13px;padding:13px 11px}
+ .lvPeople>span{font-size:11px;padding:5px 7px}
+ .lvMark{font-size:10px}
+ #liveRoom .lvTop button{padding:6px 13px}
+}
+@media(max-height:625px){
+ .lvScene,.lvActive .lvScene{gap:7px;min-height:140px}
+ .lvPeople,.lvActive .lvPeople{margin-bottom:0}
+ .lvActive h2{display:none}
+ .lvActive .lvScene{min-height:120px}
+}
+.lvMode{align-self:center;display:flex;gap:2px;flex:none;width:min(345px,88%);background:#080c14;border:1px solid #ffffff26;padding:3px;border-radius:32px;margin:17px auto 0}
+#liveRoom .lvMode button{font-size:14px;min-height:36px;color:#cdd0d9;flex:1;background:none;border:none;padding:8px 10px}
+#liveRoom .lvMode button:hover{background:#ffffff0f}
+#liveRoom .lvMode button[aria-pressed=true]{background:#2b3643;color:var(--ink);box-shadow:inset 0 1px 0 #ffffff25}
+#liveRoom .lvMode button[data-mode=live][aria-pressed=true]{background:#193c38;color:#abf2dd}
+.lvActive .lvMode{margin:0 auto 12px}
+#livePolicy{font-size:12px;line-height:1.34;color:#a8b3c3;margin-top:8px}
+#livePolicy:not([hidden])+#liveHint{margin-top:3px}
+#liveSpeak{color:var(--mint)}
+#liveLines{scrollbar-gutter:stable}
+@media(max-width:760px){.lvMode{margin-top:13px} .lvActive .lvMode{margin:0 auto 10px}.lvActive .lvScene{min-height:clamp(150px,26svh,255px)}}
+@media(max-height:625px){.lvActive .lvScene{min-height:118px}.lvActive .lvMode{margin:0 auto 4px}#liveRoom .lvMode button{min-height:30px;padding-block:6px}}
+
+#estudio{background-image:radial-gradient(ellipse 48% 62% at 72% 43%,#926949,transparent 85%),radial-gradient(ellipse 32% 60% at 35% 41%,#256773,transparent 88%),linear-gradient(158deg,#0d2234,#253645 65%,#0b1825)}
+#amanhecer{background-image:radial-gradient(ellipse at 56% 29%,#eac693,#347777 49%,#071b26 85%)}
+#conselho{background-image:radial-gradient(ellipse at 54% 35%,#4b7186,#182633 60%,#0b1320)}
+#reparo{background-image:radial-gradient(ellipse at 62% 29%,#a0543a,#382a36 60%,#151720)}
+</style></head>
+<body>
+<header class="rail spread">
+ <div class="flex"><button id="switch" aria-label="Trocar de missão" class="brand"><svg viewBox="0 0 40 33" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.1"><ellipse cx="20" cy="16" rx="18" ry="6.5" transform="rotate(-26 20 16)"/><ellipse cx="20" cy="16" rx="18" ry="6.5" transform="rotate(26 20 16)"/><circle cx="20" cy="16" r="3" fill="currentColor"/></svg>Oficina <span class="chev">⌄</span></button><span id="online" class="signal">Conectando</span></div>
+ <nav><button data-tab="home" aria-pressed="true">Estúdio</button><button data-tab="work">Equipe</button><button data-tab="files">Arquivo</button></nav>
+ <div class="flex right"><button id="newMission" class="glass" aria-label="Nova missão"><span class="plus">+</span><span class="wide"> Nova missão</span></button><button id="talk" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>Dar direção</button></div>
+</header>
+<div id="offline" role="alert" hidden>Conexão interrompida. Últimos dados recebidos <span id="seen"></span>. Reconectando…</div>
+<main>
+<section id="scene" data-sky="estudio">
+ <div class="sky" id="estudio"></div><div class="sky" id="conselho"></div><div class="sky" id="amanhecer"></div><div class="sky" id="reparo"></div>
+ <div id="anchors" class="tags"></div>
+ <div class="rail bottom"><div class="caption">
+  <div class="eyebrow" id="label">Estúdio · Neste Mac</div><h1 id="title">Abrindo a Oficina…</h1>
+  <p id="subtitle" aria-live="polite"></p>
+ </div><div id="actions" class="flex"></div></div>
+</section>
+<div class="rail" id="dashboard" hidden>
+ <div id="steps"></div>
+ <div class="spread toolbar">
+   <div class="flex leftTools">
+   <button id="missions"><span>Missões</span><span id="missionCount"></span></button>
+   <button id="recap">O que perdi?</button>
+   <button id="pause">Pausar</button><button id="stop" class="plain">Encerrar</button></div>
+   <div class="flex media"><div class="mini" id="usage"></div><button id="listen" aria-label="Ouvir última fala com voz de IA da OpenAI · API paga" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 4 0 5-4v14l-5-4H3Z M16 8q4 4 0 8M19 4.5q7.5 7.5 0 15"/></svg><span>Ouvir</span></button>
+   <button id="focus" aria-label="Ampliar a sala" aria-pressed="false" title="Ampliar a sala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button></div>
+ </div>
+ <div id="warning" class="surface" hidden></div>
+ <section id="home">
+   <div id="theFloor" hidden>
+    <div class="surface dialogue">
+     <div class="spread"><h2 id="floorTitle">Conselho</h2><span class="mini" id="floorInfo"></span></div>
+     <div id="turns"></div>
+     <div class="spread floorActions"><button id="meetAgain">Perguntar ao conselho</button><button id="minutes" class="plain">Atas e pareceres ↗</button></div>
+    </div>
+    <aside class="surface" id="decisionCard">
+     <div class="spread"><h2 id="dtitle">Sua decisão</h2><span class="eyebrow" id="dmark">CEO</span></div>
+     <p id="openQuestion" hidden></p><div id="decisionOptions"></div>
+     <div id="voting">
+      <label for="choice">Ajuste a escolha ou dite sua direção</label>
+      <textarea rows="2" id="choice" maxlength="3500" placeholder="Também pode propor outro caminho"></textarea>
+      <div class="spread voteBox"><button class="plain" data-act="dictate">Ditado do Mac</button><button class="warm" id="decide">Confirmar decisão →</button></div>
+     </div>
+     <div id="locked"></div>
+    </aside>
+   </div>
+   <div class="surface" id="preview" hidden>
+    <div class="spread"><h2 id="version">Entrega</h2><div class="flex"><button id="reload">Recarregar</button><a class="btn ivory" id="outside" target="_blank" rel="noopener noreferrer">Abrir em outra aba ↗</a></div></div>
+    <div id="frame"></div>
+   </div>
+   <section id="desk" hidden></section><div id="extras" class="duo"><div id="missionInfo" class="surface"></div><div id="last" class="surface"></div></div>
+ </section>
+ <section id="work" hidden>
+  <div class="duo"><div class="surface"><div class="spread"><h2>Execução</h2><span id="peak" class="mini"></span></div><div id="timegrid"></div>
+   <div class="spread group"><h2>Processos</h2><button id="oldRev" class="plain">Outras revisões</button></div>
+   <div id="tasks"></div></div>
+   <div class="stack"><div class="surface" id="planPanel"></div><div class="surface"><div class="spread"><h2>Registro da missão</h2><span class="mini" id="eventsN"></span></div><div id="events"></div></div></div></div>
+ </section>
+ <section id="files" class="surface" hidden>
+  <div class="spread"><h2>Arquivo da missão</h2><div class="flex" id="filters"><button data-filter="all">Tudo</button><button data-filter="minutes">Conselho</button><button data-filter="code">Código</button><button data-filter="proof">Testes e revisão</button></div></div><div id="library"></div>
+ </section>
+ <footer class="spread"><span id="footTime"></span><span>Oficina · Codex neste Mac</span></footer>
+</div></main>
+<dialog id="modal"><div class="spread mtop"><span class="eyebrow" id="modalTitle"></span><button id="close" aria-label="Fechar">×</button></div><div id="content"></div><div id="merror" role="alert" hidden></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function dom(tag,text,cls=''){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
+const txt=(k,t)=>{if($(k).textContent!==String(t??''))$(k).textContent=t??''};
+const show=(k,v)=>$(k).hidden=!v;
+const div=(t,c)=>dom('div',t,c),p=(t,c)=>dom('p',t,c),span=(t,c)=>dom('span',t,c);
+function btn(t,fn,cls='',id=''){const b=dom('button',t,cls);b.type='button';if(id)b.id=id;b.onclick=fn;return b}
+function aLink(t,href,cl='btn'){const a=dom('a',t,cl);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
+function reset(n,...kids){n.replaceChildren(...kids.filter(Boolean));return n}
+const wrap=(c,...nodes)=>reset(div('',c),...nodes);
+const at=(t,day=false)=>t?new Date(t).toLocaleString('pt-BR',day?{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+const clip=(x,n=205)=>x?.length>n?x.slice(0,n-1).trimEnd()+'…':x||'';
+const eq=(a,b)=>a.id===b.id&&a.revision===b.revision;
+const done=j=>['ready','stopped','failed'].includes(j.phase);
+const talks=j=>(j.meetings||[]).filter(x=>x.rev===j.revision),active=j=>j.tasks.filter(t=>t.rev===j.revision&&t.status==='running');
+const work=j=>j.tasks.filter(t=>t.rev===j.revision), last=a=>a[a.length-1], short=j=>j.title.replace(/^Oficina\s*[·–—-]\s*/i,'');
+const stageNames=['Plano','Conselho','Construção','Revisão','Entrega'];
+const colors=['#fff0cf','#70dec9','#ff9a60','#acbdf8','#e8b9ff','#f7d377'];
+const room=j=>['meeting','decision'].includes(j.phase)||(j.phase==='plan'&&!!j.plan&&!j.auto);
+const stageOf=t=>t.tag==='plano'?0:/^(produto|arquitetura|mesa-)/.test(t.tag)?1:/^(logic|ui|qa)$/.test(t.tag)?2:3;
+const phaseNo=j=>room(j)?1:j.phase==='ready'?4:j.phase==='plan'?0:j.phase==='build'?2:['check','review','repair'].includes(j.phase)?3:stageOf(last(work(j))||{tag:'plano'});
+const art=(j,x=phaseNo(j))=>x===4?'amanhecer':x===1?'conselho':x===3?'reparo':'estudio';
+const names={plan:'Planejamento',meeting:'Conselho em reunião',decision:'Sua decisão',build:'Construção',check:'Validação no Chrome',review:'Revisão técnica',repair:'Correção',ready:'Entrega disponível',failed:'Trabalho interrompido',stopped:'Missão encerrada'};
+const stateName=j=>j.paused?(active(j).length?'Pausa solicitada':'Em pausa'):j.waiting&&!done(j)?'Na fila':names[j.phase]||'Em acompanhamento';
+const scope=j=>j.id+':'+j.revision;
+const photo=k=>getComputedStyle($(k)).backgroundImage;
+const tagIndex=t=>({plano:0,produto:1,arquitetura:2,logic:1,ui:2,qa:4}[t.tag]??(t.tag.startsWith('mesa-')?t.tag.endsWith('-1')?1:2:t.tag.startsWith('testes')?4:t.tag.startsWith('reparo')?2:3));
+let snapshot={jobs:[],active:''},j=null,selected=new URLSearchParams(location.search).get('missao')||'',section='home',filter='all',connected=false,posting=false,offlineAt,stream,lastSeq=-1,lastPulse=0,lastSeen=0,polling=0,epoch=0,remoteReady=false;
+let past=null,older=false,stickyModal='',modalKey='',toastTimer,stageCache='',dialogsSeen='',lastHeadline='',readKey='',speech=[],listening=false,voicing='',reading=false,modalVersion=0;
+const drafts=new Map(),historySeen=new Map();
+function draft(k){return drafts.get(k)||''}
+function notify(msg){txt('notice',msg);show('notice',true);clearTimeout(toastTimer);toastTimer=setTimeout(()=>show('notice',false),4300)}
+function err(msg){if($('modal').open){txt('merror',msg);show('merror',true)}else notify(msg)}
+function modal(label,children,cls='',sticky=''){
+ const d=$('modal');modalVersion++;modalKey=j?scope(j):'';stickyModal=sticky;
+ d.className=cls;txt('modalTitle',label);show('merror',false);reset($('content'),...children);
+ if(!d.open)d.showModal();d.scrollTop=0;
+}
+function close(){if($('modal').open)$('modal').close();stickyModal='';modalVersion++}
+$('close').onclick=close;
+$('modal').onclose=()=>{if(!$('modal').open){stickyModal='';modalVersion++}};
+$('modal').addEventListener('click',e=>{if(e.target!==$('modal'))return;const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()});
+function go(id){const n=$(id);if(n)n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})}
+function focusMode(on){document.body.classList.toggle('focus',on);$('focus').setAttribute('aria-pressed',String(on));$('focus').title=on?'Reduzir a sala':'Ampliar a sala';window.scrollTo(0,0)}
+$('focus').onclick=()=>focusMode(!document.body.classList.contains('focus'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open&&document.body.classList.contains('focus'))focusMode(false)});
+function tab(k){
+ section=k;past=null;
+ if(k!=='home'&&document.body.classList.contains('focus'))focusMode(false);
+ document.body.classList.toggle('compact',k!=='home');document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===k)));
+ for(const id of ['home','work','files'])show(id,id===k);
+ if(j)render();window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{filter='all';tab(b.dataset.tab)});
+function select(id){
+ if(posting)return;close();selected=id;const u=new URL(location.href);u.searchParams.set('missao',id);u.hash='';history.replaceState(null,'',u);
+ apply(snapshot);tab('home')
+}
+function missions(){
+ const jobs=div('');jobs.id='jobs';
+ for(const x of snapshot.jobs){
+  const b=btn('',()=>select(x.id),'job');b.setAttribute('aria-pressed',String(x.id===j?.id));
+  const im=span('','miniatura');im.style.backgroundImage=photo(art(x));
+  b.append(im,reset(div(),dom('b',short(x)),dom('small',stateName(x)+' · '+at(x.updated,true))));jobs.append(b)
+ }
+ modal('Oficina · Neste Mac',[dom('h2','Missões'),jobs,wrap('lineBtns flex',btn('＋ Nova missão',compose,'ivory'))])
+}
+$('switch').onclick=$('missions').onclick=missions;
+const fileURL=(f,id=j.id)=>'/arquivo/'+encodeURIComponent(id)+'/'+encodeURIComponent(f);
+const kind=f=>/^(RFC|ADR|conselho)|-mesa-/.test(f)?'minutes':/\.diff$|\.html$|-(ui|logic|reparo-\d+)\./.test(f)?'code':/-(revisao|provas|testes|rotas|qa)/.test(f)?'proof':'plan';
+function fileName(f){
+ if(f==='objetivo.md')return 'Objetivo original';
+ const typ=[[/^RFC-/,'Proposta de decisão'],[/^ADR-/,'Decisão registrada'],[/^conselho-/,'Pareceres do conselho'],[/^direcao-/,'Direção recebida'],[/-mesa-\d+\.md$/,'Ata da reunião'],[/-mesa-/,'Fala da reunião'],[/-plano/,'Plano'],[/-produto/,'Parecer de produto'],[/-arquitetura/,'Parecer técnico'],[/-testes-/,'Prova no navegador'],[/-revisao-/,'Revisão do código'],[/-reparo-/,'Código revisado'],[/-rotas-/,'Plano de correção'],[/-provas-/,'Novos testes'],[/-qa/,'Testes propostos'],[/-ui/,'Interface'],[/-logic/,'Comportamento'],[/\.diff$/,'Diferenças'],[/\.html$/,'Versão local']];
+ return typ.find(([re])=>re.test(f))?.[1]||'Documento'
+}
+async function openFile(f){
+ if(!j.files.includes(f))return;
+ const url=fileURL(f),root=div(''),pre=dom('pre','Carregando…');
+ modal('Arquivo · '+f,[wrap('spread',dom('h2',fileName(f)),aLink('Abrir original ↗',url)),root,pre],'big');
+ try{
+  const r=await fetch(url);if(!r.ok)throw Error();const t=await r.text();pre.textContent=t;
+  if(f.endsWith('.json')){
+   const x=JSON.parse(t);if(x.summary)root.append(p(x.summary,'em'));
+   if(x.verdict)root.append(p(x.verdict==='pass'?'Aprovado na revisão':'Revisão solicitada','eyebrow'));
+   if(Array.isArray(x.findings))for(const v of x.findings)root.append(p(v));
+   if(x.results){root.append(p(x.results.filter(t=>t.ok).length+' de '+x.results.length+' verificações passaram.','em'));
+    for(const a of x.results)root.append(p((a.ok?'✓ ':'× ')+a.name+(!a.ok?' · '+a.detail:''),'small'))}
+   if(x.results||x.summary){const det=dom('details');det.className='group';det.append(dom('summary','Ver conteúdo original'),pre);root.append(det)}
+  }
+ }catch{if(pre.textContent==='Carregando…')pre.textContent='Falha ao ler o arquivo. Verifique a conexão.'}
+}
+function files(){
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ const items=j.files.filter(f=>filter==='all'||kind(f)===filter).reverse().map(f=>{
+  const b=btn('',()=>openFile(f),'file');b.append(span(f===j.head?'Versão em uso':({plan:'Missão',minutes:'Conselho',proof:'Qualidade',code:'Construção'}[kind(f)]),'mini'),dom('b',fileName(f)),dom('small',f));return b
+ });
+ reset($('library'),...(items.length?items:[p('Ainda não há arquivos nesta seção.')]))
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;files()});
+$('minutes').onclick=()=>{filter='minutes';tab('files')};
+function lens(i){const el=span('','lens');el.style.setProperty('--light',colors[i]);el.setAttribute('aria-hidden','true');return el}
+function fact(h,d,t){return wrap('record',t?span(at(t),'clock'):null,reset(div(),dom('b',h),d?p(d):null))}
+function detail(t){
+ const f=work(j).find(v=>v.file===t.file&&!!v.file)||t;
+ const take=f.rev||j.revision;
+ const m=[dom('h2',t.name||t.role),p(t.text||t.detail,'em')];
+ if(t.objection)m.push(fact('Risco',t.objection),fact('O que mudaria o parecer',t.proof));
+ if(t.task)m.push(fact('Tarefa recebida',t.task));
+ if(f.start)m.push(fact('Execução · revisão '+take,at(f.start,true)+' → '+(f.end?at(f.end,true):connected?'em curso':'última observação')+(f.pid?' · processo '+f.pid:'')));
+ if(t.file)m.push(wrap('lineBtns flex',btn('Abrir resultado ↗',()=>openFile(t.file),'ivory')));
+ modal(t.file||'Processo local',m)
+}
+function opinions(x){
+ const tasks=work(x),order=(k)=>tasks.find(t=>t.tag===k),out=[];
+ if(x.plan){
+ const t=order('plano'),rec=x.plan.options.indexOf(x.plan.recommendation)+1;
+ out.push({name:'Planejamento',text:x.plan.summary,option:rec,i:0,at:t?.end,file:t?.file});
+ for(const q of (x.pareceres||[])){
+  const prod=q.role.toLowerCase().includes('produto'),k=prod?'produto':'arquitetura',i=prod?1:2;
+  out.push({name:prod?'Produto':'Engenharia',text:q.summary,option:q.option,i,at:order(k)?.end,file:order(k)?.file,objection:q.objection,proof:q.proof})
+ }
+ }
+ return out
+}
+function speechLines(x){
+ const lines=opinions(x);
+ for(const m of talks(x)){
+  lines.push({name:'Pauta',text:m.question,i:3,at:m.at,round:m.number});
+  for(const t of m.turns)lines.push({name:t.speaker,text:t.text,i:t.speaker==='Produto'?1:2,file:t.file,at:t.at,round:m.number})
+ }
+ return lines
+}
+const talkKey=t=>t.file||t.at+t.text;
+function bubble(t){
+ const r=div('','turn'),body=div(),label=t.option?'Opção '+t.option:t.round?'Reunião '+t.round:'';
+ r.style.setProperty('--light',colors[t.i]);
+ body.append(wrap('turnHead',dom('b',t.name),span(label,'from'),span(at(t.at),'clock')),p(t.text));
+ if(t.file)body.append(btn(t.objection?'Risco e fundamento ↗':'Ver registro ↗',()=>detail(t),'plain'));
+ r.append(lens(t.i),body);return r
+}
+function renderFloor(){
+ const m=last(talks(j)),real=room(j)&&j.plan,shown=(past===1||past===null&&real)&&j.plan;
+ show('theFloor',shown);if(!shown)return;
+ const historical=past!==null,open=!historical&&j.phase==='decision',opts=j.plan.options,token=scope(j);
+ const votes=opinions(j),lines=speechLines(j);
+ const viewKey=JSON.stringify([token,j.phase,lines,m?.status,j.paused,active(j).map(t=>t.tag),connected]);
+ if(dialogsSeen!==viewKey){
+  dialogsSeen=viewKey;
+  txt('floorTitle',m?'Conversas do conselho':'Pareceres do conselho');txt('floorInfo',m?talks(j).length+(talks(j).length===1?' reunião':' reuniões'):votes.length+' '+(votes.length===1?'registro':'registros'));
+  const nodes=[];
+  if(m){
+   for(const q of [...talks(j)].reverse()){
+    const f='r'+q.rev+'-mesa-'+q.number+'.md';
+    const group=div('');group.append(...lines.filter(t=>t.round===q.number).map(bubble));
+    if(q.status==='running'){
+     for(const t of active(j).filter(t=>t.tag.startsWith('mesa-')))group.append(busy(t));
+    }
+    if(q.error)group.append(p(q.error,'small'));
+    if(j.files.includes(f))group.append(btn('Ler ata '+q.number+' ↗',()=>openFile(f),'plain'));
+    nodes.push(group);
+   }
+   nodes.push(dom('h3','Pareceres anteriores','group'))
+  }
+  nodes.push(...votes.map(bubble));
+  if(!m)for(const t of active(j).filter(t=>['produto','arquitetura'].includes(t.tag)))nodes.push(busy(t));
+  const prev=$('turns').scrollTop;reset($('turns'),...nodes);$('turns').scrollTop=prev<45?0:prev;
+ }
+ show('openQuestion',Boolean(m)||historical);txt('openQuestion',j.plan.question);
+ show('meetAgain',open);txt('meetAgain',m?'Fazer outra pergunta':'Perguntar ao conselho');
+ txt('dtitle',historical?'Decisão desta revisão':open?'Sua decisão':'Alternativas em discussão');
+ txt('dmark',open?'CEO':historical?'Registro':'Conselho');
+ const optionsKey=JSON.stringify([token,opts,open]);
+ if($('decisionOptions').dataset.key!==optionsKey){
+  $('decisionOptions').dataset.key=optionsKey;
+  reset($('decisionOptions'),...opts.map((x,i)=>{
+   const b=btn('',()=>{if(!open||!connected)return;$('choice').value=x;saveChoice();$('choice').focus({preventScroll:true});if($('choice').getBoundingClientRect().bottom>innerHeight)go('decisionCard')},'option');
+   b.append(span(i+1,'num'),span(x,'txt'));b.disabled=!open;b.dataset.value=x;return b
+  }))
+ }
+ show('voting',open);show('locked',!open);
+ if(!open)txt('locked',j.decision?'Decisão registrada · '+j.decision:(historical?'Consulte as atas no arquivo.':'A escolha fica disponível quando a consulta terminar.'));
+ if(open&&$('choice').dataset.token!==token){$('choice').value=draft('choice'+token);$('choice').dataset.token=token}
+ syncOptions()
+}
+function syncOptions(){for(const b of $('decisionOptions').children)b.setAttribute('aria-pressed',String(b.dataset.value===$('choice').value))}
+function saveChoice(){if(j)drafts.set('choice'+scope(j),$('choice').value);syncOptions();controls()}
+$('choice').oninput=saveChoice;
+function busy(t){
+ const b=wrap('busy',span('','led'),span(t.role+' · '+(connected?'em execução':'última leitura')));b.style.setProperty('--light',colors[tagIndex(t)]);return b
+}
+const tasksFor=(x,n)=>work(x).filter(t=>stageOf(t)===n);
+function agenda(t){
+ if(t.rev!==j.revision)return '';
+ return ({ui:j.plan?.ui,logic:j.plan?.logic,qa:j.plan?.qa,plano:j.goal,produto:j.plan?.question,arquitetura:j.plan?.question})[t.tag]||''
+}
+function openTask(t){detail({...t,task:agenda(t)})}
+function setAnchors(n){
+ const arr=n===1?opinions(j):[],ts=tasksFor(j,n),lastByRole=new Map();
+ if(n===1){
+  for(const role of ['produto','arquitetura']){
+   const i=role==='produto'?1:2,t=ts.find(t=>t.tag===role);
+   if(!arr.some(q=>q.i===i)&&t)arr.push({name:role==='produto'?'Produto':'Engenharia',i,status:t.status,role:t.role,text:t.detail,file:t.file,at:t.end,start:t.start,pid:t.pid})
+  }
+  const msgs=speechLines(j);for(const a of arr){
+   const phrase=last(msgs.filter(t=>t.i===a.i&&t.round));
+   if(phrase)Object.assign(a,phrase,{option:null});
+   const live=active(j).find(t=>tagIndex(t)===a.i);
+   if(live)Object.assign(a,{live,status:'running'});
+  }
+ }else{
+  for(const t of ts){if(!lastByRole.has(t.role)||t.status==='running'||lastByRole.get(t.role).status!=='running')lastByRole.set(t.role,t)}
+  arr.push(...[...lastByRole.values()].sort((a,b)=>Number(b.status==='running')-Number(a.status==='running')||b.start.localeCompare(a.start)).slice(0,3).map(t=>({name:t.role,i:tagIndex(t),live:t,status:t.status})))
+ }
+ let loc=n===1?[[16,31],[42,26],[79,30]]:n===0?[[50,40]]:[[18,32],[52,32],[80,32]];
+ reset($('anchors'),...arr.map((a,i)=>{
+  const t=a.live,running=connected&&a.status==='running'&&past===null,sp=voicing&&voicing===talkKey(a);
+  const b=btn('',()=>t?openTask(t):detail(a),'tag'+(running?' running':'')+(sp?' speaking':''));
+  b.style.setProperty('--light',colors[a.i]);b.append(span('','led'),span(innerWidth<=760?({ 'Critérios de aceite':'Aceite','Validação no Chrome':'Validação','Revisão técnica':'Revisão','Produto e arquitetura':'Plano','Ampliação de cobertura':'Testes','Correção integrada':'Correção'}[a.name]||a.name):a.name));
+  const xy=loc[n===1?a.i:i]||[50,33];
+  b.style.left=xy[0]+'%';b.style.top=xy[1]+'%';b.title=a.name+' · '+(running?'Em execução':a.option?'Opção '+a.option:a.at?at(a.at):'Consultar registro');
+  return b
+ }))
+}
+function headline(){
+ const n=past??phaseNo(j),cur=phaseNo(j),runs=active(j),meet=last(talks(j));
+ let title=short(j),subtitle=j.plan?.summary||j.goal,label=stateName(j),a=[];
+ const primary=(t,fn)=>btn(t,fn,'warm'),trans=(t,fn)=>btn(t,fn,'glass'),inspect=()=>tab('work');
+ if(past!==null){
+  const ts=tasksFor(j,n);
+  label='Histórico · Revisão '+j.revision+' / '+stageNames[n];title=['O plano','Conselho','Construção','Revisão','Entrega'][n];
+  subtitle=n===1?j.decision||j.plan?.question:n===0?j.plan?.summary||j.goal:last(ts)?.detail||j.goal;
+  a=[primary('Voltar ao presente →',()=>{past=null;render();window.scrollTo(0,0)})]
+ }else if(j.paused){
+  label=runs.length?'Pausa solicitada':'Em pausa';
+  subtitle=runs.length?'As chamadas em curso podem terminar. A etapa seguinte aguarda a retomada.':'As novas etapas estão suspensas. O trabalho concluído foi preservado.';
+  a=[primary('Retomar',()=>send('resume'))]
+ }else if(j.waiting&&!done(j)){
+  subtitle='A missão está na fila. O coordenador aguarda a conclusão do trabalho em curso.';a=[trans('Ver missões',missions)]
+ }else if(j.phase==='decision'){
+  label='Conselho   /   Sua decisão';subtitle=j.plan.question;
+  const turn=last(meet?.turns||[]);
+  if(turn&&meet.status==='done'){label='Conselho   /   Última fala · '+at(turn.at);subtitle=turn.speaker+' — '+turn.text;title=short(j)}
+  a=[trans(meet?'Perguntar de novo':'Reunir conselho',meetForm),primary('Decidir →',()=>go('decisionCard'))]
+ }else if(j.phase==='meeting'){
+  const turn=last(meet?.turns||[]);
+  label='Reunião '+meet.number+'   /   '+(runs[0]?.role?runs[0].role.replace('Mesa · ','')+' está respondendo':'Conselho');
+  title=short(j);subtitle=turn?turn.speaker+' — '+turn.text:meet.question;
+  a=[trans('Ver conversa ↓',()=>go('theFloor'))]
+ }else if(j.phase==='ready'){
+  label='Entrega disponível   /   Revisão '+j.revision;
+  const test=last(work(j).filter(t=>t.tag.startsWith('testes-')&&t.status==='done'));
+  subtitle=test?test.detail+' · Revisão aprovada. A versão está disponível neste Mac.':last(j.events).detail;
+  a=[trans('Ver trabalho',inspect),primary('Usar a entrega →',()=>go('preview'))]
+ }else if(done(j)){
+  subtitle=j.error||last(j.events)?.detail||'';a=[trans('Examinar o histórico',inspect)]
+ }else{
+  if(!j.plan){title='Desenhando o plano';subtitle=j.goal}
+  else if(room(j)){label=runs.length>1?'Conselho   /   Avaliações em paralelo':'Conselho   /   Pareceres';subtitle=j.plan.question}
+  else if(runs.length>1){label=names[j.phase]+'   /   '+runs.length+' processos em paralelo';subtitle=runs.map(t=>t.role).join('  ·  ')}
+  else if(j.phase==='build'&&runs.length===1){label='Construção   /   '+runs[0].role;subtitle=agenda(runs[0])||last(j.events).what}
+  else if(j.phase==='repair'){subtitle=[...j.events].reverse().find(e=>e.what==='Trabalho redirecionado'||e.what==='Integração bloqueada')?.detail||last(j.events)?.what}
+  else subtitle=last(j.events)?.what;
+  a=[trans('Acompanhar equipe →',inspect)]
+ }
+ if(voicing&&past===null&&section==='home'){
+  const q=speechLines(j).find(z=>talkKey(z)===voicing);
+  if(q){label='Leitura   /   '+q.name+' · '+at(q.at);subtitle=q.text}
+ }
+ if(!connected){label='Sem conexão   /   Última leitura';a=[]}
+ if(section!=='home'){label=short(j)+'   /   '+stateName(j);title=section==='work'?'Trabalho da equipe':'Arquivo da missão';a=[trans('Voltar ao estúdio',()=>tab('home'))]}
+ const scene=$('scene');scene.dataset.sky=art(j,n);
+ const headline=JSON.stringify([title,subtitle,label]);
+ if(lastHeadline!==headline){
+  lastHeadline=headline;
+  txt('label',label);txt('title',clip(title,76));txt('subtitle',clip(subtitle,room(j)?460:240));
+  $('title').classList.toggle('long',title.length>38);
+  $('subtitle').classList.toggle('long',subtitle?.length>150);
+  const c=$('subtitle');c.classList.remove('appear');void c.offsetWidth;c.classList.add('appear')
+ }
+ reset($('actions'),...a);setAnchors(n);
+ reset($('steps'),...stageNames.map((nm,i)=>{
+  const occured=tasksFor(j,i).length>0||(i===1&&!!j.decision)||i===cur;
+  const b=btn('',()=>{if(section!=='home')tab('home');past=i===cur?null:i;render();window.scrollTo(0,0)},i===n?'current':occured?'past':'');
+  b.disabled=!occured;b.append(span('0'+(i+1),'idx'),span(nm));b.title=!occured?'Sem registro nesta revisão':i===cur?'Etapa atual':'Consultar registro';if(i===n)b.setAttribute('aria-current','step');return b
+ }));
+}
+function timelines(){
+ const tasks=work(j),start=tasks.map(t=>Date.parse(t.start)),end=tasks.map(t=>t.end?Date.parse(t.end):connected?Date.now():offlineAt||lastSeen);
+ if(!start.length){txt('timegrid','Nenhuma execução registrada.');txt('peak','');return}
+ const base=Math.min(...start),dur=Math.max(1,Math.max(...end)-base),peak=Math.max(...start.map(v=>start.filter((a,i)=>a<=v&&end[i]>v).length));
+ txt('peak','Pico de '+peak+(peak===1?' processo':' em paralelo'));
+ const graph=tasks.map((t,i)=>{
+  const b=btn('',()=>openTask(t),'lane'),bar=dom('i');
+  bar.style.setProperty('--a',(start[i]-base)/dur*100+'%');bar.style.setProperty('--w',Math.max(0,end[i]-start[i])/dur*100+'%');bar.style.setProperty('--light',colors[tagIndex(t)]);
+  b.append(span(t.role),bar,span(Math.max(0,Math.round((end[i]-start[i])/1000))+' s','clock'));b.title=t.role+' · '+at(t.start)+' → '+(t.end?at(t.end):connected?'agora':'última leitura');return b
+ });
+ reset($('timegrid'),...graph,p('Do início ao fim de cada processo na revisão '+j.revision+'. Os intervalos sobrepostos indicam execução paralela.','small'))
+}
+function statusOf(t){return t.status==='done'?'Concluído':t.status==='failed'?'Interrompido':connected?'Em execução':'Última observação'}
+function activity(t){
+ const h=wrap('turnHead',dom('b',t.role),span(statusOf(t),'from'),span(at(t.start)+(t.end?' → '+at(t.end):''),'clock'));
+ const r=wrap('record',lens(tagIndex(t)),reset(div(),h,p(t.status==='running'?agenda(t)||t.detail:t.detail),btn(t.file?'Abrir resultado ↗':'Detalhes',()=>openTask(t),'plain')));
+ r.style.setProperty('--light',t.status==='failed'?'#ffad99':t.status==='running'?colors[tagIndex(t)]:'#b1b8c5');return r
+}
+function planPanel(){
+ const nodes=[dom('h2','Plano da missão'),p(j.goal),...j.feedback.map((t,i)=>fact('Direção '+(i+1),t))];
+ if(j.plan){
+  for(const [key,label] of [['contract','Contrato da entrega'],['ui','Interface'],['logic','Engenharia'],['qa','Critérios de aceite']]){
+   const d=dom('details');d.append(dom('summary',label),p(j.plan[key]));nodes.push(d)
+  }
+  if(j.decision)nodes.push(fact(j.auto?'Decisão delegada':'Decisão registrada',j.decision))
+ }
+ const id=scope(j)+'/'+Boolean(j.plan)+'/'+j.decision;
+ if($('planPanel').dataset.key!==id){reset($('planPanel'),...nodes);$('planPanel').dataset.key=id}
+}
+function workPanel(){
+ timelines();planPanel();show('oldRev',j.revision>1);txt('oldRev',older?'Só esta revisão':'Outras revisões');
+ const tasks=(older?j.tasks:work(j)).slice().reverse().sort((a,b)=>Number(b.status==='running')-Number(a.status==='running'));
+ reset($('tasks'),...tasks.map(activity));txt('eventsN',j.events.length+' eventos');
+ const root=$('events'),pos=root.scrollTop,h=root.scrollHeight;
+ reset(root,...j.events.slice().reverse().map(e=>fact(e.what,e.detail,e.at)));if(pos>8)root.scrollTop=pos+root.scrollHeight-h
+}
+$('oldRev').onclick=()=>{older=!older;workPanel()};
+function preview(force=false){
+ const visible=j.preview&&past===null&&section==='home';
+ show('preview',visible);
+ const container=$('frame'),key=j.id+'/'+j.head;
+ if(container.dataset.key!==key){container.replaceChildren();container.dataset.key=''}
+ if(!visible||!j.head)return;
+ txt('version',j.phase==='ready'?'Experimente a entrega':'Última entrega aprovada');
+ const url='/previa/'+encodeURIComponent(j.id);$('outside').href=url;
+ if(force||container.dataset.key!==key){
+  const f=dom('iframe');f.setAttribute('sandbox','allow-scripts');f.title='Entrega local · '+short(j);f.referrerPolicy='no-referrer';f.src=url;container.replaceChildren(f);container.dataset.key=key
+ }
+}
+$('reload').onclick=()=>preview(true);
+function desk(){
+ const showdesk=section==='home'&&j.phase==='build'&&past===null;
+ show('desk',showdesk);if(!showdesk)return;
+ reset($('desk'),...['ui','logic','qa'].map((k,i)=>{
+  const task=work(j).find(t=>t.tag===k),pal=[2,1,4][i],nm=['Interface','Engenharia','Qualidade'][i];
+  const node=btn('',()=>task?openTask(task):detail({name:nm,text:j.plan[k]}),'surface branch');
+  node.style.setProperty('--light',colors[pal]);node.append(wrap('turnHead',lens(pal),dom('b',nm),span(task?statusOf(task):'Aguardando','from')),p(clip(task?.status==='done'?task.detail:j.plan[k],155)),span(task?at(task.start)+(task.end?' → '+at(task.end):''):'Ordem de trabalho','clock'));
+  return node
+ }))
+}
+function extras(){
+ desk();
+ const n=past??phaseNo(j),ts=tasksFor(j,n),t=last(j.events);
+ const activeNow=active(j);
+ if(past===null){
+  const nodes=[dom('h2',activeNow.length&&j.phase!=='build'?(connected?'Em execução':'Último estado conhecido'):'A missão')];
+  if(activeNow.length&&j.phase!=='build'){nodes.push(...activeNow.map(activity))}else nodes.push(p(j.goal));
+  nodes.push(wrap('flex group',btn('Abrir equipe →',()=>tab('work')),btn('Ver plano',()=>{tab('work');go('planPanel')},'plain')));
+  reset($('missionInfo'),...nodes);
+  reset($('last'),dom('h2','Última atualização'),fact(t.what,t.detail,t.at),wrap('flex group',btn('Histórico',()=>{tab('work');go('events')}),btn('Arquivos ↗',()=>{filter='all';tab('files')},'plain')))
+ }else{
+  reset($('missionInfo'),dom('h2',stageNames[n]+' · Registro'),...ts.map(activity));
+  const tasks=work(j),idx=tasks.findIndex(v=>stageOf(v)>n);
+  const start=ts[0]?.start||j.created,end=idx!==-1?tasks[idx].start:'9999';
+  const ev=j.events.filter(v=>v.at>=start&&v.at<end).reverse();
+  reset($('last'),dom('h2','Acontecimentos'),...ev.slice(0,18).map(e=>fact(e.what,e.detail,e.at)),btn('Histórico completo',()=>{tab('work');go('events')},'plain'))
+ }
+}
+function render(){
+ if(!j)return;
+ const terminal=done(j);
+ show('dashboard',true);show('pause',!terminal);show('stop',!terminal);show('talk',j.phase!=='stopped');txt('pause',j.paused?'Retomar':'Pausar');
+ txt('usage','Rev. '+j.revision+'   ·   '+j.used+'/'+j.limit+' chamadas');
+ txt('missionCount',snapshot.jobs.length);txt('footTime','Último evento · '+at(j.updated,true));
+ show('warning',!!j.error||!!j.paused||!!last(talks(j))?.error&&j.phase==='decision');
+ txt('warning',j.error||(j.paused?'Pausa solicitada. Chamadas em curso podem terminar. Novas etapas ficam suspensas.':last(talks(j))?.error));
+ headline();
+ if(section==='home'){renderFloor();extras()}else if(section==='work')workPanel();else files();
+ preview();controls()
+}
+function recap(){
+ const key=scope(j),lastNo=historySeen.get(key)||0,entries=j.events.slice(lastNo);
+ historySeen.set(key,j.events.length);
+ modal('Desde o último resumo nesta aba',[dom('h2',entries.length?entries.length+' novos eventos':'Tudo em dia'),p(stateName(j)),...entries.slice().reverse().map(e=>fact(e.what,e.detail,e.at))]);
+}
+$('recap').onclick=recap;
+function field(id,hint,token,rows=3){
+ const x=dom('textarea');x.id=id;x.rows=rows;x.maxLength=3500;x.placeholder=hint;x.value=draft(token);
+ x.addEventListener('input',()=>{drafts.set(token,x.value);controls()});return x
+}
+function labelFor(id,t){const el=dom('label',t);el.htmlFor=id;return el}
+function compose(){
+ const a=dom('input');a.type='checkbox';a.id='auto';a.checked=draft('delegate')==='1';
+ const label=labelFor('auto','Delegar a escolha ao planejador');label.prepend(a);const explain=p('','small');
+ a.onchange=()=>{drafts.set('delegate',a.checked?'1':'0');explain.textContent=a.checked?'A equipe seguirá a recomendação inicial e começará a construir sem esperar seu voto.':'Produto e engenharia avaliam as opções, conversam e trazem a decisão para você.'};a.onchange();
+ const x=field('goal','Para quem é? O que precisa funcionar?','goal',4);
+ modal('Nova missão',[dom('h2','O que vamos construir?'),p('Uma ferramenta web de uma página, com dados em memória. Sem integrações externas.'),labelFor('goal','Escreva ou use o Ditado do Mac'),x,label,explain,wrap('spread group',span('Até 15 chamadas ao Codex. Evite segredos.','small'),btn('Iniciar planejamento →',()=>send('new',x.value,a.checked),'ivory','create'))],'composing','new');
+ $('modal').style.setProperty('--photo',photo('estudio'));controls();x.focus()
+}
+$('newMission').onclick=compose;
+function meetForm(){
+ if(!canMeet())return;
+ const speak=dom('input');speak.type='checkbox';speak.id='speakTurns';speak.checked=listening;speak.disabled=!window.isSecureContext;
+ const audio=labelFor('speakTurns','Ouvir com vozes de IA da OpenAI · API paga');audio.prepend(speak);
+ const x=field('ask','Que risco mudaria a recomendação de vocês?','meet'+scope(j));
+ modal('Conselho · '+short(j),[dom('h2','Abrir a mesa'),p(j.plan.question,'em'),p('Produto responde primeiro. Engenharia recebe essa fala e apresenta a réplica. Você decide depois de ouvir os dois.'),labelFor('ask','Sua pergunta, se quiser mudar o foco da conversa'),x,audio,p('Consome duas chamadas do Codex. Pelo menos quatro ficam reservadas à construção e à revisão. A decisão continua aberta.','small'),wrap('spread group',btn('Ditado do Mac',()=>dictate(x),'plain'),btn('Reunir agora →',()=>send('meet',x.value),'warm','startMeeting'))],'','meet');controls();x.focus()
+}
+$('meetAgain').onclick=meetForm;
+function give(){
+ if(!j)return;
+ const x=field('feedback','O que precisa mudar?','feedback'+scope(j));
+ const budget=j.limit-j.used,ok=budget>=(j.auto?5:7);
+ modal('Direção do CEO · Revisão '+j.revision,[dom('h2',short(j)),p('Uma nova direção interrompe o trabalho atual e solicita outro plano. Os arquivos e a última entrega aprovada ficam preservados.'),labelFor('feedback','Escreva ou dite o ajuste'),x,p(ok?budget+' chamadas disponíveis. A nova revisão começa após o envio.':'Saldo insuficiente para outra revisão. Você pode iniciar uma nova missão.','small'),wrap('spread group',btn('Ditado do Mac',()=>dictate(x),'plain'),ok?btn('Enviar ajuste',()=>send('feedback',x.value),'warm','sendFeedback'):btn('Nova missão',compose,'ivory'))],'','feedback');controls();x.focus()
+}
+$('talk').onclick=give;
+function dictate(x){
+ x.focus();const msg='Acione o atalho do Ditado do Mac e confira o texto antes de enviar.';
+ if($('modal').open)err(msg);else notify(msg)
+}
+document.querySelector('[data-act=dictate]').onclick=()=>dictate($('choice'));
+$('stop').onclick=()=>{modal('Controle de execução',[dom('h2','Encerrar esta missão?'),p(short(j),'em'),p('Os processos ativos serão interrompidos. Os arquivos produzidos e o histórico ficam guardados.'),wrap('flex group',btn('Voltar',close),btn('Encerrar missão',()=>send('stop'),'danger','confirmStop'))],'','stop');controls()};
+$('pause').onclick=()=>send(j.paused?'resume':'pause');
+$('decide').onclick=()=>send('decide',$('choice').value);
+function canMeet(){return connected&&j&&j.phase==='decision'&&!j.auto&&!j.paused&&!posting&&j.limit-j.used>=6&&remoteReady}
+function controls(){
+ const lock=posting||!connected;
+ for(const k of ['newMission','talk','switch','missions'])$(k).disabled=posting;
+ $('talk').disabled=lock||!j;
+ for(const k of ['pause','stop','decide','meetAgain'])$(k).disabled=lock;
+ if(j){
+  $('decide').disabled=lock||!$('choice').value.trim()||j.paused||j.phase!=='decision'||$('choice').dataset.token!==scope(j);
+  $('meetAgain').disabled=!canMeet();$('meetAgain').title=canMeet()?'Consultar os dois participantes':'É preciso ter a conexão com a sala e seis chamadas disponíveis.';
+  for(const b of $('actions').children)b.disabled=posting||(b.textContent==='Reunir conselho'||b.textContent==='Perguntar de novo')&&!canMeet();
+ }
+ if($('create'))$('create').disabled=lock||$('goal').value.trim().length<3;
+ if($('sendFeedback'))$('sendFeedback').disabled=lock||!$('feedback').value.trim()||!j||modalKey!==scope(j);
+ if($('confirmStop'))$('confirmStop').disabled=lock||!j||done(j)||modalKey!==scope(j);
+ if($('startMeeting'))$('startMeeting').disabled=!canMeet()||modalKey!==scope(j);
+ $('listen').disabled=!j||(!speechLines(j).length&&!listening);
+}
+
+async function send(op,text='',auto=false){
+ if(posting||!connected)return;
+ const fresh=op==='new',target=j,rev=target?.revision;
+ if(!fresh&&(!target||($('modal').open&&modalKey!==scope(j))))return err('A missão mudou. Confira a revisão antes de enviar.');
+ if(op==='decide'&&($('choice').dataset.token!==scope(j)||j.phase!=='decision'||j.paused))return;
+ if(op==='meet'&&!canMeet())return;
+ const hear=op==='meet'&&$('speakTurns')?.checked;
+ if(op==='meet')stopVoice();
+ const payload={op,id:fresh?'':target.id,revision:fresh?0:rev,text:text.trim(),auto:fresh?auto:target.auto};
+ posting=true;epoch++;controls();
+ try{
+  const r=await fetch('/acao',{method:'POST',headers:{'Content-Type':'application/json','X-Oficina':'local'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+  const x=await r.json();if(!r.ok||!x.ok){err(x.error||'Pedido recusado.');return}
+  if(fresh){drafts.delete('goal');drafts.delete('delegate');selected=x.id;section='home';past=null;stopVoice()}
+  else drafts.delete(({decide:'choice',feedback:'feedback',meet:'meet'}[op]||'_')+scope(target));
+  close();
+  if(hear&&window.isSecureContext){listening=true;audioButton();const m=j&&last(talks(j));if(m&&m.status==='running'){speech=speechLines(j).filter(q=>q.round===m.number&&q.name!=='Pauta');say()}}
+  if(op==='decide'){$('choice').value='';syncOptions()}
+  if(['new','meet','decide','feedback'].includes(op)){
+   section='home';past=null;selected=x.id;const u=new URL(location.href);u.searchParams.set('missao',x.id);history.replaceState(null,'',u);window.scrollTo(0,0)
+  }
+  notify(({new:'Planejamento solicitado.',meet:'Reunião solicitada.',decide:'Decisão registrada.',feedback:'Nova revisão solicitada.',pause:'Pausa solicitada.',resume:'Retomada solicitada.',stop:'Encerramento registrado.'})[op])
+ }catch{err('A confirmação não chegou. Confira o registro antes de tentar de novo.')}
+ finally{
+  posting=false;epoch++;controls();await refresh(true);
+  if(['new','meet','decide','feedback'].includes(op)&&j)tab('home')
+ }
+}
+let debate=null;
+function audioButton(){
+ $('listen').setAttribute('aria-pressed',String(listening));
+ $('listen').querySelector('span').textContent=listening?'Parar áudio':'Ouvir';
+ $('listen').title=listening?'Parar leitura':'Ouvir com voz de IA da OpenAI · API paga'
+}
+function stopVoice(){
+ listening=false;speech=[];voicing='';reading=false;
+ if(debate){const x=debate;debate=null;x.ctrl.abort();if(x.audio){x.audio.pause();x.audio.removeAttribute('src');x.audio.load()}if(x.url)URL.revokeObjectURL(x.url)}
+ audioButton()
+}
+async function say(){
+ if(!listening||reading||!j)return;
+ const line=speech.shift();
+ if(!line){if(j.phase!=='meeting'&&j.phase!=='plan'){stopVoice();headline()}return}
+ const q=debate={ctrl:new AbortController()};
+ const role=line.i===2?'engenharia':'produto';
+ voicing=talkKey(line);reading=true;headline();
+ const finish=()=>{
+  if(debate!==q)return;
+  debate=null;if(q.url)URL.revokeObjectURL(q.url);reading=false;voicing='';headline();say()
+ };
+ const fail=()=>{if(debate===q){stopVoice();headline();notify('Áudio indisponível. Toque em Ouvir para acessar a conversa.')}};
+ try{
+  const r=await fetch('/voz',{method:'POST',headers:{'X-Oficina':'local','Content-Type':'application/json'},redirect:'error',cache:'no-store',signal:q.ctrl.signal,
+   body:JSON.stringify({op:'tts',id:j.id,revision:j.revision,role,text:line.text.slice(0,2200)})});
+  if(!r.ok||!r.headers.get('Content-Type')?.startsWith('audio/'))throw Error();
+  const data=await r.blob();if(debate!==q)return;
+  q.url=URL.createObjectURL(data);q.audio=new Audio(q.url);q.audio.onended=finish;q.audio.onerror=fail;await q.audio.play()
+ }catch{fail()}
+}
+$('listen').onclick=()=>{
+ if(listening){stopVoice();headline();return}
+ const line=last(speechLines(j).filter(x=>x.name!=='Pauta'));
+ window.oficinaVoz('voz',line?{role:line.i===2?'engenharia':'produto',text:line.text}:null)
+};
+audioButton();
+function apply(data){
+ const next=data.jobs.find(q=>q.id===selected)||data.jobs.find(q=>q.id===data.active)||data.jobs[0]||null;
+ const fresh=!j||!next||!eq(j,next),same=!fresh&&JSON.stringify(next)===JSON.stringify(j),prev=j;
+ snapshot=data;selected=next?.id||'';j=next;
+ if(!j){
+  show('dashboard',false);show('talk',false);txt('label','Oficina   /   Estúdio');txt('title','Uma ideia. Um estúdio inteiro.');txt('subtitle','Dê a primeira missão à equipe. Acompanhe o trabalho e entre nas decisões.');reset($('actions'),btn('Nova missão →',compose,'ivory'));return
+ }
+ if(fresh){
+  past=null;older=false;dialogsSeen='';stopVoice();
+  if(stickyModal&&stickyModal!=='new'&&modalKey!==scope(j)&&!posting){close();notify('A revisão mudou. O pedido anterior não foi enviado.')}
+ }
+ txt('missionCount',snapshot.jobs.length);
+ if(!same||!prev||!$('dashboard').offsetHeight){
+  render();
+  if(listening&&!fresh){
+   const before=new Set(speechLines(prev).map(talkKey));
+   speech.push(...speechLines(j).filter(t=>t.name!=='Pauta'&&!before.has(talkKey(t))));say()
+  }
+  if(stickyModal==='meet'&&j.phase!=='decision'&&!posting)close()
+ }else controls()
+}
+function health(on){
+ const changed=connected!==on;connected=on;
+ if(on){lastSeen=Date.now();lastPulse=Date.now()}else if(changed)offlineAt=Date.now();
+ const msg=on?(remoteReady?'Conectada':'Sincronizada'):'Sem conexão';
+ $('online').className='signal '+(on?'on':'off');txt('online',msg);$('online').title=on?'Serviço local conectado. Atividade indicada por processo.':'Conexão interrompida';
+ show('offline',!on);txt('seen',lastSeen?' às '+at(lastSeen):'indisponíveis');
+ if(changed){if(!on)stopVoice();if(j)render();controls()}
+}
+function connect(){
+ if(stream||!window.EventSource||!remoteReady)return;
+ const socket=stream=new EventSource('/fluxo');
+ socket.onmessage=e=>{
+  if(socket!==stream)return;
+  try{const data=JSON.parse(e.data);if(data.seq<lastSeq&&connected)return;lastSeq=data.seq;health(true);apply(data)}
+  catch(e){console.error(e);health(false)}
+ };
+ socket.addEventListener('pulse',()=>{if(socket===stream){lastPulse=Date.now();lastSeen=Date.now()}});
+ socket.onerror=()=>{if(socket!==stream)return;socket.close();stream=null;lastSeq=-1;health(false);setTimeout(()=>refresh(),850)}
+}
+async function refresh(force=false){
+ if(!force&&(posting||polling||stream&&stream.readyState===1&&Date.now()-lastPulse<10000))return;
+ const id=++epoch;polling++;
+ try{
+  const r=await fetch('/estado',{cache:'no-store',signal:AbortSignal.timeout(4800)});
+  if(!r.ok){await r.text();throw Error('Conexão')}
+  const data=await r.json();if(!Array.isArray(data.jobs))throw Error('Resposta');
+  if(id!==epoch||posting)return;
+  remoteReady=typeof data.seq==='number';
+  if(remoteReady&&data.seq<lastSeq&&stream&&Date.now()-lastPulse<9500)return;
+  lastSeq=data.seq??-1;health(true);apply(data);connect()
+ }catch{if(id===epoch&&!posting)health(false)}
+ finally{polling--}
+}
+addEventListener('resize',()=>{if(j)setAnchors(past??phaseNo(j))});
+setInterval(()=>{
+ if(stream&&Date.now()-lastPulse>11500){stream.close();stream=null;lastSeq=-1;health(false)}
+ refresh();if(connected&&j&&section==='work'&&active(j).length)timelines()
+},1400);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
+controls();refresh()
+</script>
+<script>
+;(() => {
+"use strict";
+const P = "produto", E = "engenharia", C = "ceo";
+const title = {produto: "Produto", engenharia: "Engenharia", ceo: "CEO"};
+const opening = "Abra a reunião como Produto em português do Brasil. Em até 35 palavras, proponha uma escolha ou o próximo passo baseado nessa missão. Cite uma evidência concreta e desafie Engenharia a apontar um risco. Respeite decisões já tomadas.";
+const second = "Agora é sua vez. Responda diretamente ao argumento do colega. Traga uma objeção ou critério verificável em até 35 palavras. Deixe a palavra com o CEO.";
+const limit = "Limite de 20 respostas atingido.";
+const idle = "Sua vez. Fale ou escreva uma pergunta.";
+const send = (p, type, body = {}) => {
+  if (p.dc.readyState !== "open") return false;
+  p.dc.send(JSON.stringify({ type, ...body }));
+  return true;
+};
+const stop = stream => stream?.getTracks().forEach(track => track.stop());
+function targetFor(text, fallback) {
+  const s = text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const roles = s.match(/\b(produto|engenharia)\b/g) || [];
+  const role = roles[0] || fallback;
+  return [role, roles.some(r => r !== role) || /\b(ambos|voces dois|os dois|debatam|discutam)\b/.test(s)];
+}
+
+class OficinaRTC {
+  constructor({onEvent}) {
+    this.onEvent = onEvent;
+    this.peers = {};
+    this.history = [];
+    this.turn = null;
+    this.count = 0;
+    this.abort = new AbortController();
+    this.leave = () => this.close();
+    this.pending = new Map();
+    this.drafts = [];
+    this.last = P;
+  }
+  emit(type, fields) { if (!this.closed) this.onEvent({type, ...fields}); }
+  state(text) { this.emit("state", {text}); }
+  speaker(role) { this.emit("speaker", {role}); }
+  micStatus() {
+    const available = this.track?.readyState === "live";
+    this.emit("mic", {available, active:available && this.track.enabled});
+  }
+  line(role, text, final, interrupted=false) {
+    if (!text.trim()) return;
+    if (final && !interrupted) this.history.push({role, text:text.slice(0,3500)});
+    this.emit("line", {role, text, final, interrupted});
+  }
+  fail(text) {
+    this.emit("error", {text});
+    this.close(text);
+  }
+  async start({id, revision, mic=true, history=[]}) {
+    if (this.closed || this.session) return false;
+    if (!window.isSecureContext || !window.RTCPeerConnection) {
+      this.fail("Abra o endereço local da Oficina no Mac.");
+      return false;
+    }
+    this.session = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,"0")).join("");
+    this.mission = {id, revision};
+    if (Array.isArray(history)) {
+      this.history = history.filter(m=>m && [P,E,C].includes(m.role) && typeof m.text === "string" && m.text.trim())
+        .slice(-6).map(m=>({role:m.role,text:m.text.slice(0,700)}));
+      this.last = this.history.filter(m=>m.role!==C).at(-1)?.role || P;
+    }
+    window.addEventListener("pagehide", this.leave);
+    this.deadline = setTimeout(() => this.close("A reunião atingiu dez minutos."), 600000);
+    try {
+      // Criar os dois elementos e tentar reproduzir ainda no gesto de entrada.
+      this.prepare(P);
+      this.prepare(E);
+      if (mic) await this.enableMic();
+      if (this.closed) return false;
+      this.state("Conectando Produto e Engenharia…");
+      this.joinTimeout = setTimeout(() => this.fail("A conexão de voz demorou demais. Confira a rede e tente novamente."), 45000);
+      await Promise.all(Object.values(this.peers).map(p => this.connect(p)));
+      clearTimeout(this.joinTimeout);
+      if (this.closed) return false;
+      this.ready = true;
+      this.micStatus();
+      if (this.question) this.flushVoice();
+      else if (!this.pending.size && !this.interrupted) {
+        const last = this.history.at(-1);
+        if (last?.role===C) this.answer(last.text);
+        else this.respond(P, last ? "Retome a conversa do ponto em que parou. Sem repetir falas, mencione em até 35 palavras uma nova consequência para o usuário e peça a avaliação de Engenharia." : opening, true);
+      }
+      else if (this.interrupted && !this.pending.size) this.waitForCEO();
+      return !this.closed;
+    } catch (err) {
+      if (!this.closed) this.fail(err.publicText || "Conexão de áudio indisponível. Confira a rede, o navegador e o acesso à API.");
+      return false;
+    }
+  }
+  prepare(role) {
+    const pc = new RTCPeerConnection();
+    const p = this.peers[role] = {role, pc};
+    // O transceptor de Produto reserva envio mesmo quando a entrada é só para ouvir.
+    const tr = pc.addTransceiver("audio", {direction:"sendrecv"});
+    p.sender = tr.sender;
+    p.dc = pc.createDataChannel("oai-events");
+    p.audio = document.createElement("audio");
+    p.audio.playsInline = true;
+    p.audio.autoplay = true;
+    p.audio.setAttribute("playsinline", "");
+    p.audio.srcObject = new MediaStream([tr.receiver.track]);
+    p.audio.hidden = true;
+    document.body.appendChild(p.audio);
+    this.play(p);
+    p.dc.onmessage = ({data}) => {
+      if (this.closed) return;
+      try {this.receive(p, JSON.parse(data));}
+      catch {this.fail("Não foi possível interpretar um evento da sala.");}
+    };
+    p.dc.onclose = () => {if (!this.closed) this.fail("O canal de voz encerrou. Entre novamente.");};
+    pc.onconnectionstatechange = () => {
+      if (this.closed) return;
+      clearTimeout(p.reconnect);
+      if (pc.connectionState === "disconnected") {
+        this.state("Tentando recuperar o áudio…");
+        p.reconnect = setTimeout(() => this.fail("Conexão interrompida. Entre novamente."), 12000);
+      }
+      if (["closed","failed"].includes(pc.connectionState)) this.fail("Não foi possível manter a conexão de voz.");
+    };
+  }
+  play(p) {
+    p.audio.play().catch(() => {
+      if (this.closed) return;
+      p.blocked = true;
+      this.emit("blocked",{});
+    });
+  }
+  resumeAudio() {
+    if (this.closed) return;
+    for (const p of Object.values(this.peers)) {
+      p.blocked = false;
+      this.play(p);
+    }
+  }
+  async connect(p) {
+    const {pc,role} = p;
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    const res = await fetch("/voz", {
+      method:"POST", headers:{"Content-Type":"application/json","X-Oficina":"local"},
+      body:JSON.stringify({op:"call", ...this.mission, role, session:this.session, sdp:pc.localDescription.sdp}),
+      signal:this.abort.signal, redirect:"error", cache:"no-store"
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok || !data.sdp) {
+      const e = Error();
+      e.publicText = String(data.error || "A Oficina recusou a conexão de voz.").slice(0,280);
+      throw e;
+    }
+    if (this.closed) return;
+    // session.created confirma que o transporte e a sessão da API estão prontos.
+    const opened = new Promise(resolve => {p.opened = resolve;});
+    await pc.setRemoteDescription({type:"answer", sdp:data.sdp});
+    await opened;
+  }
+  async enableMic() {
+    if (this.closed || !this.peers[P]) return false;
+    if (this.track?.readyState === "live") {this.mute(false); return true;}
+    if (this.requesting) return false;
+    this.requesting = true;
+    this.state("Aguardando acesso ao microfone…");
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true},video:false});
+      const [track] = stream.getAudioTracks();
+      if (this.closed || !track) {stop(stream); return false;}
+      await this.peers[P].sender.replaceTrack(track);
+      if (this.closed) {stop(stream); return false;}
+      this.track = track;
+      track.onended = () => {this.micStatus();this.state("Microfone desligado. Toque para reativar.");};
+      this.micStatus();
+      if (this.ready && !this.turn) this.waitForCEO();
+      return true;
+    } catch {
+      stop(stream);
+      this.micStatus();
+      this.state("Sem acesso ao microfone. Continue ouvindo e escreva para participar.");
+      return false;
+    } finally {this.requesting=false;}
+  }
+  mute(muted) {
+    if (!this.track || this.closed) return;
+    this.track.enabled = !muted;
+    this.micStatus();
+    if (!this.turn && this.ready && !this.pending.size) this.waitForCEO();
+  }
+  respond(role, instruction, both=false) {
+    if (this.closed || !this.ready) return;
+    if (this.count>=20) return this.close(limit);
+    const peer = this.peers[role];
+    const token = String(++this.count);
+    const t = this.turn = {role, token, both, transcript:"", peer};
+    this.last = role;
+    const recent = this.history.slice(-6).map(m => title[m.role]+": "+m.text).join("\n");
+    const text = instruction + (recent ? "\nRegistro da conversa para contexto, com a fala mais recente por último.\n"+recent : "");
+    this.state(title[role] + " está preparando a resposta…");
+    t.timer = setTimeout(() => this.fail("A resposta de voz não terminou a tempo. Entre novamente."), 90000);
+    try {
+      send(peer,"conversation.item.create",{item:{type:"message",role:"user",content:[{type:"input_text",text}]}});
+      if (!send(peer,"response.create",{response:{output_modalities:["audio"],metadata:{turn:token}}})) this.fail("O canal de voz foi fechado.");
+    } catch {this.fail("Falha ao enviar a pergunta para o conselho.");}
+  }
+  waitForCEO() {
+    this.speaker("");
+    this.state(this.track?.enabled && this.track.readyState==="live" ? idle : "Ouvindo o conselho. Escreva ou ligue o microfone.");
+  }
+  // O texto costuma chegar antes do som. Só passar a palavra depois que o
+  // buffer de saída esvaziar e a API confirmar uma resposta completa.
+  finish(t) {
+    if (this.turn !== t || !t.done || !t.stopped) return;
+    clearTimeout(t.timer);
+    this.turn = null;
+    this.line(t.role,t.transcript.trim(),true);
+    this.speaker("");
+    if (this.count>=20) return this.close(limit);
+    if (t.both && t.transcript.trim()) this.respond(t.role===P ? E : P,second);
+    else this.waitForCEO();
+  }
+  cut(remote=false) {
+    const t = this.turn;
+    if (!t) return;
+    clearTimeout(t.timer);
+    this.turn = null;
+    t.peer.audio.muted = true;
+    if (!remote) {
+      try {
+        if (!t.done) send(t.peer,"response.cancel",{event_id:"cut-"+t.token,...(t.id ? {response_id:t.id} : {})});
+        send(t.peer,"output_audio_buffer.clear",{event_id:"clear-"+t.token});
+      } catch { /* O fechamento do canal também é tratado por onclose. */ }
+    }
+    this.line(t.role,t.transcript.trim(),true,true);
+    this.speaker("");
+  }
+  interrupt() {
+    if (this.closed) return;
+    this.interrupted = true;
+    this.cut();
+    if (this.ready && !this.pending.size) this.waitForCEO();
+  }
+  ask(text) {
+    text = String(text || "").trim().slice(0,3500);
+    if (!text || this.closed || !this.ready) return false;
+    this.cancelVoice();
+    this.cut();
+    this.line(C,text,true);
+    this.answer(text);
+    return !this.closed;
+  }
+  answer(text) {
+    const [role,both] = targetFor(text,this.last);
+    this.respond(role,"Responda à última intervenção do CEO em até 40 palavras, no seu papel. Se recebeu uma direção, explique o impacto e confirme o entendimento, sem dizer que algo foi executado. Toda ação depende da confirmação no painel.",both);
+  }
+  cancelVoice() {
+    for (const timeout of this.pending.values()) clearTimeout(timeout);
+    this.pending.clear();
+    this.drafts.length=0;
+    this.question="";
+  }
+  flushVoice() {
+    if (this.pending.size) return;
+    const text = this.drafts.map(d=>d.text).filter(Boolean).join(" ").trim();
+    this.drafts.length = 0;
+    if (text) {
+      this.line(C,text,true);
+      this.question=text;
+    }
+    this.speaker("");
+    if (!this.ready) return;
+    if (this.question) {
+      const question=this.question;
+      this.question="";
+      this.answer(question);
+    } else this.state("Não entendi. Repita ou escreva sua pergunta.");
+  }
+  voiceEvent(e) {
+    const id = e.item_id;
+    if (e.type==="input_audio_buffer.speech_started") {
+      if (!id || !this.track?.enabled || this.pending.has(id)) return;
+      this.interrupted=true;
+      this.cut();
+      this.speaker(C);
+      this.state("Ouvindo você…");
+      this.drafts.push({id,text:""});
+      this.pending.set(id,setTimeout(() => this.finishVoice(id,""),75000));
+    } else if (this.pending.has(id)) {
+      if (e.type==="input_audio_buffer.speech_stopped") {
+        this.speaker("");
+        this.state("Entendendo sua intervenção…");
+        clearTimeout(this.pending.get(id));
+        this.pending.set(id,setTimeout(() => this.finishVoice(id,""),18000));
+      }
+      if (e.type==="conversation.item.input_audio_transcription.completed") this.finishVoice(id,e.transcript || "");
+      if (e.type==="conversation.item.input_audio_transcription.failed") this.finishVoice(id,"");
+    }
+  }
+  finishVoice(id,text) {
+    if (!this.pending.has(id)) return;
+    clearTimeout(this.pending.get(id));
+    this.pending.delete(id);
+    this.drafts.find(d=>d.id===id).text=text;
+    this.flushVoice();
+  }
+  receive(p,e) {
+    if (e.type==="session.created") {p.opened?.();return;}
+    if (e.type==="error") {
+      // O VAD remoto pode ter encerrado a resposta antes de a interrupção
+      // chegar. Uma corrida de cancelamento não encerra a reunião.
+      if (["response_cancel_not_active","output_audio_buffer_empty"].includes(e.error?.code) ||
+          /^(cut|clear)-[0-9]+$/.test(e.error?.event_id || "")) return;
+      this.fail(e.error?.code==="insufficient_quota" ? "Confira os créditos do projeto OpenAI." : "A API de voz sinalizou um erro. Verifique o acesso ao modelo e tente novamente.");
+      return;
+    }
+    if (p.role===P && e.item_id) this.voiceEvent(e);
+    const t=this.turn;
+    if (!t || t.peer!==p) return;
+    if (e.type==="response.created") {
+      if (!t.id && String(e.response.metadata?.turn || t.token)===t.token) t.id=e.response.id;
+      return;
+    }
+    if (!t.id || (e.response_id || e.response?.id)!==t.id) return;
+    switch (e.type) {
+      case "output_audio_buffer.started":
+        p.audio.muted = false;
+        if (p.audio.paused && !p.blocked) this.play(p);
+        this.speaker(p.role);
+        this.state(title[p.role]+" está falando…");
+        break;
+      case "response.output_audio_transcript.delta":
+        t.transcript+=e.delta;
+        this.line(p.role,t.transcript,false);
+        break;
+      case "response.output_audio_transcript.done":
+        t.transcript=e.transcript || t.transcript;
+        break;
+      case "output_audio_buffer.stopped":
+        t.stopped=true; this.finish(t); break;
+      case "output_audio_buffer.cleared":
+        this.cut(true); break;
+      case "response.done":
+        if (e.response.status!=="completed") {
+          this.cut(true);
+          if (e.response.status==="failed") this.fail("O modelo não conseguiu produzir áudio. Confira os créditos do projeto.");
+          else this.waitForCEO();
+          break;
+        }
+        t.done=true;
+        if (!t.transcript) t.transcript=(e.response.output || []).flatMap(x=>x.content || []).map(c=>c.transcript || "").join("");
+        if (!t.transcript.trim()) {
+          this.cut();
+          this.state("Não recebi a fala. Faça outra pergunta.");
+        } else this.finish(t);
+        break;
+    }
+  }
+  close(text="Você saiu da reunião.") {
+    if (this.closed) return;
+    this.cut();
+    this.closed=true;
+    this.ready=false;
+    this.abort.abort();
+    window.removeEventListener("pagehide",this.leave);
+    clearTimeout(this.joinTimeout);
+    clearTimeout(this.deadline);
+    this.cancelVoice();
+    this.track?.stop();
+    for (const p of Object.values(this.peers)) {
+      clearTimeout(p.reconnect);
+      p.opened?.();
+      if (p.audio) {p.audio.pause();p.audio.srcObject=null;p.audio.remove();}
+      p.dc?.close();
+      p.pc.getReceivers().forEach(r=>r.track?.stop());
+      p.pc.close();
+    }
+    this.onEvent({type:"closed",text});
+  }
+}
+window.OficinaRTC=OficinaRTC;
+})();
+
+;(()=>{
+'use strict';
+// Três modos para a mesma conversa. O envio de um rascunho pertence aos formulários da Oficina.
+const wave='<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 9v4m4.5-8v12M11 2v18m4.5-14v10M20 9v4"/></svg>';
+const launch=btn('',()=>openRoom(),'','liveVoice');
+launch.innerHTML=wave+'Voz Live';
+launch.setAttribute('aria-haspopup','dialog');
+$('listen').before(launch);
+const panel=dom('dialog');panel.id='liveRoom';
+panel.setAttribute('aria-labelledby','liveMission');
+document.body.append(panel);
+panel.innerHTML=`
+ <div class="lvScene">
+  <div class="spread lvTop">
+   <div class="flex lvMark">${wave}<span>Conselho · Oficina</span></div>
+   <button class="glass" id="liveLeave">Fechar</button>
+  </div>
+  <div class="lvTitle">
+   <div class="flex lvPeople">
+    <span data-seat="produto"><i class="led"></i>Produto</span>
+    <span data-seat="engenharia"><i class="led"></i>Engenharia</span>
+    <span data-seat="ceo"><i class="led"></i>Você</span>
+   </div>
+   <h2 id="liveMission"></h2>
+   <div class="lvSub"><span id="liveState" role="status"></span><time id="liveTimer" hidden></time></div>
+  </div>
+ </div>
+ <div class="lvMode" role="group" aria-label="Modo de conversa">
+  <button id="modeLive" data-mode="live" title="Conversa por áudio em tempo real">Live</button>
+  <button id="modeVoz" data-mode="voz" title="Resposta em voz da OpenAI">Voz</button>
+  <button id="modeTexto" data-mode="texto" title="Somente texto">Texto</button>
+ </div>
+ <div id="liveLobby">
+  <p class="lvIntro">Produto abre a conversa. Engenharia responde. Interrompa quando quiser, por voz ou texto.</p>
+  <p id="liveAccess" class="small"></p>
+  <div class="lvJoinButtons">
+   <button id="liveJoin" class="warm" disabled>${wave} Entrar com microfone</button>
+   <button id="liveListen" disabled>Só ouvir</button>
+  </div>
+  <p class="small" id="liveTerms">Ao entrar, o contexto da missão e o áudio do microfone ativo vão para a OpenAI. Duas vozes de IA · API paga · até 10 min ou 20 respostas. Você confirma qualquer mudança.</p>
+  <button id="liveRetry" hidden>Verificar de novo</button>
+ </div>
+ <div id="liveLines" tabindex="0" aria-label="Transcrição da conversa" hidden></div>
+ <div class="lvConsole" hidden>
+  <div id="liveError" role="alert" hidden></div>
+  <button id="liveResume" class="warm" hidden>Ativar áudio</button>
+  <div id="liveControls">
+   <div class="lvBar" id="liveAudioBar">
+    <button id="liveSpeak" hidden>Ouvir resposta</button>
+    <button id="liveMic" disabled>Microfone</button>
+    <button id="liveInterrupt" disabled>Interromper</button>
+   </div>
+   <div class="lvBar">
+    <input type="text" id="liveText" aria-label="Pergunta ou direção" maxlength="2200" placeholder="Pergunte ou dê uma direção…" enterkeyhint="send" autocomplete="off" disabled>
+    <button class="ivory" id="liveAsk" disabled>Enviar</button>
+   </div>
+  </div>
+  <div class="flex lvHandoff">
+   <button id="liveDraft" hidden></button>
+   <button id="liveChoice" hidden>Revisar decisão</button>
+   <button id="liveSave" class="plain" hidden>Baixar ata ↓</button>
+   <button id="liveAgain" hidden>Voltar à sala</button>
+  </div>
+  <div id="livePolicy" class="small" hidden></div>
+  <div id="liveHint" class="small"></div>
+ </div>`;
+const seats={produto:'Produto',engenharia:'Engenharia',ceo:'Você'};
+const ui=panel.querySelector('.lvConsole');
+let session=null;
+const modes={live:'Voz Live',voz:'Voz',texto:'Texto'};
+const modeKey='oficina.conselho.modo';
+let preferred='live';
+try{
+ const saved=sessionStorage.getItem(modeKey);
+ if(Object.hasOwn(modes,saved))preferred=saved
+}catch{}
+function prefer(mode){
+ preferred=mode;
+ try{sessionStorage.setItem(modeKey,mode)}catch{}
+ launch.innerHTML=wave+modes[mode];
+ launch.title='Abrir conversa com o conselho';
+ for(const b of panel.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+}
+prefer(preferred);
+const box=$('liveText');
+function transcript(s){
+ return s.entries.filter(v=>!v.interrupted).slice(-6).map(({role,text})=>({role,text:text.slice(0,700)}))
+}
+function current(s){return session===s&&panel.open}
+function valid(s){return current(s)&&j&&scope(j)===s.scope}
+function artReady(){
+ if(panel.open)panel.querySelector('.lvScene').style.setProperty('--lvImage',photo('conselho'));
+}
+addEventListener('load',artReady);
+function feedback(text){txt('liveError',text);show('liveError',!!text)}
+function speaker(role){
+ for(const n of panel.querySelectorAll('[data-seat]'))n.classList.toggle('lvOn',n.dataset.seat===role)
+}
+function handoff(s){
+ const ok=valid(s)&&!!s.last&&!posting&&connected;
+ const fresh=ok&&(done(j)||j.limit-j.used<(j.auto?5:7));
+ show('liveDraft',ok);txt('liveDraft',fresh?'Preparar nova missão':'Revisar direção');
+ show('liveChoice',ok&&j.phase==='decision'&&!j.paused&&!j.auto);
+ show('liveSave',s.entries.length>0);
+ txt('liveHint',ok?'O rascunho usa sua última fala. Revise antes de confirmar.':s.entries.length?'A ata fica nesta janela até você fechá-la.':'');
+}
+function displayLine(s,e){
+ if(!Object.hasOwn(seats,e.role))return;
+ const root=$('liveLines'), follow=root.scrollHeight-root.scrollTop-root.clientHeight<65;
+ let row=s.partials[e.role];
+ if(!row){
+  root.querySelector('.lvAwait')?.remove();
+  row=wrap('lvLine',dom('b',seats[e.role]),p(''));
+  row.dataset.person=e.role;s.partials[e.role]=row;root.append(row)
+ }
+ row.lastChild.textContent=e.text||'';
+ if(e.final){
+  if(e.interrupted)row.firstChild.textContent+=' · interrompida';
+  if(e.text?.trim()){
+   s.entries.push({time:at(Date.now()),name:row.firstChild.textContent,text:e.text,role:e.role,interrupted:!!e.interrupted});
+   if(e.role!=='ceo'&&!e.interrupted)s.latest={role:e.role,text:e.text};
+   if(e.role==='ceo'&&!e.interrupted)s.last=e.text.trim();
+  }else row.remove();
+  delete s.partials[e.role];handoff(s)
+ }
+ if(follow)root.scrollTop=root.scrollHeight
+}
+function releaseAudio(s){
+ if(!s.playback)return;
+ const {audio,url,controller}=s.playback;s.playback=null;
+ controller.abort();
+ if(audio){
+  audio.onended=audio.onerror=audio.onplaying=null;
+  audio.pause();audio.removeAttribute('src');audio.load()
+ }
+ if(url)URL.revokeObjectURL(url);
+ speaker('');show('liveResume',false)
+}
+function dispose(s){
+ s.version++;clearInterval(s.clock);s.request?.abort();s.request=null;
+ releaseAudio(s);
+ const rtc=s.rtc;s.rtc=null;rtc?.close();s.inCall=false;
+ speaker('');show('liveResume',false);show('liveTimer',false);
+ for(const row of Object.values(s.partials))row.firstChild.textContent+=' · parcial';
+ s.partials={}
+}
+function finish(s,text){
+ if(!current(s)||s.finished)return;
+ s.finished=true;dispose(s);
+ speaker('');show('liveControls',false);show('liveResume',false);show('livePolicy',false);
+ $('liveLines').querySelector('.lvAwait')?.remove();
+ txt('liveState',text||'Reunião encerrada');txt('liveLeave','Fechar');
+ $('liveLeave').classList.remove('danger');show('liveAgain',valid(s)&&s.mode==='live');
+ if($('liveError').textContent===text)feedback('');
+ handoff(s)
+}
+function check(){
+ const s=session;
+ if(!s||!panel.open)return;
+ if(!valid(s)){
+  if(!s.started){exit();notify('A missão mudou. Abra o conselho novamente.');return}
+  finish(s,'A revisão mudou. Abra outra reunião.');show('liveAgain',false)
+ }
+ if(s.started)handoff(s)
+}
+new MutationObserver(check).observe($('dashboard'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+function exit(){
+ const s=session;session=null;
+ if(s){s.abort.abort();dispose(s)}
+ if(panel.open)panel.close();
+ reset($('liveLines'));box.value='';panel.classList.remove('lvActive')
+}
+function leave(){
+ if(session?.rtc)finish(session,'Você saiu da reunião.');
+ else exit()
+}
+$('liveLeave').onclick=leave;
+panel.oncancel=e=>{e.preventDefault();leave()};
+panel.onclose=()=>{if(!panel.open)exit()};
+addEventListener('pagehide',exit);
+function receive(s,e){
+ if(!current(s)||s.finished)return;
+ if(!valid(s)){check();return}
+ switch(e.type){
+ case 'state':txt('liveState',e.text);break;
+ case 'line':displayLine(s,e);break;
+ case 'speaker':speaker(e.role);break;
+ case 'mic':
+  s.active=e.active;s.available=e.available;
+  txt('liveMic',e.active?'Silenciar mic':'Ativar mic');
+  $('liveMic').setAttribute('aria-pressed',String(!!e.active));break;
+ case 'blocked':show('liveResume',true);break;
+ case 'error':feedback(e.text);break;
+ case 'closed':finish(s,e.text);break;
+ }
+}
+function consoleMode(s){
+ s.started=true;show('liveLobby',false);panel.classList.add('lvActive');ui.hidden=false;
+ show('liveControls',true);show('liveLines',true);show('liveAgain',false);show('liveResume',false);feedback('');
+ show('livePolicy',s.mode!=='live');
+ show('liveAudioBar',s.mode!=='texto');
+ show('liveMic',s.mode==='live');show('liveInterrupt',s.mode==='live');show('liveSpeak',false);
+ box.disabled=true;$('liveAsk').disabled=true;
+ handoff(s);
+ if(!s.entries.length){
+  reset($('liveLines'),p(s.mode==='live'?'As legendas aparecem aqui quando a conversa começar.':'Escreva uma pergunta para Produto ou Engenharia.','lvAwait'))
+ }
+ $('liveLines').scrollTop=$('liveLines').scrollHeight;
+}
+async function enter(mic){
+ const s=session;
+ if(!s||!valid(s)||!s.ready||s.started||s.mode!=='live'||posting||!connected)return;
+ stopVoice();consoleMode(s);s.inCall=true;
+ txt('liveState','Conectando as duas vozes…');txt('liveLeave','Sair');
+ $('liveLeave').classList.add('danger');$('liveLeave').focus({preventScroll:true});
+ for(const k of ['liveMic','liveInterrupt'])$(k).disabled=true;
+ txt('liveMic','Microfone');$('liveMic').setAttribute('aria-pressed','false');
+ const version=s.version;
+ try{
+  s.rtc=new OficinaRTC({onEvent:e=>{if(version===s.version)receive(s,e)}});
+  const ok=await s.rtc.start({id:s.id,revision:s.rev,mic,history:transcript(s)});
+  if(!current(s)||s.finished||version!==s.version)return;
+  if(ok===false){finish(s,'A conexão não foi concluída.');return}
+  for(const k of ['liveMic','liveInterrupt','liveText'])$(k).disabled=false;
+  box.oninput();
+  s.start=Date.now();show('liveTimer',true);txt('liveTimer','00:00');
+  s.clock=setInterval(()=>{
+   const n=Math.floor((Date.now()-s.start)/1000);
+   txt('liveTimer',[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':'));
+   if(n>=600)finish(s,'Limite de dez minutos atingido.')
+  },1000)
+ }catch{if(s.version===version)finish(s,'A conexão falhou. Verifique o acesso à API e tente outra vez.')}
+}
+function lastOpinion(){
+ const x=last(speechLines(j).filter(t=>t.text&&['Produto','Engenharia'].includes(t.name)));
+ return x?{text:x.text,role:x.name==='Produto'?'produto':'engenharia'}:null
+}
+function chatControls(s){
+ if(!valid(s)||s.mode==='live'||s.finished)return;
+ const voice=s.mode==='voz';
+ show('liveSpeak',voice&&!!(s.latest||lastOpinion()||s.playback));
+ txt('liveSpeak',s.playback?'Parar áudio':s.latest?'Ouvir última resposta':'Ouvir último parecer');
+ $('liveSpeak').disabled=!!s.request;
+ box.disabled=!!s.request;
+ $('liveAsk').disabled=box.disabled||!box.value.trim()
+}
+function chatState(s){
+ txt('liveState',s.mode==='voz'?'Voz da OpenAI · Microfone desligado':'Somente texto · Microfone desligado');
+ chatControls(s)
+}
+function switchMode(mode,retain=false){
+ const s=session;
+ if(!s||!valid(s)||!Object.hasOwn(modes,mode)||(!retain&&mode===s.mode))return;
+ dispose(s);s.mode=mode;prefer(mode);s.finished=s.started=false;
+ show('liveLines',false);show('liveLobby',true);show('liveRetry',false);ui.hidden=true;
+ txt('liveLeave','Fechar');$('liveLeave').classList.remove('danger');
+ panel.classList.remove('lvActive');panel.scrollTop=0;
+ const canLive=!!window.RTCPeerConnection&&typeof OficinaRTC==='function';
+ const allows=s.ready&&mode==='live'&&canLive;
+ panel.querySelector('.lvJoinButtons').hidden=!allows;
+ $('liveListen').disabled=!allows;$('liveJoin').disabled=!allows||!navigator.mediaDevices?.getUserMedia;
+ const live=mode==='live';
+ panel.querySelector('.lvIntro').textContent=live?'Produto abre a conversa. Engenharia responde. Interrompa quando quiser, por voz ou texto.':'Converse por escrito. Escolha Voz para ouvir as respostas ou Texto para ler em silêncio.';
+ show('liveTerms',live);
+ txt('liveAccess',s.problem||'');
+ if(!s.ready){txt('liveState',s.loading?'Verificando acesso…':s.unavailable);show('liveRetry',!s.loading&&window.isSecureContext);return}
+ if(live){
+  txt('liveState',canLive?'Vozes disponíveis · Microfone desligado':'WebRTC indisponível');
+  if(!canLive)txt('liveAccess','Abra no Safari ou Chrome atualizado ou escolha Voz ou Texto.')
+  else if($('liveJoin').disabled)txt('liveAccess','Este navegador só permite ouvir e escrever.');
+  return
+ }
+ consoleMode(s);chatState(s);
+ txt('livePolicy',mode==='voz'?'Voz de IA · API paga. Ao enviar ou ouvir, você usa a OpenAI.':'Ao enviar, a pergunta e o contexto seguem para a API paga da OpenAI.');
+}
+async function openRoom(mode=preferred,read=null){
+ if(!j||posting||!connected){notify('Aguarde a conexão com a Oficina.');return}
+ if(session)exit();
+ const s=session={id:j.id,scope:scope(j),rev:j.revision,title:short(j),last:'',entries:[],partials:{},abort:new AbortController(),version:0,loading:true};
+ stopVoice();headline();speaker('');
+ txt('liveMission',s.title);
+ panel.showModal();artReady();switchMode(Object.hasOwn(modes,mode)?mode:'live',true);
+ const fail=(title,detail)=>{
+  s.loading=false;s.problem=detail;s.unavailable=title;switchMode(s.mode,true)
+ };
+ if(!window.isSecureContext){
+  fail('Abra a sala segura','Use o endereço local 127.0.0.1 no Mac.');return
+ }
+ const timeout=setTimeout(()=>s.abort.abort(),7500);
+ const version=s.version;
+ try{
+  const r=await fetch('/voz',{method:'POST',headers:{'X-Oficina':'local','Content-Type':'application/json'},signal:s.abort.signal,body:JSON.stringify({op:'status'})});
+  const data=await r.json();
+  if(!valid(s))return;
+  if(!r.ok||!data.ok)throw Error();
+  if(!data.configured){
+   fail('Chave pendente','Salve a chave da OpenAI no Chaves do Mac e verifique novamente.');return
+  }
+  s.loading=false;s.ready=true;
+  const play=read?.text&&s.mode==='voz'&&version===s.version;
+  switchMode(s.mode,true);
+  if(play)speak(s,read)
+ }catch{
+  if(valid(s))fail('Serviço de voz indisponível','Confira a conexão com a Oficina e tente novamente.')
+ }finally{clearTimeout(timeout)}
+}
+window.oficinaVoz=openRoom;
+for(const b of panel.querySelectorAll('[data-mode]'))b.onclick=()=>switchMode(b.dataset.mode);
+$('liveJoin').onclick=()=>enter(true);
+$('liveListen').onclick=()=>enter(false);
+$('liveRetry').onclick=()=>openRoom(session?.mode);
+$('liveAgain').onclick=()=>switchMode('live',true);
+$('liveInterrupt').onclick=()=>session?.rtc?.interrupt();
+$('liveResume').onclick=async()=>{
+ const s=session;if(!s)return;show('liveResume',false);
+ if(s.playback?.audio){playClip(s,s.playback);return}
+ if(!s.rtc)return;
+ const ver=s.version;
+ try{await s.rtc.resumeAudio()}catch{if(current(s)&&s.version===ver&&!s.finished)show('liveResume',true)}
+};
+$('liveMic').onclick=async()=>{
+ const s=session;if(!s?.rtc)return;
+ const ver=s.version;
+ $('liveMic').disabled=true;
+ try{if(s.available)s.rtc.mute(s.active);else await s.rtc.enableMic()}
+ catch{if(current(s)&&ver===s.version)feedback('Microfone indisponível. Você pode digitar sua pergunta.')}
+ finally{if(current(s)&&ver===s.version)$('liveMic').disabled=false}
+};
+async function post(s,payload,controller,fallback){
+ const timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  const r=await fetch('/voz',{method:'POST',redirect:'error',cache:'no-store',
+   headers:{'X-Oficina':'local','Content-Type':'application/json'},signal:controller.signal,
+   body:JSON.stringify({...payload,id:s.id,revision:s.rev})});
+  if(payload.op==='tts'&&r.ok&&['audio/mpeg','audio/wav'].includes((r.headers.get('content-type')||'').split(';')[0].toLowerCase().trim())){
+   const blob=await r.blob();if(blob.size>0)return blob;throw Error()
+  }
+  const data=await r.json();
+  if(!r.ok||!data.ok||payload.op!=='chat'||!['produto','engenharia'].includes(data.role)||typeof data.text!=='string'||!data.text.trim()){
+   const err=Error();err.publicText=typeof data.error==='string'?data.error.slice(0,250):fallback;throw err
+  }
+  return data
+ }catch(err){throw Error(err.publicText||fallback)}
+ finally{clearTimeout(timer)}
+}
+function stopClip(s,p,msg=''){
+ if(!valid(s)||s.playback!==p)return;
+ releaseAudio(s);chatState(s);feedback(msg)
+}
+async function playClip(s,p){
+ try{await p.audio.play()}catch(err){
+  if(!valid(s)||s.playback!==p)return;
+  if(err.name==='NotAllowedError'){
+   show('liveResume',true);txt('liveState','Toque para liberar o áudio.')
+  }else stopClip(s,p,'Não foi possível reproduzir o áudio. O texto continua disponível.')
+ }
+}
+async function speak(s,item){
+ if(!valid(s)||s.mode!=='voz'||s.request||!item?.text||s.finished)return;
+ releaseAudio(s);feedback('');
+ const role=item.role==='engenharia'?'engenharia':'produto';
+ const p=s.playback={controller:new AbortController()};
+ if(item!==s.latest){
+  const record=wrap('lvLine',dom('b',seats[role]+' · Registro da missão'),dom('p',item.text));
+  record.dataset.person=role;
+  const lines=$('liveLines');lines.querySelector('.lvAwait')?.remove();
+  if(lines.lastChild?.lastChild?.textContent!==item.text)lines.append(record);
+  lines.scrollTop=lines.scrollHeight
+ }
+ txt('liveState','Preparando voz de '+seats[role]+'…');chatControls(s);
+ try{
+  const blob=await post(s,{op:'tts',text:item.text.slice(0,2200),role},p.controller,'Não foi possível gerar a voz. A resposta continua no chat.');
+  if(!valid(s)||s.playback!==p)return;
+  p.url=URL.createObjectURL(blob);
+  const audio=p.audio=new Audio(p.url);
+  audio.onended=()=>stopClip(s,p);
+  audio.onerror=()=>stopClip(s,p,'Falha na reprodução do áudio. Tente ouvir de novo.');
+  audio.onplaying=()=>{
+   if(valid(s)&&s.playback===p){speaker(role);txt('liveState',seats[role]+' · Voz da OpenAI')}
+  };
+  playClip(s,p)
+ }catch(err){stopClip(s,p,err.message)}
+}
+$('liveSpeak').onclick=()=>{
+ const s=session;if(!s||s.mode!=='voz')return;
+ if(s.playback)stopClip(s,s.playback);
+ else speak(s,s.latest||lastOpinion())
+};
+async function chat(s,text){
+ releaseAudio(s);feedback('');
+ const history=transcript(s);
+ const c=s.request=new AbortController();
+ displayLine(s,{text,role:'ceo',final:true});
+ txt('liveState','Aguardando resposta…');chatControls(s);
+ try{
+  const reply=await post(s,{op:'chat',text,history},c,'A resposta não chegou. Confira a conexão e tente novamente.');
+  if(!valid(s)||s.request!==c)return;
+  s.request=null;
+  const out={role:reply.role,text:reply.text,final:true};
+  displayLine(s,out);chatState(s);
+  if(s.mode==='voz')speak(s,s.latest)
+ }catch(err){
+  if(!valid(s)||s.request!==c)return;
+  s.request=null;chatState(s);feedback(err.message)
+ }
+}
+box.oninput=()=>{$('liveAsk').disabled=box.disabled||!box.value.trim()};
+function ask(){
+ const s=session;const q=box.value.trim();
+ if(!q||!s||!valid(s)||s.finished||box.disabled)return;
+ if(s.mode==='live'){if(!s.rtc||s.rtc.ask(q)===false)return}
+ else if(!s.request)chat(s,q);else return;
+ box.value='';box.oninput();box.blur()
+}
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ask()}};
+$('liveAsk').onclick=ask;
+$('liveSave').onclick=()=>{
+ const s=session;
+ if(!s?.entries.length)return;
+ const title=s.title+' · Revisão '+s.rev+' · Conversa com IA';
+ const text=[title,...s.entries.map(({time,name,text})=>time+' · '+name+'\n'+text)].join('\n\n');
+ const a=dom('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ a.download='conselho-'+s.id+'-r'+s.rev+'.txt';panel.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+function review(choice){
+ const s=session;
+ if(!s?.last||!valid(s)||posting||!connected)return;
+ if(choice&&(j.phase!=='decision'||j.paused||j.auto))return;
+ const fresh=!choice&&(done(j)||j.limit-j.used<(j.auto?5:7));
+ const key=choice?'choice'+s.scope:fresh?'goal':'feedback'+s.scope;
+ const previous=draft(key);
+ const text=[previous,s.last].filter(Boolean).join('\n');
+ if(text.length>3500){feedback('A fala e o rascunho ultrapassam 3500 caracteres. Baixe a ata e revise o texto.');return}
+ drafts.set(key,text);exit();
+ if(choice){
+  tab('home');$('choice').value=text;saveChoice();go('decisionCard');$('choice').focus({preventScroll:true})
+ }else if(fresh)compose();else give()
+}
+$('liveChoice').onclick=()=>review(true);
+$('liveDraft').onclick=()=>review(false);
+})();
+
+// O link abre a conversa sem iniciar áudio, microfone ou cobrança.
+;(()=>{
+ const url=new URL(location.href),mode=url.searchParams.get('sala');
+ if(!['live','voz','texto'].includes(mode))return;
+ const key=url.searchParams.get('missao');let tries=0;
+ const wait=setInterval(()=>{
+  if(++tries>100){clearInterval(wait);return}
+  if(!j||!connected||(key&&j.id!==key))return;
+  clearInterval(wait);url.searchParams.delete('sala');history.replaceState(null,'',url);
+  if(!$('liveRoom').open&&!$('modal').open)window.oficinaVoz(mode)
+ },100)
+})();
+
+
+</script>
+</body></html>
