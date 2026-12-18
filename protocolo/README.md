@@ -45,3 +45,9 @@ python3 -B protocolo/registro/montar.py captura-ensaio ensaio.mp4 --provas captu
 ```
 
 Use `--modo reuniao` somente para uma reunião autorizada e habilitada. O padrão abre o Chrome em segundo plano com saída de som silenciada. Acrescente `--visivel` para ver a aba. O capturador clica uma vez no botão do modo escolhido e observa as marcas de início e fim. Não ativa o microfone. Ele salva quadros JPEG com os tempos observados, aguarda a confirmação do envio local e exige que o identificador do áudio gravado corresponda ao da sessão. Em falha, preserve os dados e confira a sala antes de uma nova tentativa. O conversor compara os tempos e decodifica o arquivo final. A integridade da mídia não comprova a compreensão pelos agentes.
+
+Para disponibilizar uma cópia local verificada na sala, execute na raiz e recarregue a página da Oficina. O comando confere os hashes do áudio, do índice de quadros, dos metadados e do vídeo. Um vídeo já vinculado fica preservado.
+
+~~~sh
+python3 -B protocolo/registro/vincular.py captura-ensaio ensaio.mp4 captura-ensaio/verificacao
+~~~

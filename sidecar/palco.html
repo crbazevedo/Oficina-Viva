@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09121e">
+<title>Oficina Viva · Conselho</title>
+<style>
+:root{color-scheme:dark;--leite:#fff7e9;--bruma:#acbfd1;--ouro:#ffd09a;--verde:#92e4cf;--tom:var(--verde);--linha:#def3ff22;font:16px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,ol,ul{margin:0}
+body{background:radial-gradient(ellipse at 13% 0,#1b3544,transparent 65%),#09121e;min-height:100svh;color:var(--leite);overflow-wrap:anywhere}
+main{max-width:1416px;margin:auto;padding:0 clamp(14px,3vw,44px) 20px}
+ul,ol{list-style:none;padding:0}
+h1,h2{letter-spacing:-.045em;line-height:1.1}
+header,.marca,.linha,li,.estado,.som{display:flex;align-items:center;gap:12px}
+header,.linha{justify-content:space-between}
+header{min-height:64px;padding-block:9px;font-size:15px;color:var(--bruma)}
+.marca{font-weight:660;font-size:20px;letter-spacing:-.04em;color:var(--leite)}
+.marca svg{color:var(--ouro)}
+time,.numero{font-variant-numeric:tabular-nums}
+#sinal{display:flex;align-items:center;gap:9px}
+#sinal:before,.ponto{content:"";display:inline-block;border-radius:50%;width:7px;height:7px;background:currentColor}
+#sinal.ativo{color:#ffb28d}
+#sinal.ativo:before{box-shadow:0 0 12px currentColor}
+#relogio{font-size:20px;color:var(--leite);margin-left:9px}
+button{font:inherit;background:#14293b;color:var(--verde);border:1px solid #92e4cf65;border-radius:120px;cursor:pointer;min-height:42px;padding:5px 18px}
+#hero{border-radius:25px;background:linear-gradient(90deg,#091626f5 1%,#0b1525c9 40%,#14233815),linear-gradient(0deg,#091623ab,transparent 70%),url('/capa.jpg') center 46%/cover #14273a;box-shadow:inset 0 0 0 1px #ffd69536;padding:24px 30px;min-height:171px}
+.etiqueta{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--ouro);font-weight:690}
+#hero h1{font-size:clamp(32px,3.5vw,52px);margin:7px 0 10px;text-wrap:balance;max-width:36ch}
+#contexto{font-size:clamp(16px,1.36vw,20px);line-height:1.35;max-width:74ch;color:#e1edf7;text-shadow:0 1px 5px #09121e}
+#equipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:17px 0}
+[data-autor=engenharia]{--tom:#a4c9ff}
+[data-autor=qualidade]{--tom:#d5b9ff}
+[data-autor=chief]{--tom:var(--ouro)}
+.painel{min-width:0;border:1px solid var(--linha);border-radius:22px;padding:24px 26px;background:linear-gradient(145deg,#142435eb,#0e1c2acc)}
+#equipe li{position:relative;display:grid;grid-template-columns:auto 1fr auto;padding:17px 19px;gap:13px 14px}
+#equipe b{color:var(--tom);font-size:20px;font-weight:630;letter-spacing:-.03em}
+small,.papel{color:var(--bruma);font-size:15px}
+.papel{display:block}
+.robo{color:var(--tom);border-radius:50%;background:#0a1929;display:grid;place-items:center;width:49px;height:49px;border:1px solid currentColor}
+.robo svg{width:79%}
+#equipe time{justify-self:end;font-size:18px}
+.estado{font-size:15px;grid-column:1/-1;justify-content:space-between;color:var(--bruma);min-height:22px}
+.leu{color:var(--verde);font-size:14px}
+#equipe .fila .estado{color:var(--ouro)}
+#equipe .falando{border-color:var(--tom);box-shadow:inset 0 0 45px #82cfcd12}
+#equipe .falando .robo{box-shadow:0 0 23px -6px currentColor}
+#equipe .falando .estado{color:var(--tom)}
+.medida{display:block;position:absolute;bottom:-1px;left:22px;right:22px;height:3px}
+.medida i{display:block;height:100%;width:0;background:var(--tom);border-radius:50px}
+#sala{display:grid;grid-template-columns:1.72fr 1fr;gap:17px}
+#centro{display:flex;flex-direction:column;min-height:305px;gap:18px}
+#vez{color:var(--tom);font-size:28px}
+#vez span{font-weight:480;letter-spacing:-.01em;font-size:16px;color:var(--bruma)}
+#cronometro{font-size:19px;color:var(--tom)}
+#legendas{font-size:clamp(20px,1.84vw,28px);line-height:1.32;letter-spacing:-.018em;color:var(--leite);flex:1;display:flex;justify-content:center;flex-direction:column}
+#anterior{font-size:.69em;color:var(--bruma);margin:0 0 9px}
+#anterior b,#frase b{color:var(--tom);font-weight:600}
+#atividade{border-top:1px solid var(--linha);padding-top:13px}#status{color:var(--bruma);font-size:16px}
+#status.ativa{color:var(--tom)}
+#atividade{display:flex;align-items:center;gap:12px}
+#pulso{display:flex;align-items:center;gap:3px;height:20px;width:min(42%,125px)}
+#pulso i{flex:1;height:2px;border-radius:3px;background:var(--tom)}
+#final #votos{display:block;margin-top:16px;color:var(--verde)}
+#final #votos:empty{display:none}
+body.compacto #final section,body.compacto #centro,body.compacto #movimentos{padding:16px 22px;min-height:0}
+body.compacto #final h2{margin:10px 0}
+body.compacto #hero{min-height:auto;padding:17px 26px}
+body.compacto #hero h1{font-size:40px}
+body.compacto #eventos li{padding:6px 0}
+body.compacto #equipe{margin:11px 0}
+body.compacto #fundo{margin-top:11px}
+body.compacto #equipe li{padding:12px 17px;gap:8px 12px}
+#movimentos h2{font-size:21px;letter-spacing:-.022em}
+#fila{margin:15px 0 10px;padding:12px 15px;background:#071828a1;border-radius:14px;font-size:17px;color:var(--ouro)}
+#fila:empty{color:var(--bruma)}
+#fila:empty:before{content:"Fila livre"}
+#eventos li{font-size:16px;border-bottom:1px solid #a8d4f112;padding:9px 1px;color:var(--tom)}
+#eventos time{font-size:14px;color:#a2b6c8}
+#eventos li:last-child{border:0}
+#fundo{margin-top:17px;display:grid;gap:17px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#codex,#metricas{display:flex;align-items:center;gap:20px;padding:17px 24px}
+#codex>strong{color:var(--verde);font-size:25px;letter-spacing:-.04em}
+#codex small{display:block;white-space:nowrap;font-weight:500;letter-spacing:normal}
+#barras{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 23px}
+#barras>div{min-width:0}
+#barras span{display:flex;justify-content:space-between;color:var(--bruma);font-size:14px;gap:6px}
+#barras b{font-weight:570;color:#f5f9fc}
+#barras i{height:4px;display:block;background:#82a7b926;margin-top:4px;border-radius:4px}
+#barras em{display:block;height:100%;border-radius:4px;background:var(--verde)}
+#metricas{justify-content:space-between}
+#metricas b{display:block;font-size:23px;color:var(--ouro);letter-spacing:-.04em}
+#metricas small{font-size:14px}
+#placar{font-size:15px;color:var(--verde);margin-top:10px;display:block}
+#final{display:grid;grid-template-columns:1.55fr 1fr;gap:17px}
+#final section{padding:27px;min-height:292px}
+#final h2{margin:17px 0;color:var(--leite);font-size:clamp(23px,2.04vw,33px);line-height:1.24;letter-spacing:-.025em}
+#final p{font-size:19px;color:var(--bruma)}
+#final #proximo{font-size:24px;font-weight:530;color:#e3f6f1;margin-top:17px}
+footer{display:flex;justify-content:space-between;gap:15px;font-size:13px;color:#99afc5;padding:10px 4px}
+@media(max-width:1120px){
+ #equipe li{gap:10px 8px;padding:15px}.robo{width:37px;height:37px}
+ #equipe time{font-size:15px}
+ #metricas{gap:10px}#metricas small{font-size:12px}
+}
+@media(max-width:960px){
+ #equipe{grid-template-columns:1fr 1fr}
+ #sala,#final,#fundo{grid-template-columns:1fr}
+ #final section{min-height:auto}
+}
+@media(max-width:620px){
+ header{font-size:12px;gap:4px}header .linha{gap:7px}#relogio{font-size:14px;margin:0}
+ .marca{font-size:15px;gap:5px}.marca svg{width:24px}
+ #sinal{gap:5px}button{font-size:13px;padding:5px 11px}
+ #hero,.painel,#codex,#metricas,#final section{padding:15px;border-radius:16px}
+ #hero{min-height:115px}#hero h1{font-size:27px}
+ #contexto,.etiqueta{font-size:14px}.etiqueta{font-size:10px}
+ #equipe,#sala,#final,#fundo{gap:8px;margin:8px 0}
+ #equipe li{padding:11px;grid-template-columns:1fr auto;gap:5px}
+ #equipe b,#equipe time{font-size:15px}.papel{font-size:12px}
+ .robo{display:none}
+ #equipe .estado{font-size:12px;gap:3px;min-height:17px}.leu{font-size:12px}
+ .leu span{display:none}
+ #centro{min-height:220px;gap:11px}#vez{font-size:22px}#vez span{font-size:13px}
+ #legendas{font-size:18px}#status{font-size:14px;padding-top:10px}
+ #codex{display:block}#codex>strong{display:flex;align-items:baseline;gap:8px;font-size:19px}
+ #barras{grid-template-columns:repeat(2,1fr)}
+ #metricas{gap:6px}#metricas b{font-size:19px}#metricas small{font-size:11px}
+ #final #proximo{font-size:20px}
+ footer{font-size:11px}
+}
+@media(max-width:360px){header{flex-wrap:wrap}.marca{font-size:14px}.marca svg{width:19px}#sinal{font-size:11px}.papel{font-size:11px}#metricas{padding:10px}#metricas small{font-size:10px}#relogio{display:none}}
+</style>
+<main>
+<header>
+ <div class="marca"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M7 15v2m4-6v10m5-14v18m5-13v8m4-5v2"/></svg> Oficina Viva</div>
+ <div class="linha"><button id="som" aria-pressed="false">Ouvir</button><span id="sinal" role="status">Conectando</span><time id="relogio">00:00</time></div>
+</header>
+<section id="hero">
+ <span id="rotulo" class="etiqueta">Conselho · Para Carlos</span>
+ <h1 id="titulo">Tempo em paralelo</h1><p id="contexto"></p>
+</section>
+<ul id="equipe" aria-label="Participantes"></ul>
+<template id="pessoa">
+<li class="painel">
+ <div class="robo"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M8 14q0-4 4-4h12q4 0 4 4v10q0 4-4 4H12q-4 0-4-4zM18 6v4M6 16v5m24-5v5"/><circle cx="18" cy="5" r="1.5"/><path class="olhos"/></svg></div>
+ <div><b></b><span class="papel"></span></div><time>00:00</time>
+ <div class="estado"><span class="postura"></span><span class="leu" hidden title="Pré-leitura confirmada">✓ <span>Leu</span></span></div>
+ <div class="medida"><i></i></div>
+</li>
+</template>
+<div id="sala">
+ <section id="centro" class="painel">
+  <div class="linha"><h2 id="vez">Em pauta</h2><time id="cronometro"></time></div>
+  <div id="legendas" aria-live="polite"><p id="anterior"></p><p id="frase">Aguardando a abertura</p></div>
+  <div id="atividade"><p id="status">Sala de deliberação</p><div id="pulso" aria-hidden="true"></div></div>
+ </section>
+ <aside id="movimentos" class="painel">
+  <div class="linha"><h2>Na sala</h2><small id="turnos"></small></div>
+  <p id="fila"></p><ol id="eventos"></ol><span id="placar"></span>
+ </aside>
+</div>
+<div id="final" hidden>
+ <section class="painel"><span class="etiqueta" id="desfecho"></span><h2 id="decisao"></h2><p id="resumo"></p></section>
+ <section class="painel"><span class="etiqueta">Próximo passo</span><p id="proximo"></p><span id="votos"></span></section>
+</div>
+<div id="fundo">
+ <section id="codex" class="painel"><strong><span id="chamadas" class="numero">0</span><small>Codex</small></strong><div id="barras"></div></section>
+ <section id="metricas" class="painel">
+  <div><b id="impressoes">0</b><small>Impressões</small></div>
+  <div><b id="pedidos">0</b><small>Pedidos</small></div>
+  <div><b id="interrupcoes">0</b><small>Interrupções</small></div>
+  <div><b id="buscas">0</b><small>Buscas</small></div>
+ </section>
+</div>
+<footer><span>Codex · Voz local</span><span id="rodape"></span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const texto=(id,t)=>$(id).textContent=t??''
+const criar=(tipo,t)=>{const x=document.createElement(tipo); x.textContent=t;return x}
+const tempo=ms=>[Math.floor(Math.max(0,ms)/60000),Math.floor(Math.max(0,ms)/1000)%60].map(x=>String(x).padStart(2,'0')).join(':')
+const captura=new URLSearchParams(location.search).get('captura')==='1'
+$('som').hidden=captura
+const papeis={
+ produto:['Lia','Produto','M13 20v-1a1.8 1.8 0 0 1 3.6 0v1M20 20v-1a1.8 1.8 0 0 1 3.6 0v1'],
+ chief:['Caio','Chief of Staff','M13 17v3m10-3v3'],
+ engenharia:['Tom','Engenharia','M12 18h4m4 0h4'],
+ qualidade:['Bia','Qualidade','M11 17l4 2-4 2m13-4-4 2 4 2']
+}
+const lugares=new Map(),fila=new Set(),votos=new Map(),categorias=new Map()
+const totais={chamadas:0,impressoes:0,pedidos:0,interrupcoes:0,buscas:0}
+const nome=id=>lugares.get(id)?.nome||'Conselho'
+const simples=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+for(const [id,[nome,cargo,olhos]] of Object.entries(papeis)){
+ const el=$('pessoa').content.firstElementChild.cloneNode(true)
+ el.dataset.autor=id
+ el.querySelector('b').textContent=nome
+ el.querySelector('.papel').textContent=cargo
+ el.querySelector('.olhos').setAttribute('d',olhos)
+ lugares.set(id,{el,nome,estado:'Aguardando',ms:0})
+ $('equipe').append(el)
+}
+let zero=null,fim=null,fala=null,turno=null,acumulado=0,legenda=null,fonte=null,som=null,ativado=false,entrega=0
+const agora=()=>fim??(zero===null?0:performance.now()-zero)
+const noAr=()=>fala&&agora()<fala.ms+fala.duracao_ms
+const decorrido=()=>fala?Math.min(fala.duracao_ms,Math.max(0,agora()-fala.ms)):0
+// Um único arquivo de voz por vez. A página não transmite o áudio a nenhum agente.
+const barras=Array.from({length:22},()=>criar('i',''))
+$('pulso').append(...barras)
+let dadosSom=null,decodificar=null,promessa=null
+function carregar(e){
+ dadosSom=null
+ if(!noAr())return
+ const arquivo=String(e.arquivo||'').replace(/^\/audio\//,'')
+ if(!/^[a-z0-9_-]+[.]wav$/i.test(arquivo))return
+ decodificar??=new OfflineAudioContext(1,1,24000)
+ promessa=fetch('/audio/'+arquivo,{cache:'no-store'}).then(r=>{
+  if(!r.ok)throw Error()
+  return r.arrayBuffer()
+ }).then(bytes=>decodificar.decodeAudioData(bytes)).then(buf=>{
+  if(fala===e)dadosSom=buf
+  return buf
+ }).catch(()=>{if(fala===e)texto('rodape','Falha ao ler este trecho')})
+ reproduzir(e)
+}
+// RMS real, um bloco de 20 ms por barra. Nunca mostrar o futuro do áudio.
+function nivel(){
+ const b=noAr()&&dadosSom,x=b&&b.getChannelData(0)
+ const fim=b?Math.min(x.length,Math.floor(decorrido()*b.sampleRate/1000)):0
+ const n=b?Math.floor(b.sampleRate*.02):0
+ barras.forEach((barra,i)=>{
+  const z=fim-n*(barras.length-1-i)
+  let soma=0
+  if(b)for(let j=Math.max(0,z-n);j<z;j++)soma+=x[j]*x[j]
+  const rms=soma?Math.sqrt(soma/n):0
+  barra.style.height=(2+18*Math.min(1,Math.log10(1+32*rms)))+'px'
+  barra.style.opacity=rms>.002?'1':'.23'
+ })
+}
+// O observador que entra tarde ouve só a parte restante da fala.
+async function reproduzir(e){
+ if(!ativado||!e||!noAr())return
+ const seq=++entrega
+ try{
+  const buffer=await promessa
+  if(!buffer||seq!==entrega||!ativado||fala!==e)return
+  const atraso=(agora()-e.ms)/1000
+  if(atraso>=buffer.duration)return
+  fonte?.stop()
+  fonte=som.createBufferSource()
+  fonte.buffer=buffer
+  fonte.connect(som.destination)
+  fonte.start(som.currentTime+Math.max(0,-atraso),atraso>.06?atraso:0)
+ }catch{if(seq===entrega)texto('rodape','Falha ao reproduzir este trecho')}
+}
+$('som').onclick=async()=>{
+ if(!ativado){
+  try{
+   som??=new AudioContext()
+   await som.resume()
+   ativado=true
+   reproduzir(fala)
+  }catch{texto('rodape','O navegador não liberou o áudio.');return}
+ }else{ativado=false;entrega++;fonte?.stop()}
+ texto('som',ativado?'Silenciar':'Ouvir')
+ $('som').setAttribute('aria-pressed',String(ativado))
+}
+function desenhar(){
+ nivel()
+ texto('relogio',tempo(agora()))
+ const total=[...lugares.values()].reduce((n,p)=>n+p.ms,0)+decorrido()
+ for(const [id,p] of lugares){
+  const ativo=fala?.autor===id,visivel=ativo&&noAr()
+  const duracao=p.ms+(ativo?decorrido():0)
+  p.el.querySelector('time').textContent=tempo(duracao)
+  p.el.querySelector('.medida i').style.width=(total?duracao/total*100:0)+'%'
+  p.el.classList.toggle('falando',!!visivel)
+  p.el.classList.toggle('fila',fila.has(id))
+  const s=visivel?'Falando':fim!==null?(votos.get(id)||'Concluído'):fila.has(id)?'✋ '+(p.estado==='Reconsiderando'?p.estado:'Na fila'):p.estado
+  p.el.querySelector('.postura').textContent=s
+ }
+ if(turno!==null)texto('cronometro',tempo(acumulado+decorrido()))
+}
+function painel(){
+ const max=Math.max(1,...categorias.values())
+ $('barras').replaceChildren()
+ for(const [k,n] of [...categorias].sort((a,b)=>b[1]-a[1]).slice(0,6)){
+  const linha=criar('div',''),valor=criar('span',k),barra=criar('i',''),medida=criar('em','')
+  valor.append(criar('b',n))
+  medida.style.width=(n/max*100)+'%'
+  barra.append(medida);linha.append(valor,barra)
+  $('barras').append(linha)
+ }
+ for(const k of Object.keys(totais))texto(k,totais[k])
+ texto('fila',Array.from(fila,(k,i)=>(i+1)+' · '+nome(k)).join('  /  '))
+ texto('placar',Array.from(votos,([k,v])=>nome(k)+' · '+v).join('  /  '))
+}
+function evento(e,t){
+ const li=criar('li','')
+ li.dataset.autor=e.autor
+ li.append(criar('time',tempo(e.ms)),criar('span',nome(e.autor)+' '+t))
+ $('eventos').prepend(li)
+ while($('eventos').children.length>4)$('eventos').lastChild.remove()
+}
+function escrever(el,autor,t){
+ el.replaceChildren()
+ if(!t)return
+ el.dataset.autor=autor
+ el.append(criar('b',nome(autor)+' · '),document.createTextNode('  '+t))
+}
+function terminarFala(){
+ if(!fala)return
+ const duracao=fala.duracao_ms
+ const p=lugares.get(fala.autor)
+ if(p){p.ms+=duracao;if(p.estado==='Falando')p.estado='Ouvindo'}
+ acumulado+=duracao
+ fala=null;promessa=null;dadosSom=null
+ $('status').classList.remove('ativa')
+ texto('status','Canal livre')
+}
+function concluir(e){
+ texto('votos',$('placar').textContent)
+ terminarFala()
+ fim=e.ms
+ $('sala').hidden=true
+ $('som').hidden=true
+ $('final').hidden=false
+ $('sinal').classList.remove('ativo')
+ texto('sinal','Resumo')
+ fila.clear()
+ texto('desfecho',e.status||'Resultado da sessão')
+ texto('decisao',e.decisao||'Sem decisão registrada')
+ texto('proximo',e.proximo||'Sem próximo passo registrado')
+ const repetido=e.resumo&&simples(e.decisao).includes(simples(e.resumo))
+ texto('resumo',!repetido?e.resumo:'')
+ for(const k of Object.keys(totais))totais[k]=e.metricas?.[k]??totais[k]
+ texto('rodape',[(e.metricas?.turnos??turno??0)+' turnos',e.metricas?.votos!=null?e.metricas.votos+' votos':'',tempo(fim)+' de sessão'].filter(Boolean).join(' · '))
+}
+function processar(e){
+ const a=e.autor,p=lugares.get(a)
+ switch(e.tipo){
+  case 'inicio':
+   $('sinal').classList.add('ativo')
+   texto('sinal','Ao vivo')
+   texto('titulo',e.titulo||'Tempo em paralelo')
+   texto('contexto',e.contexto)
+   for(const [k,x] of lugares){
+    x.estado='Ouvindo'
+    x.el.querySelector('.leu').hidden=!(Array.isArray(e.leituras)?e.leituras.includes(k):e.leituras?.[k])
+   }
+   break
+  case 'estado':
+   if(p&&e.estado)p.estado=e.estado==='falando'?'Preparando':e.estado[0].toUpperCase()+e.estado.slice(1)
+   break
+  case 'codex':{
+   totais.chamadas++
+   const key=simples(e.categoria)
+   const k=({negociacao:'Negociação',sintese:'Síntese',escuta:'Escuta',reserva:'Reserva',fala:'Fala',voto:'Voto',pauta:'Pauta'})[key]||'Outras'
+   categorias.set(k,(categorias.get(k)||0)+1)
+   break
+  }
+  case 'stream':
+   if(Number.isFinite(e.caracteres))texto('rodape',nome(a)+' · '+e.caracteres+' caracteres em fluxo')
+   return
+  case 'impressao':totais.impressoes++;break
+  case 'busca':totais.buscas++;break
+  case 'pedido':totais.pedidos++;fila.add(a);evento(e,e.acao==='intervir'?'pediu uma pausa':'pediu a palavra');break
+  case 'revisao':evento(e,e.acao==='intervir'?'pediu uma pausa':'reviu o pedido');break
+  case 'negociacao':
+   if(e.aplicada)evento(e,({ceder:'aceitou ceder',breve:'abriu espaço',concluir:'vai concluir antes'})[e.acao]||'respondeu ao pedido')
+   break
+  case 'concessao':evento(e,'recebeu a vez');break
+  case 'retirada':fila.delete(a);evento(e,'retirou o pedido');break
+  case 'retomada':evento(e,'retomou a fala');break
+  case 'devolucao':evento(e,'devolveu a vez');break
+  case 'interrupcao':totais.interrupcoes++;evento(e,'interveio');break
+  case 'consulta':
+   votos.clear()
+   evento({...e,autor:'chief'},'abriu a votação')
+   break
+  case 'reabertura':
+   votos.clear()
+   evento(e,'reabriu o debate')
+   break
+  case 'voto_pendente':
+   votos.set(a,'Pendente')
+   evento(e,'aguarda confirmação')
+   break
+  case 'voto':
+   votos.set(a,({sim:'Sim',nao:'Não',ressalva:'Ressalva'})[simples(e.voto)]||String(e.voto||'Registrado'))
+   evento(e,'votou')
+   break
+  case 'fala':
+   terminarFala()
+   if(e.turno!==turno)acumulado=0
+   turno=e.turno;fala=e
+   fila.delete(a)
+   $('centro').dataset.autor=a
+   texto('vez',nome(a))
+   $('vez').append(criar('span','  ·  '+(papeis[a]?.[1]||'')))
+   texto('turnos','Turno '+turno)
+   texto('status','●  Falando agora')
+   $('status').classList.add('ativa')
+   if(!legenda)texto('frase','')
+   carregar(e)
+   break
+  case 'fim_fala':
+   if(fala&&(!e.autor||fala.autor===e.autor)&&(!e.turno||e.turno===turno))terminarFala()
+   break
+  case 'legenda':
+   if(legenda)escrever($('anterior'),legenda.autor,legenda.texto)
+   legenda=e
+   escrever($('frase'),a,e.texto)
+   break
+  case 'fim':concluir(e);break
+ }
+ painel();desenhar()
+ // Reduzir apenas blocos longos em gravações. Nunca apagar legenda para forçar encaixe.
+ if(captura&&document.body.scrollHeight>innerHeight){
+  document.body.classList.add('compacto')
+  const blocos=['contexto','legendas','decisao','proximo','resumo'].map($)
+  for(let i=0;i<14&&document.body.scrollHeight>innerHeight;i++){
+   for(const bloco of blocos){
+    const tamanho=parseFloat(getComputedStyle(bloco).fontSize)
+    if(tamanho>15)bloco.style.fontSize=(tamanho-1)+'px'
+   }
+  }
+ }
+}
+const sse=new EventSource('/eventos')
+const recebido=new Set()
+const registro=window.palco={conectado:false,zero:null,fim:null,erro:null,eventos:0}
+sse.onopen=()=>{registro.conectado=true;texto('sinal',zero===null?'Em espera':'Ao vivo')}
+sse.onerror=()=>{registro.conectado=false;if(fim===null)texto('sinal','Reconectando')}
+sse.onmessage=({data,lastEventId})=>{
+ if(lastEventId&&recebido.has(lastEventId))return
+ if(lastEventId)recebido.add(lastEventId)
+ try{
+  const e=JSON.parse(data),instante=performance.now()
+  if(e.tipo==='inicio'||zero===null&&e.ms_agora!==undefined){
+   zero=instante-(e.ms_agora??e.ms)
+   registro.zero=zero
+  }
+  registro.eventos++
+  processar(e)
+  if(e.tipo==='fim'){registro.fim=e.ms;sse.close()}
+ }catch(err){registro.erro=String(err);console.error(err)}
+}
+desenhar()
+setInterval(()=>{if(fim===null)desenhar()},150)
+</script>
+</html>

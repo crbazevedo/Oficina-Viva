@@ -10,6 +10,7 @@ async function main() {
   const {values:o} = parseArgs({options:{modo:{type:'string'},url:{type:'string'},saida:{type:'string'},visivel:{type:'boolean'}}})
   assert.ok(['prova','reuniao'].includes(o.modo) && o.saida && /^http:\/\/127\.0\.0\.1:\d{1,5}\/?$/.test(o.url),uso)
   const base = new URL(o.url)
+  base.search='?palco=1'
   const {chromium} = require('playwright')
   const dest = path.resolve(o.saida)
   process.umask(0o077)
@@ -22,7 +23,10 @@ async function main() {
   ]})
   try {
     const p=await b.newPage({viewport:{width:1440,height:900}})
+    p.on('pageerror',e=>console.log(e.message.slice(0,120)))
+    await p.exposeFunction('observar',e=>fs.appendFileSync(path.join(dest,'eventos.jsonl'),JSON.stringify(e)+'\n'))
     await p.addInitScript(()=>{
+      document.addEventListener('oficina:evento',e=>window.observar(e.detail))
       const marcas=[]
       document.addEventListener('oficina:gravacao',e=>{
         const {tipo,id}=e.detail

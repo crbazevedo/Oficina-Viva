@@ -4,11 +4,14 @@ Um estúdio de desenvolvimento e uma sala em que quatro agentes discutem uma pro
 
 | Para | Entrada | O que acontece |
 |---|---|---|
+| Reunir pelo Codex com voz do Mac | [Modo Codex](sidecar/README.md) · porta 18764 | A conta ChatGPT do CLI produz texto incremental. O Mac dá voz aos participantes. Não requer chave de API. |
 | Abrir a sala Live | [live](live/README.md) · porta 18763 | Produto, Engenharia, Qualidade e Chief of Staff com sessões de voz separadas. |
 | Preparar uma pauta ou gravar o palco em MP4 | [protocolo](protocolo/README.md) | Pré-leitura, comentários, respostas, prioridade e ferramentas de captura. |
 | Criar uma ferramenta web | [estudio](estudio/README.md) · porta 18743 | Fluxo local com Codex, planejamento, execução e testes de interface. |
 
 ## Primeira execução no Mac
+
+Para o [modo Codex](sidecar/README.md), siga as instruções próprias da sala. Os comandos de configuração de chave abaixo são para o modo Live.
 
 Requer Python 3.9+, Node moderno, Chrome, Command Line Tools do macOS e a voz local Luciana em português do Brasil. Para gerar código e preparar pautas, configure o Codex CLI. O Live usa a API da OpenAI e tem cobrança própria. A sala pode ser aberta sem iniciar uma chamada.
 
@@ -20,7 +23,7 @@ make chaves
 make live
 ~~~
 
-Se a chave já estiver configurada, pule o comando de salvamento. Abra [Oficina Viva no Mac](http://127.0.0.1:18763/) e selecione **Prova de escuta** para iniciar um ensaio gravado e pago com quatro sessões. O microfone pessoal fica desligado no ensaio. Para iniciar o [Estúdio](http://127.0.0.1:18743/), rode `make studio` em outro terminal.
+Se a chave já estiver configurada, pule o comando de salvamento. Abra [Oficina Viva no Mac](http://127.0.0.1:18763/) e selecione **Ensaio de escuta** para iniciar um ensaio gravado e pago com quatro sessões. O ensaio é opcional. Uma pauta preparada libera a reunião diretamente. Os agentes podem pedir esclarecimentos e responder uns aos outros em voz. Para iniciar o [Estúdio](http://127.0.0.1:18743/), rode `make studio` em outro terminal.
 
 ## Antes da primeira reunião
 

@@ -40,3 +40,14 @@ OficinaChaves
 **/entrada.json
 **/ata.json
 **/backlog.json
+**/informe.json
+# Artefatos de deliberação do modo Codex
+**/missao.json
+**/Pre-leitura.md
+**/Ata.html
+**/causalidade.json
+**/pausas.json
+**/Fluidez.html
+**/provas-mp4/
+**/frames/
+**/meta.json
