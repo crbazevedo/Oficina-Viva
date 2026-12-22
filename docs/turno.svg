@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 222" role="img" aria-labelledby="title desc">
 <title id="title">O pedido de fala pode mudar</title>
-<desc id="desc">Uma impressão pode gerar um pedido. Ao receber ceder, a sala revalida a situação. Com o pedido ativo e condições válidas concede a vez. Se houver retirada ou intervenção humana, descarta a concessão.</desc>
+<desc id="desc">Uma impressão pode gerar um pedido. Quando o orador aceita ceder, a sala revalida o pedido antes de dar a vez. Se houver retirada ou intervenção humana, descarta a concessão.</desc>
 <rect width="700" height="222" rx="18" fill="#102f32"/>
 <g fill="none" stroke="#a8e4cc" stroke-width="2">
 <path d="M48 72H650m-9-6 9 6-9 6M420 72v88h230m-9-6 9 6-9 6"/>

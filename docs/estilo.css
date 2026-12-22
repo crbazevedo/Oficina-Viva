@@ -3,7 +3,7 @@ body{margin:auto;width:min(90%,740px);background:#f9f8f2;color:#143639;font:1.08
 header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 header{justify-content:space-between;padding:1.5rem 0;border-bottom:1px solid #aec5bb}
 nav,footer,figcaption,small{font-size:.91rem}
-a,summary,.tag{color:#106452}
+a,.tag{color:#106452}
 a{text-underline-offset:.25em}
 .tag{margin-top:4rem;font:bold .79rem/1.6 system-ui;letter-spacing:.11em;text-transform:uppercase}
 h1,h2,.lead{font-family:Georgia,serif;font-weight:400;text-wrap:balance}

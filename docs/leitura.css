@@ -1,0 +1,110 @@
+.nota{border-block:1px solid #aec5bb;margin:1.5rem 0;padding:.85rem 0;font-size:1rem}
+.nota>h3,.nota>h4,.esquema>h4{color:#106452;font-size:1em;font-weight:600;line-height:1.4;margin:0}
+.nota>:last-child{margin-bottom:0}
+.esquema{font-size:1rem}
+.esquema .choices small{display:block;font-weight:400;margin-top:.25rem}
+.esquema .choices span code{display:inline-block}
+.esquema pre{margin-bottom:.6rem}
+.nota small,.view small{display:block;color:#455e5a;margin-top:.85rem}
+h3{scroll-margin-top:1.5rem}
+.loops,.trace,.state{background:#dfede4;border-radius:1rem;padding:clamp(.75rem,3vw,1.4rem)}
+.cycle,.state{text-align:center}
+.cycle{background:white;border-radius:.8rem;padding:.85rem .45rem}
+.cycle>div,.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.4rem;align-items:center;margin:.55rem 0;font-size:1rem}
+.cycle span,.path span{display:grid;place-items:center;align-self:stretch;line-height:1.35;padding:.65rem .2rem;border-radius:.5rem;background:#dfede4;font-weight:600}
+.cycle.outer{background:#102f32;color:white}
+.outer span{background:#255052}
+.cycle small{color:#106452}
+.outer small{color:#d2f0e1}
+.cross{display:flex;justify-content:space-around;font-size:.9rem;padding:.55rem 0;font-weight:600;color:#106452}
+.play{margin-bottom:0}
+.view{margin-top:1rem;padding-top:1rem;border-top:1px solid #9fbbae;font-size:1rem}
+.quote{font:1.38rem/1.35 Georgia,serif;text-wrap:pretty}
+.path{margin:1.1rem 0;text-align:center}
+.path span,.state b{background:white}
+.path span:last-child{background:#f6cc80;color:#143639}
+.alt{margin-top:.9rem;padding-left:.85rem;border-left:2px solid #518778;color:#35544f}
+.state{display:grid;justify-items:center;gap:.4rem}
+.state b{border-radius:.45rem;padding:.55rem;width:min(90%,17rem)}
+.state span{color:#106452;font-size:.9rem}
+.gesture{font:1.3rem/1.35 Georgia,serif}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem}
+dt{font-weight:650;color:#106452}
+dd{margin:0}
+.trace{font-variant-numeric:tabular-nums}
+.voicebar{margin-top:.4rem;height:1rem;background:#106452;border-radius:.3rem}
+.ticks{display:flex;justify-content:space-between;font-size:.9rem}
+.lat{position:relative;height:2rem}
+.lat span{position:absolute;background:#102f32;border-inline:4px solid #da8145;color:white;text-align:center;border-radius:.25rem}
+@media(max-width:570px){
+ .cycle>div,.path{font-size:.84rem;gap:.18rem;grid-template-columns:auto min-content auto min-content auto}
+ .cross{font-size:.83rem}
+ .quote{font-size:1.2rem}
+ .view,.nota{font-size:.96rem}
+ .cycle span,.path span{overflow-wrap:anywhere;hyphens:auto}
+}
+@media(max-width:410px){
+ .cycle>div,.path{font-size:.78rem;gap:.12rem}
+ .cycle span,.path span{padding-inline:.1rem}
+ .cross{font-size:.75rem}
+}
+#cortes .gesture{margin:.3rem 0 1.2rem}
+.timeplot{position:relative;padding-top:1.55rem}
+.timeplot svg{display:block;width:100%;height:3.8rem;background:#f9f8f2;border-radius:.4rem}
+.timeplot i,.timeplot b{position:absolute;top:1.55rem;bottom:0;border-left:2px solid #bc5425}
+.timeplot b{left:0;border-color:#102f32;border-width:1px}
+.speakers span{position:absolute;top:0;display:flex;justify-content:center;font-size:.89rem;font-weight:650}
+.ticks,.listen output,.heard time{font-size:.85rem;font-variant-numeric:tabular-nums}
+.listen:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.listen button{font:600 .86rem system-ui;color:#106452;background:transparent;border:1px solid #106452;border-radius:2rem;padding:.4rem .72rem;cursor:pointer}
+.listen .start{color:white;background:#106452}
+.listen button:focus-visible{outline:3px solid #845509;outline-offset:2px}
+.heard>div{display:grid;grid-template-columns:5.2rem 1fr;gap:.35rem;border-top:1px solid #aec5bb;padding:.65rem 0}
+.heard time{margin-top:.15rem;color:#106452;font-weight:650}
+#cortes .nota{margin-bottom:0;border-bottom:none}
+#cortes .nota p{display:block}
+@media(max-width:500px){.heard>div{grid-template-columns:1fr}.listen button{font-size:.8rem}.gesture{font-size:1.2rem}}
+
+/* Seção 02 · da escuta à voz */
+.fio figcaption{padding:0 0 .75rem}
+.fio .rede{background:#dfede4;padding:clamp(.55rem,2vw,1rem);border-radius:1rem;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.fio .bloco,.fio .condicional,.fio .direta,.fio .som{background:white;border-radius:.7rem;padding:.8rem 1rem}
+.fio b{display:block;color:#106452}
+.fio .dados{display:block;white-space:pre-wrap;margin:.35rem 0}
+.fio .som{display:flex;align-items:center;justify-content:center;gap:.65rem;background:#102f32;color:white}
+.fio .som b,.fio .som svg,.fio .gesture{color:#f6cc80}
+.fio .elo,.fio .juncao{text-align:center;font-weight:600;color:#106452;padding:.42rem 0;font-size:.93rem}
+.fio .dupla,.fio .vias,.fio .juncao{display:grid;gap:.7rem;grid-template-columns:2fr 3fr}
+.fio .dupla{margin-top:.6rem;border-top:1px solid #aec5bb;padding-top:.55rem;font-size:.94rem}
+.fio .vias{font-size:.96rem}
+.fio .condicional{border:2px dashed #518778}
+.fio .direta{display:flex;flex-direction:column;text-align:center;align-items:center;gap:.65rem}
+.fio .direta i{width:14px;flex:1;background:#106452;clip-path:polygon(43% 0,57% 0,57% calc(100% - 10px),100% calc(100% - 10px),50% 100%,0 calc(100% - 10px),43% calc(100% - 10px))}
+.fio .juncao{font-size:1.35rem;padding:0}
+.fio .final{display:block;text-align:center}
+.fio .gesture{margin-top:.6rem}
+@media(max-width:640px){
+ .fio .dupla{grid-template-columns:1fr}
+ .fio .vias,.fio .juncao{grid-template-columns:2.2rem minmax(0,1fr);gap:.4rem}
+ .fio .direta{display:contents}
+ .fio .direta b,.fio .direta code{grid-column:1/-1;background:white}
+ .fio .direta b{padding:.5rem 0 .2rem;border-radius:.65rem .65rem 0 0}
+ .fio .direta code{margin-top:-.4rem;padding:.15rem 0 .4rem}
+ .fio .direta code:last-child{border-radius:0 0 .65rem .65rem}
+ .fio .direta i{clip-path:none;width:2px;grid-row:4;align-self:stretch;justify-self:center}
+ .fio .condicional{grid-column:2;grid-row:4}
+ .fio .bloco,.fio .condicional,.fio .som{padding:.65rem}
+ .fio .som{gap:.35rem}
+}
+
+/* Fragmentos de código da figura */
+.fio code{font: .91rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.fio .dados{padding:.45rem .6rem;background:#f1f6f2;border-radius:.4rem}
+.fio .chave,.fio .operacao{color:#095846;font-weight:600}
+.fio .valor{color:#8a421b}
+.fio .numero{color:#354e86;font-weight:600}
+.fio .pontuacao{color:#495f60}
+.fio .final .dados{background:#193e40}
+.fio .final .chave{color:#a9e8cf}
+.fio .final .valor{color:#f6cc80}
+.fio .final .pontuacao{color:#d6e5e3}
