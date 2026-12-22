@@ -30,7 +30,7 @@ this.rt(p,{audio:{mimeType:'audio/pcm;rate=16000',data:b64(pcm)}})
 this.bytes+=pcm.byteLength;this.blocos.push(pcm.slice())
 ```
 
-O envio é contínuo durante a fala. A [análise parcial](previa/sala/escuta.js#L118-L150) ocorre em momentos selecionados. O [artigo do GitHub Pages](https://crbazevedo.github.io/Oficina-Viva/) explica o padrão e os limites da evidência. A [fonte do artigo](docs/index.html) fica em `docs/`. A reunião é um caso de uso experimental. Os testes locais exercitam regras de coordenação e ainda mostram falhas na atribuição de áudio. Esta prévia não foi validada em uso real.
+O envio é contínuo durante a fala. A [análise parcial](previa/sala/escuta.js#L118-L150) ocorre em momentos selecionados. O [artigo do GitHub Pages](https://crbazevedo.github.io/Oficina-Viva/) explica o padrão e os limites da evidência. A [fonte do artigo](docs/index.html) fica em `docs/`. A reunião é um caso de uso experimental. Os testes locais exercitam regras de coordenação e ainda mostram falhas na atribuição de áudio. A confiabilidade ponta a ponta desta prévia ainda não foi demonstrada em uso real.
 
 ### Trecho: reservas e acessibilidade
 
@@ -42,7 +42,7 @@ O diário local registra a fala de Lia de 02:32,8 a 02:40,8. Por volta de 02:43,
 
 ReCoTurn separa reflexão, coordenação e tomada de vez, permitindo formar e negociar um pedido sem esperar o fim da fala. Na prévia atual, [live.js](previa/sala/live.js#L319-L322) encaminha áudio aos ouvintes; [escuta.js](previa/sala/escuta.js#L118-L145) avalia em marcos sujeitos a limites; e [impressoes.js](previa/sala/impressoes.js#L33-L45) mantém referências para revisão. A dificuldade é manter coerentes áudio, avaliações e fila concorrentes: uma resposta pode envelhecer enquanto chega mais fala, e blocos tardios precisam ser atribuídos corretamente.
 
-O corte vem de um ensaio parcial e degradado da versão `0ec58a2`, anterior à prévia deste repositório. O trace local não confirma recepção remota; o vídeo e os eventos não validam compreensão semântica nem o ciclo ponta a ponta.
+O corte vem de uma sessão real com Gemini da versão `0ec58a2`, anterior à prévia deste repositório. O ensaio terminou sem decisão final após Bia, Lia e Tom ficarem indisponíveis. O trace local não confirma recepção remota; o vídeo e os eventos não validam compreensão semântica nem o ciclo ponta a ponta.
 
 ## Escolha por onde começar
 
