@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 222" role="img" aria-labelledby="title desc">
+<title id="title">O pedido de fala pode mudar</title>
+<desc id="desc">Uma impressão pode gerar um pedido. Ao receber ceder, a sala revalida a situação. Com o pedido ativo e condições válidas concede a vez. Se houver retirada ou intervenção humana, descarta a concessão.</desc>
+<rect width="700" height="222" rx="18" fill="#102f32"/>
+<g fill="none" stroke="#a8e4cc" stroke-width="2">
+<path d="M48 72H650m-9-6 9 6-9 6M420 72v88h230m-9-6 9 6-9 6"/>
+<circle cx="48" cy="72" r="7" fill="#102f32"/><circle cx="211" cy="72" r="7" fill="#a8e4cc"/>
+<path d="M420 60l12 12-12 12-12-12z" fill="#f6cc80" stroke="#f6cc80"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#fff" font-size="19" font-weight="600">
+<text x="32" y="44">Impressão</text><text x="188" y="44">Pedido</text><text x="367" y="44">Revalidar</text><text x="568" y="44">Dar a vez</text>
+<text x="451" y="144" fill="#f6cc80">Não conceder</text>
+<g font-weight="400" font-size="16" fill="#c7e3da">
+<text x="32" y="107">“E o teclado?”</text><text x="188" y="107">Chega “ceder”</text><text x="478" y="99">Condições mantidas</text><text x="450" y="190">Retirada ou ação humana</text>
+</g></g></svg>
