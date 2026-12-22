@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="432" viewBox="0 0 900 432" role="img" aria-labelledby="title desc">
-  <title id="title">ReCoTurn na sala experimental</title>
-  <desc id="desc">Enquanto Alex fala, Lia, Tom, Bia e Caio ouvem e refletem em paralelo. As áreas podem rever pedidos. Caio facilita. A sala coordena a fila, revalida a vez e controla a reprodução para os demais ouvintes.</desc>
+  <title id="title">Exemplo de sala com quatro agentes</title>
+  <desc id="desc">Enquanto uma pessoa fala, Lia, Tom, Bia e Caio podem analisar o áudio em paralelo. As áreas podem rever pedidos. Caio facilita. A sala coordena a fila, revalida a vez e controla a reprodução para os demais ouvintes.</desc>
   <style>
     text { font: 17px Arial, sans-serif; fill: #193348; text-anchor: middle }
     .head { font-weight: bold; font-size: 19px }
@@ -16,7 +16,7 @@
   </defs>
   <rect width="900" height="432" rx="16" fill="#f1f6fa"/>
   <rect class="audio" x="22" y="18" width="804" height="48" rx="10"/>
-  <text class="head" x="424" y="49">Canal de áudio da sala — neste exemplo, Alex fala</text>
+  <text class="head" x="424" y="49">Uma pessoa fala pelo canal de áudio da sala</text>
   <path d="M118 66v42"/><path d="M322 66v42"/><path d="M526 66v42"/><path d="M730 66v42"/>
   <rect class="box" x="22" y="110" width="192" height="89" rx="10"/>
   <rect class="box" x="226" y="110" width="192" height="89" rx="10"/>
@@ -24,7 +24,7 @@
   <rect class="box" x="634" y="110" width="192" height="89" rx="10"/>
   <text class="head" y="139"><tspan x="118">Lia</tspan><tspan x="322">Tom</tspan><tspan x="526">Bia</tspan><tspan x="730">Caio</tspan></text>
   <text y="163"><tspan x="118">Produto</tspan><tspan x="322">Engenharia</tspan><tspan x="526">Qualidade</tspan><tspan x="730">Facilitação</tspan></text>
-  <text class="label" y="186"><tspan x="118">ReCoTurn: ouve e reflete</tspan><tspan x="322">ReCoTurn: ouve e reflete</tspan><tspan x="526">ReCoTurn: ouve e reflete</tspan><tspan x="730">ReCoTurn: ouve e reflete</tspan></text>
+  <text class="label" y="186"><tspan x="118">Pode ouvir e refletir</tspan><tspan x="322">Pode ouvir e refletir</tspan><tspan x="526">Pode ouvir e refletir</tspan><tspan x="730">Pode ouvir e refletir</tspan></text>
   <path d="M118 199v29"/><path d="M322 199v29"/><path d="M526 199v29"/><path d="M730 199v29"/>
   <text x="322" y="250">Cada área pode pedir a vez, rever o pedido ou retirá-lo</text>
   <text x="730" y="250">Orienta o debate</text>
