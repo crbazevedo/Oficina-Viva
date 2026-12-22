@@ -4,16 +4,20 @@
 
 | Referência | Diferença relevante |
 | --- | --- |
-| 35B privada | A distribuição herdou do candidato a biblioteca fictícia, Alex, o fundo em gradiente e a entrada pessoal independente. Não inclui a pauta original, capa, painel, política externa do Companion ou registros privados. Não há equivalência demonstrada de autorização ou controle financeiro. |
+| Distribuição privada da sala experimental | A distribuição herdou do candidato a biblioteca fictícia, Alex, o fundo em gradiente e a entrada pessoal independente. Não inclui a pauta original, capa, painel, política externa do Companion ou registros privados. Não há equivalência demonstrada de autorização ou controle financeiro. |
 | Candidato local `0d4c0ef` | O inventário de 52 itens coincide com o candidato GitHub. A evolução experimental acrescenta vídeo SCK opcional, viewport nativo nesse modo, pausa do operador, espera por preparo, diagnóstico de falhas e testes. A captura da aba continua padrão. |
 | Ensaio `0ec58a2` | A cópia de preparo atual acrescenta identificação do ramo de falha em `live_resposta` e testes. O diagnóstico não identifica retroativamente a causa do ensaio. |
-| Esta prévia | Documentação, exclusões de artefatos em `.gitignore` e inventário atualizado. Código, pauta fictícia, dependências declaradas e testes preservados byte a byte. |
+| Exportação original da prévia | Documentação, exclusões de artefatos em `.gitignore` e inventário atualizado. Código, pauta fictícia, dependências declaradas e testes preservados byte a byte. |
 
 ## Evidência por origem
 
 - **Aqui, offline** · Node 24.24.0 e Python 3.9.6. `node --test testes/conversa.mjs` passou 6/6. `python3 -I -S -B testes/pauta.py` passou 3/3. Avaliações programadas e contexto fictício. Sem provedor, microfone ou captura.
 - **Anterior, sintética** · O registro do ensaio integrado informa 0/4 em [aceite-persistencia](testes/aceite-persistencia.mjs) em ambas as revisões, 0ec58a2 e e5b4ddd. O teste injeta PCM tardio, PCM após cancelamento, terminal tardio e PCM duplicado. A ponte não recebe a identificação de origem usada pelo teste. Falhas em aberto, sem atribuição causal à degradação real. Não repetido nesta rodada.
 - **Anterior, real** · Segundo o registro da operação de 0ec58a2 com a entrada original, houve interrupção aos 5min31s, três agentes indisponíveis, registro parcial, transcrições nulas e nenhuma decisão final. Integridade do áudio não verificada. Não se examinou mídia. Não há validação real desta prévia.
+
+## Revisão de documentação sobre `d642e3d`
+
+Após a exportação, foram revistos textos, comentários e o inventário. Em `previa/`, `node --test testes/conversa.mjs testes/persistencia.mjs testes/live-ramos.mjs` passou 29/29 e `python3 -I -S -B testes/pauta.py` passou 3/3. O aceite separado (`node --test testes/aceite-persistencia.mjs`) continuou em 0/4. O [marcador local](provedor.mjs#L122-L124) identifica a concessão despachada. [Duas origens distintas](testes/persistencia.mjs#L56) podem produzir os mesmos eventos observáveis. Antes de uso real, distinguir essas origens e repetir o aceite. Sem chamada de voz ou mudança funcional.
 
 ## Dependências e distribuição
 
