@@ -117,11 +117,13 @@ A fronteira audível é o fim do primeiro trecho gerado, que pode conter mais de
 Rode `make check-media` com Chrome e FFmpeg instalados. Os testes de protocolo e transporte são simulações locais. Uma reunião real conserva o diário de eventos, áudio, configuração versionada, recibos de Decisions, ata e backlog na pasta privada do registro. Os artefatos de sessões ficam fora do Git.
 
 ### Condições de apoio
-O campo opcional `inicio.condicoes` identifica a revisão posterior ao Conselho 10. Na votação, cada área declara o alcance do apoio à pergunta ouvida. Um voto favorável com condição adicional, alcance incerto ou ausente mantém uma pendência material. Só o apoio integral pode compor o fecho. A fila, a nova consulta e a saída por impasse continuam disponíveis. O canal do Chief recebe os motivos individuais com o placar e o relatório mostra cada fundamento de voto. O protocolo cobre o que o agente declarou. Ainda pode falhar se o agente omitir uma condição e declarar o apoio integral.
+O campo opcional `inicio.condicoes` indica que o voto registra as condições de apoio. Na votação, cada área declara o alcance do apoio à pergunta ouvida. Um voto favorável com condição adicional, alcance incerto ou ausente mantém uma pendência material. Só o apoio integral pode compor o fecho. A fila, a nova consulta e a saída por impasse continuam disponíveis. O canal do Chief recebe os motivos individuais com o placar e o relatório mostra cada fundamento de voto. O protocolo cobre o que o agente declarou. Ainda pode falhar se o agente omitir uma condição e declarar o apoio integral.
 
 A conferência privada de uma nota pós-reunião usa `conferencia.py` e `conferencia.js` em sessão separada. Compara cada voto com a nota no mesmo intervalo de áudio, preserva o original e não envia nada. Scores do classificador servem para triagem. Uma ausência de alerta não comprova equivalência.
 
-## Conselho 13 · reflexão durante a reprodução
+<a id="conselho-13--reflexão-durante-a-reprodução"></a>
+
+## Reflexão durante a reprodução
 
 O evento de geração concluída costuma chegar antes do fim do som. Depois da checagem do orador, o navegador aproveita esse tempo para solicitar a reflexão, a facilitação ou a intenção de voto enquanto o áudio ainda chega pelo WebRTC. A ferramenta silenciosa recebe a transcrição de saída da própria intervenção, que pode anteceder os últimos segundos de som. A escuta parcial e as buscas continuam independentes. Não há indicação de como responder na concessão de voz.
 
@@ -146,7 +148,9 @@ Cada pedido é identificado pela avaliação que o originou. A mesma pessoa pode
 
 A sala contabiliza as gerações Live em conjunto. A partir de 18 envios em 60 s ou seis em 10 s, reduz amostras opcionais e preserva a primeira escuta de maior prioridade quando cabe na janela. A reserva de voz usa um orçamento próprio dentro da mesma cota, com limite local de 24 pedidos por minuto. Os limites são locais e não garantem capacidade junto ao provedor. Uma recusa de cota suspende especulação, reduz leituras e atrasa a próxima operação essencial. Só cabe um reenvio de voz por turno diante de recusa explícita sem saída alguma, na mesma concessão e com comando idêntico. A auditoria separa essa tentativa de uma nova fala.
 
-### Conselho 16 · Preparação condicional durante a fala
+<a id="conselho-16--preparação-condicional-durante-a-fala"></a>
+
+### Preparação condicional durante a fala
 
 Uma sinalização comum mantém o pedido na fila e permite que as áreas preparem em paralelo suas avaliações reversíveis. A negociação imediata em aberto preserva a oportunidade de uma interrupção na próxima pausa segura. Os pedidos no mesmo turno continuam sujeitos à revalidação. Se a voz original foi gerada em privado, o corte desliga o worklet, preserva o hash da legenda de origem e invalida a atribuição pública do trecho que não chegou a tocar.
 

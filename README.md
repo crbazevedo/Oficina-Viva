@@ -1,6 +1,52 @@
 # Oficina Viva
 
-Um estúdio de desenvolvimento e uma sala em que quatro agentes discutem uma proposta em voz. O titular acompanha, intervém e mantém a decisão final.
+A Oficina Viva reúne um estúdio de desenvolvimento e salas de discussão por voz. Na [sala experimental](previa/README.md), uma pessoa conversa com quatro agentes e mantém a decisão final.
+
+## ReCoTurn na Oficina Viva
+
+Se Lia explica uma falha e logo depois conta que a corrigiu, ainda faz sentido Bia interromper? **ReCoTurn (Reflect–Coordinate–Turn)** é o nome de trabalho de um padrão para coordenar a fala enquanto a conversa continua.
+
+1. **Reflect** — Cada ouvinte forma uma impressão com o áudio disponível. Enquanto os outros também avaliam a fala, um novo trecho pode levá-lo a reformular ou retirar um pedido.
+2. **Coordinate** — A sala considera os pedidos, quem está falando e a prioridade da pessoa. A escuta continua durante a negociação.
+3. **Turn** — A sala revalida a vez. O agente pode desistir. Se falar, os demais passam a ouvi-lo.
+
+Na prévia, sessões Gemini Live transportam voz; avaliações pelo motor de Decisions participam da reflexão e da negociação. Esses componentes e os marcos de análise são escolhas desta implementação, não exigências do padrão.
+
+```mermaid
+flowchart LR
+  V["Fala em curso"] --> G["Gemini Live<br/>áudio por ouvinte"]
+  G --> R["Reflect<br/>análise em marcos"]
+  R --> C["Coordinate<br/>pedidos e negociação"]
+  C --> T["Turn<br/>revalidação e voz"]
+  D["Decisions API<br/>avaliações"] -.-> R
+  D -.-> C
+  G -. "escuta continua" .-> C
+```
+
+Na prévia, [a ponte de áudio](previa/sala/gemini.js#L166-L187) encaminha cada bloco à sessão de voz e guarda uma cópia para análise.
+
+```js
+this.rt(p,{audio:{mimeType:'audio/pcm;rate=16000',data:b64(pcm)}})
+this.bytes+=pcm.byteLength;this.blocos.push(pcm.slice())
+```
+
+O envio é contínuo durante a fala. A [análise parcial](previa/sala/escuta.js#L118-L150) ocorre em momentos selecionados. O [artigo do GitHub Pages](https://crbazevedo.github.io/Oficina-Viva/) explica o padrão e os limites da evidência. A [fonte do artigo](docs/index.html) fica em `docs/`. A reunião é um caso de uso experimental. Os testes locais exercitam regras de coordenação e ainda mostram falhas na atribuição de áudio. Esta prévia não foi validada em uso real.
+
+### Trecho: reservas e acessibilidade
+
+https://github.com/user-attachments/assets/e517042b-0a51-4978-a539-0e229e2fabc7
+
+Neste trecho de 58 segundos, num piloto de reservas para uma biblioteca, Lia (produto) propõe ampliar o serviço mantendo o balcão como rede de apoio. Bia (qualidade) contrapõe uma condição: o fluxo precisa funcionar pelo teclado antes da ampliação. Caio reúne as posições e pede viabilidade a Tom (engenharia), que oferece um teste.
+
+O diário local registra a fala de Lia de 02:32,8 a 02:40,8. Por volta de 02:43,6–02:43,7, registra engenharia em `refletir`, com postura `manter`, e uma resposta de Decisions para qualidade com ação `pedir` por acessibilidade do teclado; o pedido entra na fila antes da fala de Bia. Esses eventos vêm após o fim registrado da fala de Lia: mostram uma avaliação e um pedido, não provam que a avaliação ocorreu durante a fala nem que uma impressão foi revista.
+
+ReCoTurn separa reflexão, coordenação e tomada de vez, permitindo formar e negociar um pedido sem esperar o fim da fala. Na prévia atual, [live.js](previa/sala/live.js#L319-L322) encaminha áudio aos ouvintes; [escuta.js](previa/sala/escuta.js#L118-L145) avalia em marcos sujeitos a limites; e [impressoes.js](previa/sala/impressoes.js#L33-L45) mantém referências para revisão. A dificuldade é manter coerentes áudio, avaliações e fila concorrentes: uma resposta pode envelhecer enquanto chega mais fala, e blocos tardios precisam ser atribuídos corretamente.
+
+O corte vem de um ensaio parcial e degradado da versão `0ec58a2`, anterior à prévia deste repositório. O trace local não confirma recepção remota; o vídeo e os eventos não validam compreensão semântica nem o ciclo ponta a ponta.
+
+## Escolha por onde começar
+
+A prévia tem seu próprio cliente, coordenador Node e motor Python. Para seguir o artigo, comece em [previa/](previa/README.md). Os comandos de Live abaixo executam outra sala, em [live/](live/README.md).
 
 | Para | Entrada | O que acontece |
 |---|---|---|
@@ -8,7 +54,7 @@ Um estúdio de desenvolvimento e uma sala em que quatro agentes discutem uma pro
 | Abrir a sala Live | [live](live/README.md) · porta 18763 | Produto, Engenharia, Qualidade e Chief of Staff com sessões de voz separadas. |
 | Preparar uma pauta ou gravar o palco em MP4 | [protocolo](protocolo/README.md) | Pré-leitura, comentários, respostas, prioridade e ferramentas de captura. |
 | Criar uma ferramenta web | [estudio](estudio/README.md) · porta 18743 | Fluxo local com Codex, planejamento, execução e testes de interface. |
-| Explorar a prévia experimental | [Sala 35B](previa/README.md) | Pauta fictícia e exemplos offline. Voz sem validação nesta prévia. |
+| Explorar a prévia experimental | [Sala experimental com Gemini](previa/README.md) | Pauta fictícia e exemplos offline. Voz sem validação nesta prévia. |
 
 ## Primeira execução no Mac
 
@@ -30,9 +76,11 @@ Se a chave já estiver configurada, pule o comando de salvamento. Abra [Oficina 
 
 Confira [o contrato de voz e seus limites](live/README.md). O teste verifica a capacidade de usar uma informação transmitida apenas por áudio. A discussão é consultiva. Uma prova aprovada não atesta que toda sugestão é boa ou que todo enunciado foi compreendido.
 
-Os serviços escutam no endereço de loopback. O acesso móvel e o início automático do servidor ficam fora desta distribuição. A página deve permanecer aberta durante a sessão. Áudio, dados de execução e documentos da reunião ficam no Mac. O contexto e o áudio do encontro são enviados ao provedor de voz para inferência. Use somente dados autorizados.
+Os serviços escutam no endereço de loopback. O acesso móvel e o início automático do servidor ficam fora desta distribuição. A página deve permanecer aberta durante a sessão. Os registros da reunião ficam no Mac. O Live envia contexto e áudio ao provedor de voz para inferência. Use somente dados autorizados.
 
 ## Verificação
+
+A prévia tem [testes offline próprios](previa/README.md#experimente-uma-conversa-sem-abrir-a-sala), fora de `make check`.
 
 - `make check` testa os contratos, a preparação simulada e o Estúdio. Os testes de navegador exigem as dependências indicadas na [instalação do Estúdio](estudio/README.md).
 - `make check-media` acrescenta o navegador e a conversão de mídia com FFmpeg. Não chama modelos.

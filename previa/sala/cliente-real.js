@@ -1,4 +1,4 @@
-// Ponte exclusiva do Conselho 23. Nenhum acesso do navegador à API externa.
+// Ponte entre a sala de voz e o coordenador Node local. Nenhum acesso do navegador à API externa.
 import {opcaoCaudas} from './caudas.js'
 import {montar} from './bancada.js'
 const $=id=>document.getElementById(id)

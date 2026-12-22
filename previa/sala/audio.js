@@ -24,7 +24,7 @@ export function criarAudio(c,entregar){
   }
   try{if(pcm.length)entregar(Int16Array.from(pcm))}catch(e){c.s.falhar(e)}
  }
- // C21/C22 tiveram déficit acumulado de até 240 ms no começo.
+ // Dois ensaios anteriores registraram déficit acumulado de até 240 ms no início da reprodução.
  // Uma espera inicial por fala pública, independente da divisão dos pacotes.
  // Só entra PCM aceito. Fim libera cedo e retirada invalida o lote.
  let espera=null
