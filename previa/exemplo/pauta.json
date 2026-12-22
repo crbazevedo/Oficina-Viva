@@ -1,0 +1,118 @@
+{
+  "id": "biblioteca",
+  "titulo": "Biblioteca • piloto de reservas",
+  "fase": "pronta",
+  "versao": "v1",
+  "revisao": 1,
+  "minutos": 10,
+  "limite_avaliacoes": 225,
+  "contexto_visual": "Cenário fictício • 18 de 20 concluíram a reserva. Duas pessoas encontraram uma barreira de teclado.",
+  "agenda": {
+    "pergunta": "Ampliamos amanhã o piloto de reservas para mais uma biblioteca?",
+    "secao": "piloto",
+    "citacao": "Em um piloto fictício, 18 de 20 pessoas concluíram a reserva. Duas não conseguiram usar o teclado. A reversão leva 15 minutos."
+  },
+  "secoes": [
+    {
+      "id": "piloto",
+      "titulo": "Ensaio fictício",
+      "texto": "Em um piloto fictício, 18 de 20 pessoas concluíram a reserva. Duas não conseguiram usar o teclado. A reversão leva 15 minutos."
+    }
+  ],
+  "comentarios": [
+    {
+      "id": "c1",
+      "autor": "produto",
+      "em": "2000-01-01T10:01:00Z",
+      "secao": "piloto",
+      "citacao": "Em um piloto fictício, 18 de 20 pessoas concluíram a reserva. Duas não conseguiram usar o teclado. A reversão leva 15 minutos.",
+      "texto": "Proponho ampliar mantendo o balcão disponível."
+    },
+    {
+      "id": "c2",
+      "autor": "engenharia",
+      "em": "2000-01-01T10:02:00Z",
+      "secao": "piloto",
+      "citacao": "Em um piloto fictício, 18 de 20 pessoas concluíram a reserva. Duas não conseguiram usar o teclado. A reversão leva 15 minutos.",
+      "texto": "Podemos reverter em 15 minutos. Falta definir quem acompanha."
+    },
+    {
+      "id": "c3",
+      "autor": "qualidade",
+      "em": "2000-01-01T10:03:00Z",
+      "secao": "piloto",
+      "citacao": "Em um piloto fictício, 18 de 20 pessoas concluíram a reserva. Duas não conseguiram usar o teclado. A reversão leva 15 minutos.",
+      "texto": "Peço novo teste com teclado antes de ampliar."
+    }
+  ],
+  "agentes": [
+    {
+      "id": "produto",
+      "check": true
+    },
+    {
+      "id": "engenharia",
+      "check": true
+    },
+    {
+      "id": "qualidade",
+      "check": true
+    },
+    {
+      "id": "chief",
+      "check": true
+    }
+  ],
+  "tarefas": [
+    {
+      "chave": "ler.produto.base",
+      "tipo": "ler",
+      "autor": "produto",
+      "estado": "feita",
+      "inicio": "2000-01-01T10:00:00Z",
+      "fim": "2000-01-01T10:01:00Z"
+    },
+    {
+      "chave": "ler.engenharia.base",
+      "tipo": "ler",
+      "autor": "engenharia",
+      "estado": "feita",
+      "inicio": "2000-01-01T10:00:00Z",
+      "fim": "2000-01-01T10:02:00Z"
+    },
+    {
+      "chave": "ler.qualidade.base",
+      "tipo": "ler",
+      "autor": "qualidade",
+      "estado": "feita",
+      "inicio": "2000-01-01T10:00:00Z",
+      "fim": "2000-01-01T10:03:00Z"
+    },
+    {
+      "chave": "organizar.chief.base",
+      "tipo": "organizar",
+      "autor": "chief",
+      "estado": "feita",
+      "inicio": "2000-01-01T10:00:00Z",
+      "fim": "2000-01-01T10:04:00Z"
+    }
+  ],
+  "entregas": {
+    "ler.produto.base": {
+      "versao": "v1",
+      "recebida": "2000-01-01T10:01:00Z"
+    },
+    "ler.engenharia.base": {
+      "versao": "v1",
+      "recebida": "2000-01-01T10:02:00Z"
+    },
+    "ler.qualidade.base": {
+      "versao": "v1",
+      "recebida": "2000-01-01T10:03:00Z"
+    },
+    "organizar.chief.base": {
+      "versao": "v1",
+      "recebida": "2000-01-01T10:04:00Z"
+    }
+  }
+}

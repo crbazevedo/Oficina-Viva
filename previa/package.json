@@ -1,0 +1,14 @@
+{
+  "name": "oficina-viva-35b",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test testes/conversa.mjs testes/persistencia.mjs && python3 -I -S -B testes/pauta.py",
+    "test:aceite": "node --test testes/aceite-persistencia.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.62.1",
+    "ws": "^8.18.3"
+  }
+}

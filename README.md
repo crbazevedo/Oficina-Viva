@@ -8,6 +8,7 @@ Um estúdio de desenvolvimento e uma sala em que quatro agentes discutem uma pro
 | Abrir a sala Live | [live](live/README.md) · porta 18763 | Produto, Engenharia, Qualidade e Chief of Staff com sessões de voz separadas. |
 | Preparar uma pauta ou gravar o palco em MP4 | [protocolo](protocolo/README.md) | Pré-leitura, comentários, respostas, prioridade e ferramentas de captura. |
 | Criar uma ferramenta web | [estudio](estudio/README.md) · porta 18743 | Fluxo local com Codex, planejamento, execução e testes de interface. |
+| Explorar a prévia experimental | [Sala 35B](previa/README.md) | Pauta fictícia e exemplos offline. Voz sem validação nesta prévia. |
 
 ## Primeira execução no Mac
 

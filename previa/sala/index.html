@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09121e">
+  <title>Oficina Viva · Sala Live</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/tela.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="marca">
+      <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M7 15v2m4-6v10m5-14v18m5-13v8m4-5v2"/></svg>
+      Oficina Viva
+    </div>
+    <div class="vista"><p id="sinal" role="status">Conectando…</p><button id="detalhar" aria-pressed="false" aria-label="Mostrar transcrição e detalhes" title="Transcrição e detalhes"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M6 10h12M6 14h7"/></svg><span>Detalhes</span></button></div>
+  </header>
+  <section id="capa" aria-labelledby="titulo">
+    <div class="faixa">
+      <div>
+        <p class="rotulo" id="tipo">Sala Live</p>
+        <h1 id="titulo">Conselho de produto</h1>
+      </div>
+      <div id="tempos">
+        <time id="relogio" aria-label="Duração da sala" hidden>00:00</time>
+        <span id="totalVoz" hidden>Fala <time id="falado">00:00</time></span>
+      </div>
+    </div>
+    <div id="panorama" hidden>
+      <div id="enunciado"><p class="rotulo">Para Alex · CEO</p><p id="questao"></p></div>
+      <button type="button" id="atividade" aria-haspopup="dialog" aria-controls="painelAtividade" title="Conferir leituras e chamadas">
+        <span id="leituras"></span>
+        <span id="consultas"></span>
+        <span id="buscas"></span>
+      </button>
+    </div>
+    <dialog id="painelAtividade" aria-labelledby="tituloAtividade">
+      <div class="faixa"><h2 id="tituloAtividade">Atividade da sala</h2><form method="dialog"><button aria-label="Fechar" autofocus>Fechar</button></form></div>
+      <p id="perguntaCompleta"></p>
+      <h3 id="edicao">Pré-leitura</h3><ul id="recibos"></ul>
+      <h3>Decisions API</h3><ul id="categorias"></ul>
+      <h3>Ferramentas em segundo plano</h3><ul id="fontes"></ul>
+      <p class="nota">Cada resposta de Decisions com recibo conta uma vez. Buscas contam ao iniciar, inclusive as canceladas. As barras comparam itens do mesmo grupo.</p>
+    </dialog>
+    <ul id="equipe" aria-label="Agentes e canais de voz"></ul>
+  </section>
+  <noscript>A sala de voz precisa de JavaScript para funcionar.</noscript>
+  <p id="degradada" role="status" hidden></p>
+  <div id="aviso" role="alert" hidden></div>
+  <section class="barra" id="controle" aria-label="Controles da sala">
+    <div id="entrada">
+      <div class="acoes">
+        <button type="button" id="reuniao" class="destaque" disabled>Reunião Live</button>
+        <button type="button" id="prova" disabled>Ensaio de escuta</button>
+      </div>
+      <div class="nota opcoesSom">
+        <label>Microfone <select id="ganho" aria-label="Ganho da voz de Alex antes da gravação e do envio"><option value="0">Original</option><option value="3">+3 dB</option><option value="6">+6 dB</option><option value="9">+9 dB</option></select></label>
+        <label><input type="checkbox" id="diagnostico"> Diagnóstico local de áudio</label>
+        <small>Opcional · amostras extras em memória por até 90 s, medidas privadas no registro.</small>
+        <label><input type="checkbox" id="caudas" autocomplete="off" disabled> Comparar PCM descartado · privado</label>
+        <small>Opcional com diagnóstico · caudas e descartes dos agentes só nesta aba por até 5 min desde a entrada. Escuta manual só após a parada · use fones.</small>
+        <label><input type="checkbox" id="hipoteses" autocomplete="off" disabled> Salvar localmente o texto usado para identificar o destinatário</label>
+        <small>Privado e opcional. Mantém as hipóteses em disco após a reunião. Não dite segredos.</small>
+      </div>
+      <p id="ajuda">Aguarde a configuração da sala.</p>
+    </div>
+    <div id="sessao" hidden>
+      <div class="acoes">
+        <button type="button" id="mic" hidden>Segure para intervir</button>
+        <button type="button" id="parar">Parar</button>
+      </div>
+      <meter id="nivelMic" min="-60" max="0" value="-60" aria-label="Pico de voz em dBFS" hidden></meter>
+      <p role="status" aria-live="polite" id="avisoMic"  role="status"></p>
+    </div>
+  </section>
+  <section id="arquivo" class="barra" aria-label="Registro da sessão" hidden>
+    <div id="descricao">
+      <div><p class="rotulo" id="registro">Último registro</p><p id="resultado"></p></div>
+      <a id="video" class="botao" target="_blank" rel="noopener" hidden>▶ Ver reunião completa</a>
+      <a id="parte" class="botao" target="_blank" rel="noopener" hidden>▶ Última sessão</a>
+      <a id="relatorio" class="botao" target="_blank" rel="noopener">Ver relatório ↗</a>
+    </div>
+    <audio id="audio" aria-label="Gravação da sala" controls preload="metadata" hidden></audio>
+    <p id="falhaAudio" class="nota" hidden></p>
+  </section>
+  <div class="painel">
+    <section id="palco" class="bloco">
+      <div class="faixa">
+        <div class="voz"><h2 id="orador">Em pauta</h2><span id="rito" hidden></span><span id="canal" hidden></span></div>
+        <span id="turno" class="nota"></span>
+      </div>
+      <div id="pulso" aria-hidden="true"></div>
+      <div id="foco"><time id="tempoVez" aria-label="Duração desta fala">00:00</time></div>
+      <div id="legenda" tabindex="0"><p id="texto">Preparando a sala…</p></div>
+      <div id="contexto" hidden>
+        <span id="ligacao"></span>
+        <p id="tese"></p>
+      </div>
+      <p id="estado" class="nota"></p>
+    </section>
+    <aside class="bloco" aria-label="Acompanhamento da sala">
+      <div class="faixa"><h2>Fila de fala</h2><span id="totalFila">0</span></div>
+      <ol id="fila"></ol>
+      <p id="filaVazia" class="nota">Livre</p>
+      <section id="paralelo" hidden aria-labelledby="cabEscuta">
+        <div class="faixa">
+          <h3 id="cabEscuta" class="rotulo">Enquanto ouvem</h3>
+          <span id="retornoAPI"></span>
+        </div>
+        <ul id="ouvintes" aria-live="polite"></ul>
+      </section>
+      <section id="consulta" hidden aria-label="Consulta às áreas" aria-live="polite">
+        <div class="faixa"><h3 class="rotulo" id="situacaoVoto"></h3><span id="placar"></span></div>
+        <ul id="votos"></ul>
+        <p id="proposta"></p>
+      </section>
+      <section id="duvidas" hidden aria-label="Esclarecimentos" aria-live="polite">
+        <h3 class="rotulo" id="balanco"></h3>
+        <ol id="trocas"></ol>
+      </section>
+      <div id="revisao" hidden><div class="faixa"><h3 class="rotulo">Movimentos da sala</h3><span id="ponderacao" hidden></span></div><ol id="movimentos"></ol></div>
+      <details id="decisoes" hidden>
+        <summary><span>Decisões e revisões · <span id="quantidade"></span></span></summary>
+        <ol id="pedidos" aria-label="Da revisão mais recente para a mais antiga" tabindex="0"></ol>
+      </details>
+      <details>
+        <summary>O que a sala verifica?</summary>
+        <p>“Áudio recebido” indica que o canal registrou a entrada de som. Durante a reunião, quem tem dúvida pode pedir uma explicação e confirmar o entendimento. A sala continua mesmo com pendências.</p>
+        <p>O ensaio de escuta é opcional e separado da reunião. Ele usa um desafio só em áudio para avaliar as respostas.</p>
+        <p>O tempo de fala acumula o áudio de cada participante. A porcentagem compara sua participação com todo o tempo de voz.</p>
+        <p>Enquanto ouvem, os agentes podem verificar fontes ou considerar pedir a palavra. Só a mão confirmada vale uma posição na fila. A barra de cada pesquisa mostra o tempo de espera restante. As decisões e revisões guardam o histórico das consultas.</p>
+        <p>O relatório separa as evidências de transmissão, autoria e resposta. O raciocínio interno de cada agente permanece privado.</p>
+      </details>
+    </aside>
+    <section id="resumo" class="bloco" hidden>
+      <div><h2 class="rotulo" id="tituloResumo">Chief of Staff · Síntese</h2><p id="sintese"></p></div>
+      <div id="tarefa" hidden><h3>Próximo passo</h3><p id="proximo"></p></div>
+    </section>
+  </div>
+  <section id="historico" class="bloco" hidden>
+    <div class="faixa"><h2>Conversa</h2><p id="instrucao" class="nota"></p></div>
+    <ol id="falas" tabindex="0" aria-label="Falas registradas"></ol>
+  </section>
+  <footer><span>Oficina Viva</span><span>Gravação local · Vozes geradas por IA</span></footer>
+</main>
+<template id="lugar">
+  <li>
+    <div class="robo" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+        <path class="antena" d="M18 10V7"/><circle cx="18" cy="5.5" r="1.7"/>
+        <rect x="5.5" y="10" width="25" height="18" rx="7"/>
+        <path d="M2.5 17v4m31-4v4M12 31h12"/>
+        <path class="olhos" d="M13.5 17v3m9-3v3" stroke-width="2.5"/>
+      </svg>
+      <i hidden></i>
+    </div>
+    <div class="pessoa">
+      <div class="identidade"><b></b><time hidden>00:00</time></div>
+      <div class="atitude"><small></small><span class="cota" hidden></span></div>
+      <div class="trilho" hidden><div></div></div>
+    </div>
+  </li>
+</template>
+</body>
+</html>

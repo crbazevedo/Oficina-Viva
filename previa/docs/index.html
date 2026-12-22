@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina Viva · A vez de falar</title>
+<link rel="stylesheet" href="estilo.css">
+<header><strong>◉ &nbsp; Oficina Viva</strong><nav><a href="#padrao">Padrão</a><a href="#uso">Uso</a><a href="#evidencia">Evidências</a></nav></header>
+<main>
+<p class="tag">Caderno de projeto &nbsp; / &nbsp; Prévia experimental</p>
+<h1>Uma pergunta pode perder a vez.</h1>
+<p class="lead">Na biblioteca, 18 de 20 pessoas conseguiram reservar um livro. Duas não conseguiram usar o teclado. Amanhã, ampliamos o piloto?</p>
+<p>Os cinco personagens são fictícios. Alex participa com Lia (Produto), Tom (Engenharia) e Bia (Qualidade). Caio facilita sem votar. Enquanto Lia fala, Bia pode querer intervir. Se Alex corrigir uma premissa, o que acontece com o pedido que já saiu?</p>
+<section id="padrao">
+<h2>01 &nbsp; Escutar, pedir, revalidar</h2>
+<p>Uma impressão pode ficar só no histórico. Quando vira pedido, a sala mantém a referência ao assunto. Se Bia retirar a dúvida sobre teclado, uma segunda pergunta sobre o tempo de reversão pode continuar ativa.</p>
+<figure><img src="turno.svg" width="700" height="222" alt="A resposta ceder só concede a vez se as condições continuarem válidas. Retirada ou ação humana impedem a concessão."><figcaption>O instante decisivo é a chegada da resposta. Veja <code>Impressoes.negociar</code> em <code>sala/impressoes.js</code>.</figcaption></figure>
+<h3>A mesma resposta, três desfechos</h3>
+<p>Abra cada caso de <code>testes/conversa.mjs</code>. A avaliação é programada.</p>
+<details open><summary>O pedido continua ativo</summary><p>Chega “ceder”. No cenário sem alteração, a sala concede a vez a Bia e registra a negociação como aplicada.</p></details>
+<details><summary>Alex pressiona o controle de fala</summary><p>Chega “ceder” enquanto a pessoa pede a vez. A sala preserva a prioridade humana e não aplica a concessão a Bia.</p></details>
+<details><summary>Bia retira a dúvida sobre teclado</summary><p>A revisão remove o pedido antes de chegar “ceder”. A resposta atrasada não reativa a solicitação.</p></details>
+</section>
+<section>
+<h2>02 &nbsp; Quem decide o quê?</h2>
+<figure>
+<div class="map">
+<div><strong>Sala no Chrome</strong><br>Escuta, fila, prioridade humana e votos</div>
+<span>↕ &nbsp; conexão local</span>
+<div><strong>Coordenador Node</strong><br>Reserva, limites e registro da sessão</div>
+<span>↙ &nbsp; &nbsp; &nbsp; &nbsp; ↘</span>
+<div class="pair"><div><strong>Motor Python</strong><br>Pauta e avaliação<br><small>Entrada e saída padrão</small></div><div><strong>Google</strong><br>Voz, texto e Decisions<br><small>Via provedor.mjs</small></div></div>
+</div>
+<figcaption>Fluxo lógico da operação real. O teste de negociação substitui a resposta remota por uma promessa controlada.</figcaption>
+</figure>
+<p><strong>Falar e votar são atos diferentes.</strong> O teste de consulta exige votos recebidos das três áreas. Fila, pendência, intervenção humana ou uma despedida no lugar da pergunta impedem o fechamento no exemplo. O grupo pode terminar sem consenso. A sala não executa a decisão fora da reunião.</p>
+</section>
+<section id="uso">
+<h2>03 &nbsp; Explore sem abrir a sala</h2>
+<p>Na raiz do repositório, com Node 24 e Python 3.9+, confira o inventário e acompanhe os casos fictícios. Estes comandos funcionam sem instalação de pacotes ou acesso à rede.</p>
+<pre><code>python3 -I -S -B iniciar.py --conferir
+node --test testes/conversa.mjs
+python3 -I -S -B testes/pauta.py</code></pre>
+<p>A pauta em <code>exemplo/pauta.json</code> inclui recibos fictícios. O teste verifica a preparação das instruções, rejeita uma citação inventada e confere se um anexo chega apenas ao papel correto.</p>
+<details><summary>Operação futura com voz · paga e gravada</summary>
+<p>Somente com autorização, consentimento de todos, orçamento e política de retenção definidos. O Google recebe voz, pauta, reflexões e intervenções. Há limites de uso, sem teto monetário garantido. Verifique acesso aos modelos e condições do serviço antes de operar.</p>
+<ol>
+<li>Em cópia privada e limpa, use macOS, Chrome, fones e microfone, Node 24, Python do sistema, FFmpeg com libx264, AAC e fps_mode, e pelo menos 1.400 MiB livres. A instalação futura requer revisão das dependências Playwright e ws de <code>package.json</code>. O lockfile foi conferido com os metadados locais. A instalação em ambiente limpo permanece sem validação.</li>
+<li>O modo <code>--prevoo</code> de <code>iniciar.py</code> verifica requisitos locais. Não comprova acesso remoto ou codecs. O padrão captura a aba. Apenas <code>OFICINA_GRAVADOR=sck</code> seleciona vídeo nativo com helper externo. Consulte <code>gravador-macos/README.md</code> antes dessa opção.</li>
+<li>A entrada <code>--real</code> exige terminal interativo e chave pessoal externa em <code>~/.oficina-viva/chave</code> (diretório 700, arquivo 600). Leia o aviso antes de confirmar. A janela tem três minutos desde a inicialização. Em SCK, feche o balão de tradução e confirme a pausa no terminal antes de clicar em <strong>Reunião Live</strong>.</li>
+<li>Segure o controle de fala, aguarde a vez e solte ao terminar. Pergunte a Bia o que falta verificar. Corrija uma premissa e acompanhe pedidos e votos em Detalhes.</li>
+<li>Mantenha o terminal aberto e aguarde o salvamento. Não recarregue a aba. Uma falha pode consumir a reserva. Preserve <code>execucao/</code> em privado, confira o consumo e não reutilize a cópia.</li>
+</ol></details>
+</section>
+<section id="evidencia">
+<h2>04 &nbsp; Até onde vai a evidência?</h2>
+<p><strong>Nesta cópia · offline.</strong> Seis casos de conversa e três de pauta passaram. Não medem compreensão, qualidade de voz ou sincronismo.</p>
+<p><strong>Aceite anterior · sintético.</strong> Quatro casos de atribuição de áudio falharam. Um evento tardio de uma fala pode ser confundido com a seguinte no teste. O diagnóstico adicional não corrige essa limitação.</p>
+<p><strong>Ensaio anterior · real.</strong> Na revisão <code>0ec58a2</code>, a sessão foi interrompida aos 5min31s. Três agentes ficaram indisponíveis. Sem decisão final, sem confirmação da integridade do áudio e sem causa estabelecida. A revisão atual não passou por novo ensaio.</p>
+</section>
+</main>
+<footer>Oficina Viva &nbsp; / &nbsp; e5b4ddd · base provisória &nbsp; / &nbsp; Histórico em REVISAO.md</footer>
+</html>
