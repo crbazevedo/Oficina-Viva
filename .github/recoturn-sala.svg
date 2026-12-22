@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="432" viewBox="0 0 900 432" role="img" aria-labelledby="title desc">
+  <title id="title">ReCoTurn na sala experimental</title>
+  <desc id="desc">Enquanto Alex fala, Lia, Tom, Bia e Caio ouvem e refletem em paralelo. As áreas podem rever pedidos. Caio facilita. A sala coordena a fila, revalida a vez e controla a reprodução para os demais ouvintes.</desc>
+  <style>
+    text { font: 17px Arial, sans-serif; fill: #193348; text-anchor: middle }
+    .head { font-weight: bold; font-size: 19px }
+    .label { font-size: 14.5px; font-weight: bold; fill: #12665f }
+    .box { fill: #fff; stroke: #9fb6c6 }
+    .audio { fill: #d6f4ec; stroke: #228174 }
+    path { fill: none; stroke: #456580; stroke-width: 2; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#456580"/>
+    </marker>
+  </defs>
+  <rect width="900" height="432" rx="16" fill="#f1f6fa"/>
+  <rect class="audio" x="22" y="18" width="804" height="48" rx="10"/>
+  <text class="head" x="424" y="49">Canal de áudio da sala — neste exemplo, Alex fala</text>
+  <path d="M118 66v42"/><path d="M322 66v42"/><path d="M526 66v42"/><path d="M730 66v42"/>
+  <rect class="box" x="22" y="110" width="192" height="89" rx="10"/>
+  <rect class="box" x="226" y="110" width="192" height="89" rx="10"/>
+  <rect class="box" x="430" y="110" width="192" height="89" rx="10"/>
+  <rect class="box" x="634" y="110" width="192" height="89" rx="10"/>
+  <text class="head" y="139"><tspan x="118">Lia</tspan><tspan x="322">Tom</tspan><tspan x="526">Bia</tspan><tspan x="730">Caio</tspan></text>
+  <text y="163"><tspan x="118">Produto</tspan><tspan x="322">Engenharia</tspan><tspan x="526">Qualidade</tspan><tspan x="730">Facilitação</tspan></text>
+  <text class="label" y="186"><tspan x="118">ReCoTurn: ouve e reflete</tspan><tspan x="322">ReCoTurn: ouve e reflete</tspan><tspan x="526">ReCoTurn: ouve e reflete</tspan><tspan x="730">ReCoTurn: ouve e reflete</tspan></text>
+  <path d="M118 199v29"/><path d="M322 199v29"/><path d="M526 199v29"/><path d="M730 199v29"/>
+  <text x="322" y="250">Cada área pode pedir a vez, rever o pedido ou retirá-lo</text>
+  <text x="730" y="250">Orienta o debate</text>
+  <rect class="box" x="22" y="266" width="804" height="66" rx="10"/>
+  <text class="head" x="424" y="292">A sala coordena os pedidos e controla o canal de áudio</text>
+  <text x="424" y="316">Organiza a fila, negocia intervenções e dá prioridade à pessoa</text>
+  <path d="M215 332v30"/>
+  <rect class="box" x="22" y="364" width="386" height="48" rx="10"/>
+  <text class="head" x="215" y="394">Revalida o pedido e a vez</text>
+  <path d="M408 388h119"/>
+  <text x="467" y="379">se mantida</text>
+  <rect class="audio" x="530" y="364" width="296" height="48" rx="10"/>
+  <text class="head" x="678" y="394">Libera a próxima fala</text>
+  <path d="M826 388h41V42h-39"/>
+  <text transform="translate(860 218) rotate(-90)">Áudio aos demais</text>
+</svg>
