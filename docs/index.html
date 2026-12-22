@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina Viva · ReCoTurn e a decisão de falar</title>
+<link rel="stylesheet" href="estilo.css">
+<header><strong>◉ &nbsp; Oficina Viva</strong><nav aria-label="Seções"><a href="#escuta">Escuta</a><a href="#decisao">Decisão</a><a href="#tempo">Tempo</a><a href="#voz">Voz</a></nav></header>
+<main>
+<article>
+<p class="tag">ReCoTurn &nbsp; / &nbsp; Sistemas multiagente</p>
+<h1>O que faz um agente mudar de ideia antes de falar</h1>
+<p class="lead">Numa reunião, começamos a preparar uma resposta enquanto o outro ainda fala. Às vezes, basta ouvir o resto da frase para desistir de dizê-la.</p>
+<p>Imagine uma biblioteca que vai ampliar seu sistema de reservas. Lia, responsável pelo produto, apresenta o piloto. “Dezoito das vinte pessoas conseguiram reservar um livro.” Bia, da qualidade, sabe que as outras duas dependem do teclado. Ela quer chamar atenção para uma barreira de acesso.</p>
+<p>Lia continua. “Corrigimos a navegação por teclado ontem.” Agora, a contribuição mais útil de Bia talvez seja perguntar se as duas pessoas conseguiram repetir a tarefa. Se Lia acrescentar que ambas concluíram a reserva, Bia pode deixar a conversa seguir.</p>
+<p>Na Oficina Viva, Lia e Bia são agentes de voz. Neste exemplo fictício, a dificuldade é fazer Bia aproveitar o tempo de escuta para preparar uma intervenção e continuar sensível ao que Lia diz depois. Se esperar sempre pelo fim da fala, Bia perde a chance de reagir a tempo. Se começar a falar assim que encontrar um problema, pode interromper a própria explicação que esperava ouvir.</p>
+
+<h2>ReCoTurn</h2>
+<p><strong>Reflect–Coordinate–Turn</strong> é o nome de trabalho que demos a um padrão de coordenação. Cada ouvinte interpreta o que ouviu e pode rever sua intenção. Só quando precisa da palavra é que essa intenção entra na disputa por um recurso compartilhado, o tempo de fala do grupo.</p>
+<div class="choices">
+<p><b>Reflect</b><span>Formar uma impressão, identificar o que falta saber e decidir se vale a pena agir.</span></p>
+<p><b>Coordinate</b><span>Considerar o pedido junto com a fala em curso, os demais pedidos e a prioridade da pessoa na sala.</span></p>
+<p><b>Turn</b><span>Dar ao agente uma oportunidade de falar. Ele ainda pode cedê-la. Se falar, sua contribuição passa a fazer parte do que os outros ouvem.</span></p>
+</div>
+<p>Os três momentos descrevem um contrato de interação. Na implementação da Oficina, o primeiro se repete em paralelo para cada ouvinte, inclusive enquanto a sala negocia um pedido anterior. É essa sobreposição que permite reconsiderar uma intervenção a tempo de evitá-la.</p>
+
+<section id="escuta">
+<h2>01 &nbsp; O que muda durante a escuta</h2>
+<p>Uma intenção dá continuidade ao comportamento. Se Bia decide verificar a acessibilidade, passa a ter um motivo para prestar atenção a quem repetiu o teste e em quais condições. Esse compromisso também tem um custo. Insistir numa pergunta já respondida ocupa tempo que o grupo poderia dedicar a outro problema.</p>
+<p>Na pesquisa sobre agentes, <a href="https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/agents2001a.pdf">Schut e Wooldridge</a> tratam a própria reconsideração de intenções como uma decisão que consome recursos. Uma ideia útil desse trabalho é separar o valor de continuar um plano do valor de parar para reavaliá-lo. A Oficina faz uma escolha prática sobre esse equilíbrio. O áudio chega continuamente, mas o agente só volta a refletir em certos momentos.</p>
+<h3>Uma memória curta para orientar a próxima leitura</h3>
+<p>Uma impressão liga uma posição a um ponto específico da fala e à evidência que a motivou. O agente também registra uma explicação alternativa e o que o levaria a rever a avaliação. A certeza de que houve uma falha e a urgência de interromper são dimensões distintas. Bia pode ter certeza da falha e preferir esperar por uma correção que Lia já começou a descrever.</p>
+<figure>
+<div class="evolucao">
+<div><b>“Dezoito das vinte pessoas conseguiram.”</b><p>Bia identifica uma lacuna. O total de reservas esconde quem ficou de fora. Ela prepara uma objeção.</p></div>
+<div><b>“Corrigimos a navegação por teclado.”</b><p>A correção muda a pergunta. Bia passa a procurar evidência de que as pessoas afetadas conseguiram usar a nova versão.</p></div>
+<div><b>“As duas repetiram a tarefa com sucesso.”</b><p>Se essa era a condição que faltava, Bia pode retirar o pedido sobre o teclado e manter uma dúvida independente sobre a expansão.</p></div>
+</div>
+<figcaption>Uma evolução possível da intenção de Bia. Cada trecho acrescenta informação que pode mudar sua próxima ação.</figcaption>
+</figure>
+<p>A cada nova leitura, o agente pode receber referências a até três impressões recentes, com o assunto, a posição, o estado e o turno em que surgiram. Ao reconhecer o mesmo assunto, pode apontar qual impressão está revendo. O motor recupera a versão anterior para comparar as duas. Essa referência importa porque “acesso sem mouse” e “navegação por teclado” podem escapar de uma comparação literal.</p>
+<p>O agente também pode formular uma pergunta verificável, indicar onde procurar a resposta e definir em que condição mudaria de atitude. A sala pode consultar os dados da pauta enquanto a conversa continua. A relação entre o que se ouviu e o que vale a pena investigar dá direção à próxima reflexão.</p>
+
+<h3>O limite entre ouvir e antecipar</h3>
+<p>Um modelo pode terminar de gerar uma frase antes que o alto-falante a reproduza. Se Bia receber de imediato o texto inteiro de Lia, poderá reagir a palavras que a pessoa na sala ainda não ouviu. Para evitar esse atalho, o navegador usa o sinal de áudio que distribui aos ouvintes como ponto de partida para a análise parcial.</p>
+<p>Cada agente tem uma sessão de <a href="https://aistudio.google.com/api-reference/live">Gemini Live</a>. Enquanto a sessão recebe áudio, a sala guarda uma cópia dos blocos enviados àquele ouvinte. Quando chega o momento de refletir, reúne o áudio disponível até ali e o envia em uma chamada separada ao Gemini Flash-Lite. Live pode continuar ouvindo durante a análise.</p>
+<figure>
+<div class="seq" role="img" aria-label="A sala envia áudio a Live e, em paralelo, um recorte e referências a Flash-Lite. Live continua recebendo áudio antes que Flash-Lite devolva a impressão à sala.">
+<div class="atores"><b>Sala</b><b>Live</b><b>Flash-Lite</b></div>
+<div class="passo esquerda"><span>Áudio de Lia</span></div>
+<div class="passo inteira"><span>Trecho disponível e impressões anteriores</span></div>
+<div class="passo esquerda"><span>Mais áudio</span></div>
+<div class="passo inteira volta"><span>Impressão e intenção provisória</span></div>
+</div>
+<figcaption>1 · Escuta e reflexão de um ouvinte. O tempo avança para baixo. O trecho analisado permanece o mesmo durante a chamada, embora o áudio continue chegando.</figcaption>
+</figure>
+<p>Esse desenho tem um custo. A 16 mil amostras por segundo e 16 bits por amostra, três segundos de áudio mono ocupam 96 kB. Se o próximo recorte incluir os oito primeiros segundos, serão mais 256 kB. Os três segundos iniciais viajaram duas vezes. A sala espaça as leituras, leva em conta as consultas pendentes e evita iniciar outras perto do fim previsto da fala.</p>
+</section>
+
+<section id="decisao">
+<h2>02 &nbsp; Da impressão ao pedido de fala</h2>
+<p>Flash-Lite devolve dados em JSON segundo um esquema. Alguns campos são livres, como a evidência e a condição para rever uma posição. Outros têm opções definidas, como a atitude proposta. Isso permite ao programa comparar versões e conferir se há informação suficiente para negociar uma interrupção.</p>
+<figure>
+<pre><code>{
+  "alvo": "acesso por teclado",
+  "posicao": "falta confirmar o resultado da correção",
+  "evidencia": "a correção foi anunciada",
+  "revisaria": "as duas pessoas concluíram a reserva",
+  "janela": "antes de aprovar a expansão",
+  "perda": "ampliar uma barreira ainda presente",
+  "proposta": "esclarecer"
+}</code></pre>
+<figcaption>Exemplo elaborado para o artigo, com parte dos campos de uma impressão. O esquema organiza o relato do agente. A evidência ainda pode estar incompleta.</figcaption>
+</figure>
+<p>O passo seguinte usa <a href="https://aistudio.google.com/api-reference/decisions">Gemini Decisions</a>. A sala envia uma representação textual da situação e agrupa perguntas que compartilham o mesmo contexto. Vale investigar? Em qual fonte? Por quanto tempo? E, independentemente disso, que atitude tomar diante de quem está falando?</p>
+<p>A pergunta sobre atitude oferece seis opções. O agente pode esperar, preparar uma contribuição, pedir esclarecimento, sinalizar interesse, tentar intervir ou retirar um pedido. A distinção entre sinalizar e intervir é importante. Um sinal pode aguardar a próxima oportunidade. Intervir exige uma razão para antecipá-la.</p>
+<h3>Três instruções que mudam a decisão</h3>
+<p>Estes são trechos dos prompts usados pela implementação. Cada um atribui uma tarefa diferente ao modelo.</p>
+<div class="prompts">
+<blockquote><b>Flash-Lite · interpretar o trecho</b><p>“Distinga sua posição, confiança na fonte, certeza e urgência. Inclua alternativa plausível e o que mudaria a avaliação.”</p></blockquote>
+<blockquote><b>Decisions · avaliar a atitude do ouvinte</b><p>“Compare esperar até a oportunidade indicada com pedir a vez agora. Pondere evidência, autocorreção em curso, perda evitável antes de voltar ao ponto e custo de quebrar a fala.”</p></blockquote>
+<blockquote><b>Decisions · considerar o lado do orador</b><p>“O pedido não implica discordância. Não presuma fatos, intenções ou conteúdo ainda não ouvido.”</p></blockquote>
+</div>
+<p>O código limita o efeito dessas respostas. Se Decisions recomendar uma interrupção quando Bia só propôs esclarecer, a sala conserva a proposta de Bia. Mesmo quando as duas avaliações favorecem intervir, é preciso indicar até quando se pode esperar e o que se perderia. Sem esses dados, a ação fica em preparação.</p>
+<p>Durante o debate, a sala prioriza pedidos por urgência, presença na fila e momento da leitura. Negocia um de cada vez. Nessa segunda consulta, Decisions avalia o pedido do ponto de vista de Lia. As opções são ceder, abrir espaço para uma intervenção breve ou concluir o raciocínio antes de passar a palavra.</p>
+<figure><img src="turno.svg" width="700" height="222" alt="A impressão sobre o teclado leva a um pedido. A sala pode conceder a vez ou rejeitar a concessão se houver retirada ou intervenção humana."><figcaption>2 · Uma intenção pode mudar enquanto a negociação está em curso. A sala conserva a ligação entre o pedido e o trecho que o motivou.</figcaption></figure>
+<p>Uma resposta estruturada permite rejeitar opções desconhecidas e distribuições inconsistentes. Na negociação, um empate entre as opções mais prováveis mantém o orador. Uma escolha por 51% contra 49% já pode seguir para as demais verificações. Interpretar os 51% como a chance de a interrupção ajudar a reunião exigiria definir esse resultado e <a href="https://proceedings.mlr.press/v70/guo17a.html">avaliar a calibração</a> nessa tarefa.</p>
+</section>
+
+<section id="tempo">
+<h2>03 &nbsp; A latência em palavras</h2>
+<p>Na conversa da biblioteca, “mas ainda não testamos” muda o sentido de “corrigimos o problema”. Uma medida prática de latência é quantas palavras o orador pode acrescentar entre o trecho que motivou uma resposta e o instante em que ela se torna audível.</p>
+<p>Na <a href="https://periodicos.ufpb.br/index.php/rbcs/article/download/48420/28324/122392#page=5">tabela 1 de Santos e colegas</a>, 139 jovens adultos de João Pessoa produziram em média 130,09 palavras por minuto em fala semiespontânea. Em outra amostra de português brasileiro, <a href="https://www.c-oral-brasil.org/files/book_chapters/7_C_ORAL_BRASIL_BOOK_CAPITULO_5.pdf#page=14">Raso e Mittmann</a> encontraram 5,19 palavras por enunciado em conversações e diálogos. Um enunciado é uma unidade da fala e pode ser mais curto que uma frase escrita.</p>
+<figure class="ritmo">
+<table>
+<caption>Quanto a conversa pode avançar</caption>
+<thead><tr><th scope="col">Intervalo</th><th scope="col">Palavras</th><th scope="col">Enunciados</th></tr></thead>
+<tbody>
+<tr><th scope="row">0,8 s</th><td>1,7</td><td>0,33</td></tr>
+<tr><th scope="row">1,5 s</th><td>3,3</td><td>0,63</td></tr>
+<tr><th scope="row">2,4 s</th><td>5,2</td><td>1,00</td></tr>
+<tr><th scope="row">4,0 s</th><td>8,7</td><td>1,67</td></tr>
+</tbody>
+</table>
+<figcaption>3 · Comparação ilustrativa. Multiplicamos os segundos por 130,09 ÷ 60 e dividimos o resultado por 5,19. As duas médias vêm de estudos diferentes. Os tempos da tabela não foram medidos na Oficina.</figcaption>
+</figure>
+<p>Nessa escala, as quatro palavras de “mas ainda não testamos” caberiam em cerca de 1,8 segundo. Para Bia, a pergunta “vocês testaram?” já perdeu a função. A questão que sobra é se a biblioteca deve esperar pelo teste antes de ampliar o piloto.</p>
+<h3>O que cabe em 800 milissegundos</h3>
+<p>A sala dá até 800 ms à negociação com o orador. Quando esse relógio começa, o ouvinte já precisou acumular áudio, formar uma impressão, avaliar a atitude e possivelmente esperar por outro pedido. Depois da resposta, ainda há a pausa, a passagem da vez e o início do som.</p>
+<p>Imagine que o trecho foi capturado há 1,2 segundo quando a negociação começou. Se a resposta levar 0,5 segundo e a passagem até a primeira palavra consumir outros 0,7, a evidência terá 2,4 segundos de idade. A negociação respeitou seu prazo. Lia teve tempo para acrescentar aproximadamente um enunciado.</p>
+<figure>
+<div class="seq" role="img" aria-label="A sala encaminha a Decisions o pedido baseado na leitura inicial. Durante a espera, o ouvinte registra uma leitura nova. Decisions devolve ceder. A sala descarta essa concessão porque a leitura mudou.">
+<div class="atores"><b>Ouvinte</b><b>Sala</b><b>Decisions</b></div>
+<div class="passo esquerda"><span>Pedido de fala</span></div>
+<div class="passo direita"><span>Consultar</span></div>
+<div class="passo esquerda destaque"><span>Nova leitura</span></div>
+<div class="passo direita volta"><span>Ceder</span></div>
+<div class="resultado">A sala descarta a concessão anterior</div>
+</div>
+<figcaption>4 · Uma ordem de chegada possível. O motor e a rede aparecem agrupados na consulta. A nova leitura chega antes da resposta do modelo.</figcaption>
+</figure>
+<p>O motor segue uma estratégia próxima ao <a href="https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf">controle otimista de concorrência</a>. Ele identifica a versão do pedido, libera o acesso ao estado compartilhado enquanto espera pela rede e volta a conferir a versão ao receber a resposta. Uma análise antiga que termina por último não pode substituir uma mais recente sobre o mesmo ponto.</p>
+<p>O navegador tem uma informação que pode ainda não ter chegado ao motor. Ele sabe se o ouvinte já registrou um novo trecho. Nesse caso, pode recusar a concessão antes mesmo de saber se o trecho muda a conclusão. Experimente alterar a ordem dos acontecimentos.</p>
+<figure>
+<fieldset class="lab">
+<legend>Quando chega a resposta “ceder”</legend>
+<input type="radio" name="cenario" id="livre" checked><label for="livre">Mesma leitura</label>
+<input type="radio" name="cenario" id="revisao"><label for="revisao">Nova leitura</label>
+<input type="radio" name="cenario" id="atraso"><label for="atraso">Resposta tardia</label>
+<div class="tempo">
+<div class="regua"><span>0</span><span>400</span><span>800</span><span>1.000 ms</span></div>
+<div class="linha"><b>Lia continua falando</b><div class="sinal"></div></div>
+<div class="linha"><b>Trecho considerado por Bia</b><div class="trilha"><i>Inicial</i><i class="nova">Atualizado</i></div></div>
+<div class="linha"><b>Espera pela resposta de Decisions</b><div class="trilha"><i class="espera">560 ms</i><i class="lenta">910 ms</i></div></div>
+<div class="limite"></div>
+</div>
+<p class="livre"><b>A sala pode conceder a vez.</b> A resposta chega em 560 ms. O pedido continua atual. Ainda é preciso encontrar uma pausa adequada.</p>
+<p class="revisao"><b>A sala descarta a concessão.</b> Bia registra outro trecho aos 400 ms. A resposta chega 160 ms depois e se refere à leitura anterior.</p>
+<p class="atraso"><b>Lia mantém a palavra.</b> A leitura continua atual, mas a resposta chega 110 ms depois do prazo.</p>
+</fieldset>
+<figcaption>5 · Os tempos de chegada são exemplos. O traço vertical indica o prazo de negociação definido no código. Mudar a seleção altera apenas a ilustração.</figcaption>
+</figure>
+<p>Há um custo para essa proteção. Se Lia apenas repetir uma palavra, a leitura nova também pode invalidar uma resposta útil. A frequência de reflexão e a latência de negociação precisam ser avaliadas juntas. Aumentar a primeira pode reduzir as oportunidades de falar.</p>
+</section>
+
+<section id="voz">
+<h2>04 &nbsp; Da concessão ao som</h2>
+<p>Assim que a sala aceita um pedido, passa a importar a posição exata da fala no tempo. Uma pausa pode ser uma respiração no meio de uma explicação ou a oportunidade que Bia esperava. Na pesquisa em diálogo falado, <a href="https://aclanthology.org/W17-5527/">Skantze estudou a previsão contínua da atividade vocal futura</a>. A Oficina usa uma regra temporal mais simples para decidir quando pode interromper.</p>
+<p>O navegador acompanha o nível do sinal. Entre outras condições, exige pelo menos 290 ms desde o último som detectado e mais de 900 ms até o fim previsto da fala. Se faltarem apenas 600 ms, mesmo uma pausa de meio segundo deixa Lia concluir. A pessoa na sala continua com prioridade.</p>
+<figure>
+<div class="map">
+<div><strong>Navegador</strong><br>Escuta, pedidos, reprodução e votos</div>
+<span>↕ &nbsp; conexão local</span>
+<div><strong>Coordenador Node</strong><br>Mensagens, limites de uso e registro da sessão</div>
+<span>↙ &nbsp; &nbsp; &nbsp; &nbsp; ↘</span>
+<div class="pair"><div><strong>Motor Python</strong><br>Memória e regras de decisão</div><div><strong>Google</strong><br>Live, Flash-Lite e Decisions</div></div>
+</div>
+<figcaption>6 · Os modelos podem avaliar o pedido à distância. O navegador controla o som e confere as condições locais até o instante do corte.</figcaption>
+</figure>
+<h3>O problema de atribuir o áudio à fala certa</h3>
+<p>Na API Live, o fim da geração e o fim do turno remoto são sinais distintos. O dispositivo pode ainda ter áudio agendado para tocar. Isso complica a reutilização da mesma conexão quando uma fala acaba de ser cancelada e outra começa.</p>
+<figure class="amb">
+<div class="events"><b>Fim da fala</b><span>→</span><b>Novo pedido</b><span>→</span><b>Chega áudio</b></div>
+<div class="fork"><div class="node"><b>Uma possibilidade</b><small>Início da nova fala</small></div><div class="node"><b>Outra possibilidade</b><small>Bloco tardio da fala anterior</small></div></div>
+<figcaption>7 · Duas origens possíveis para o mesmo sinal observado. A ordem de chegada, por si só, não identifica a origem.</figcaption>
+</figure>
+<p>Se o cliente recebe os mesmos bytes com os mesmos marcadores nos dois casos, precisa de informação adicional para distingui-los. A Oficina descarta áudio quando ninguém tem autorização para falar. O caso difícil é o que acontece depois que uma nova fala já foi autorizada. Uma identificação que acompanhasse cada bloco desde a geração resolveria a ambiguidade de origem. Isolar as gerações em conexões separadas também mudaria o problema, ao custo de recompor o contexto do agente.</p>
+</section>
+
+<section>
+<h2>05 &nbsp; O que o silêncio permite concluir</h2>
+<p>Num registro anterior da Oficina, uma agente chegou a pedir uma intervenção. O pedido foi retirado e, no turno seguinte, falou uma pessoa. Essa sequência documenta a retirada. Para saber se a agente mudou de ideia, seria preciso identificar qual informação chegou a ela e como sua avaliação mudou antes de desistir da palavra.</p>
+<p>O protocolo separa a intenção de falar da posição sobre a proposta. Bia pode retirar uma pergunta já respondida e continuar contrária à expansão. Para encerrar por consenso, a sala exige uma consulta explícita, a concordância das três áreas no mesmo turno e a resolução das pendências. O silêncio de Bia não conta como voto.</p>
+<h3>Como distinguir reconsideração de atraso</h3>
+<p>Um experimento possível começaria com a mesma afirmação que motivou a objeção. Em uma versão, Lia acrescentaria uma correção. Em outra, repetiria a premissa durante um intervalo parecido. Variar o atraso da negociação independentemente do conteúdo permitiria comparar duas causas para a queda nas interrupções.</p>
+<p>Se as intervenções diminuírem nas duas versões à medida que o atraso cresce, vale procurar concessões que venceram antes da troca de turno. Se diminuírem sobretudo depois da correção, com uma revisão explícita da impressão, teremos evidência mais específica de adaptação ao conteúdo.</p>
+<p>Resta uma questão de participação. Um agente mais lento pode perder todas as oportunidades de apresentar uma objeção pertinente mesmo quando a sala aplica corretamente cada regra. Por isso, além de contar interrupções, vale medir quantas ressalvas ainda relevantes chegaram à discussão antes que o grupo decidisse.</p>
+</section>
+</article>
+</main>
+<footer>Oficina Viva &nbsp; / &nbsp; ReCoTurn · prévia experimental</footer>
+</html>
