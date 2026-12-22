@@ -23,6 +23,14 @@ flowchart LR
   G -. "escuta continua" .-> C
 ```
 
+### Como os agentes compartilham a palavra
+
+Cada agente participa do ciclo ReCoTurn. A reflexão é individual e a sala coordena o uso do canal de áudio. Neste exemplo da prévia, Alex fala e os quatro agentes ouvem em paralelo. Quando um deles assume a vez, os demais passam a ouvi-lo.
+
+![Alex fala para quatro ouvintes. Lia, Tom e Bia podem rever pedidos enquanto Caio facilita. A sala revalida a vez antes de liberar a próxima voz.](.github/recoturn-sala.svg)
+
+Durante a fala de outro agente, a [negociação de uma intervenção](previa/sala/impressoes.js#L113-L162) pode resultar em uma concessão provisória. Uma nova leitura pode invalidar o acordo. Para interromper, a sala ainda verifica a pausa e a prioridade humana. Na [troca de turno](previa/sala/conselho.js#L768-L776), o agente pode desistir.
+
 Na prévia, [a ponte de áudio](previa/sala/gemini.js#L166-L187) encaminha cada bloco à sessão de voz e guarda uma cópia para análise.
 
 ```js
