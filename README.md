@@ -10,6 +10,19 @@ Se Lia explica uma falha e logo depois conta que a corrigiu, ainda faz sentido B
 2. **Coordinate** — A sala considera os pedidos, quem está falando e a prioridade da pessoa. A escuta continua durante a negociação.
 3. **Turn** — A sala revalida a vez. O agente pode desistir. Se falar, os demais passam a ouvi-lo.
 
+Na prévia, sessões Gemini Live transportam voz; avaliações pelo motor de Decisions participam da reflexão e da negociação. Esses componentes e os marcos de análise são escolhas desta implementação, não exigências do padrão.
+
+```mermaid
+flowchart LR
+  V["Fala em curso"] --> G["Gemini Live<br/>áudio por ouvinte"]
+  G --> R["Reflect<br/>análise em marcos"]
+  R --> C["Coordinate<br/>pedidos e negociação"]
+  C --> T["Turn<br/>revalidação e voz"]
+  D["Decisions API<br/>avaliações"] -.-> R
+  D -.-> C
+  G -. "escuta continua" .-> C
+```
+
 Na prévia, [a ponte de áudio](previa/sala/gemini.js#L166-L187) encaminha cada bloco à sessão de voz e guarda uma cópia para análise.
 
 ```js
@@ -25,7 +38,7 @@ https://github.com/user-attachments/assets/e517042b-0a51-4978-a539-0e229e2fabc7
 
 Neste trecho de 58 segundos, num piloto de reservas para uma biblioteca, Lia (produto) propõe ampliar o serviço mantendo o balcão como rede de apoio. Bia (qualidade) contrapõe uma condição: o fluxo precisa funcionar pelo teclado antes da ampliação. Caio reúne as posições e pede viabilidade a Tom (engenharia), que oferece um teste.
 
-Enquanto Lia fala (02:32,8–02:48,8 no vídeo integral), o trace registra engenharia em `refletir`, com postura `manter`, e uma resposta de Decisions para qualidade com ação `pedir` e motivo de acessibilidade do teclado. O pedido de Bia entra na fila por volta de 02:43,7, antes do fim da fala. É o problema metacognitivo em pequena escala: acompanhar uma postura e decidir se há motivo para intervir enquanto a conversa avança. O registro mostra uma reflexão e um pedido; não demonstra que esse trecho causou a revisão de uma impressão.
+O diário local registra a fala de Lia de 02:32,8 a 02:40,8. Por volta de 02:43,6–02:43,7, registra engenharia em `refletir`, com postura `manter`, e uma resposta de Decisions para qualidade com ação `pedir` por acessibilidade do teclado; o pedido entra na fila antes da fala de Bia. Esses eventos vêm após o fim registrado da fala de Lia: mostram uma avaliação e um pedido, não provam que a avaliação ocorreu durante a fala nem que uma impressão foi revista.
 
 ReCoTurn separa reflexão, coordenação e tomada de vez, permitindo formar e negociar um pedido sem esperar o fim da fala. Na prévia atual, [live.js](previa/sala/live.js#L319-L322) encaminha áudio aos ouvintes; [escuta.js](previa/sala/escuta.js#L118-L145) avalia em marcos sujeitos a limites; e [impressoes.js](previa/sala/impressoes.js#L33-L45) mantém referências para revisão. A dificuldade é manter coerentes áudio, avaliações e fila concorrentes: uma resposta pode envelhecer enquanto chega mais fala, e blocos tardios precisam ser atribuídos corretamente.
 
