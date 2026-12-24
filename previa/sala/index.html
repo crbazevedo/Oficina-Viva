@@ -59,6 +59,8 @@
         <label>Microfone <select id="ganho" aria-label="Ganho da voz de Alex antes da gravação e do envio"><option value="0">Original</option><option value="3">+3 dB</option><option value="6">+6 dB</option><option value="9">+9 dB</option></select></label>
         <label><input type="checkbox" id="diagnostico"> Diagnóstico local de áudio</label>
         <small>Opcional · amostras extras em memória por até 90 s, medidas privadas no registro.</small>
+        <label><input type="checkbox" id="isolada" autocomplete="off"> Uma sessão de voz por fala · experimental</label>
+        <small>Opcional · descarta áudio atrasado da fala anterior. Cada agente reabre a conexão depois de falar e guarda só texto do que ouviu antes. Pode aumentar o custo.</small>
         <label><input type="checkbox" id="caudas" autocomplete="off" disabled> Comparar PCM descartado · privado</label>
         <small>Opcional com diagnóstico · caudas e descartes dos agentes só nesta aba por até 5 min desde a entrada. Escuta manual só após a parada · use fones.</small>
         <label><input type="checkbox" id="hipoteses" autocomplete="off" disabled> Salvar localmente o texto usado para identificar o destinatário</label>

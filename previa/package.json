@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
-    "test": "node --test testes/conversa.mjs testes/persistencia.mjs && python3 -I -S -B testes/pauta.py",
+    "test": "node --test testes/conversa.mjs testes/persistencia.mjs testes/sessao-isolada.mjs && python3 -I -S -B testes/pauta.py",
     "test:aceite": "node --test testes/aceite-persistencia.mjs"
   },
   "dependencies": {

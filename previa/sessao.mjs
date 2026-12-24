@@ -103,7 +103,7 @@ export function ligar({socket,pasta,contexto,motor,autorizar,video,aoFinal}){
   conexoes.get(autor)?.fechar()
   enviar({op:'isolado',autor,codigo})
  }
- function fluxo({autor,dados,turno,controle}){
+ function fluxo({autor,sessao,dados,turno,controle}){
   if(problema||estado==='salvando')return
   exigir(estado==='ativa'&&videoAtivo&&papeis.includes(autor))
   if(ausentes.has(autor))return
@@ -113,7 +113,7 @@ export function ligar({socket,pasta,contexto,motor,autorizar,video,aoFinal}){
    try{canal=api.abrir(autor,{
     mensagem:(dados,rx,concessao)=>{
      if(!problema&&!jaFinalizou&&estado==='ativa'&&!ausentes.has(autor)&&conexoes.get(autor)===canal)
-      enviar({op:'live',autor,dados,rx,concessao})
+      enviar({op:'live',autor,sessao,dados,rx,concessao})
     },
     falha:codigo=>isolar(autor,codigo)
    })}catch(e){if(!ausentes.has(autor)&&!problema)throw e;return}
@@ -182,6 +182,8 @@ export function ligar({socket,pasta,contexto,motor,autorizar,video,aoFinal}){
    }
    return
   }
+  // A troca de sessão não interrompe o som já entregue ao player.
+  if(op==='fimlive'&&m.troca===true){conexoes.get(autor)?.fechar();conexoes.delete(autor);return}
   if(op==='fimlive'){player.interromper(autor,'parada');conexoes.get(autor)?.fechar();return}
   if(op==='gravacao')return gravacao(m.tipo)
   if(op==='diario'){
