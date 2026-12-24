@@ -36,6 +36,12 @@ def _texto(texto):
     return frase.replace("[", " ").replace("]", " ").strip()
 
 
+def _curto(voz):
+    # Conforme a versão, o macOS lista a mesma voz com ou sem o idioma.
+    sufixo = " (Portuguese (Brazil))"
+    return voz[:-len(sufixo)] if voz.endswith(sufixo) else voz
+
+
 @lru_cache(maxsize=1)
 def _instaladas():
     # O say pode substituir silenciosamente uma voz inexistente pela padrão.
@@ -82,7 +88,7 @@ def sintetizar(autor: str, texto: str) -> bytes:
         raise ValueError("Participante sem voz configurada.")
     frase = _texto(texto)
     try:
-        if VOZES[autor] not in _instaladas():
+        if _curto(VOZES[autor]) not in map(_curto, _instaladas()):
             raise RuntimeError("Voz pt_BR ausente no Mac para " + autor)
         with tempfile.TemporaryDirectory(prefix="oficina-voz-") as d:
             arquivo = Path(d) / "voz.wav"
