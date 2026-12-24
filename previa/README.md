@@ -56,8 +56,17 @@ O prazo de 800 ms cobre apenas a negociação. Um novo fragmento registrado pode
 | A consulta pode fechar? | [Conselho](sala/conselho.js) e [consenso](motor/consenso.py) |
 | Como conferir o pacote? | [Entrada](iniciar.py) e [inventário](arquivos.sha256) |
 
+## Uma sessão de voz por fala (opcional)
+
+Por padrão, cada agente usa a mesma conexão de voz durante toda a reunião. A opção **Uma sessão de voz por fala**, desligada por padrão na tela de entrada, encerra a conexão depois de cada fala ou corte e abre outra para escutar a sala. O que chegar atrasado da anterior é descartado pela origem, sem depender de tempo ou conteúdo.
+
+- Três das quatro falhas sintéticas deixam de ocorrer. Um bloco repetido dentro da mesma conexão ainda toca duas vezes.
+- A nova sessão recebe a pré-leitura e o histórico em texto. O som ouvido antes da última fala ou corte do agente não é reenviado.
+- Se a reabertura passar de cinco segundos ou falhar, o agente sai da reunião, como em outras quedas de voz.
+- São mais conexões por reunião. Custo, demora e efeito na conversa não foram medidos com voz real.
+
 ## O que os testes demonstram
 
 Em [conversa.mjs](testes/conversa.mjs#L38-L63), o teste fornece a atitude de Bia e a resposta à negociação. Ele verifica a retirada do pedido. Saber se um modelo percebeu a correção pelo áudio exigiria comparar falas com e sem correção sob o mesmo atraso.
 
-Ainda em `previa/`, execute `node --test testes/aceite-persistencia.mjs` para reproduzir as [quatro falhas sintéticas](testes/aceite-persistencia.mjs). Depois de uma nova concessão, um bloco de áudio ou sinal de término anterior pode ser atribuído à fala seguinte. O registro de envio local não comprova recepção nem compreensão remota. Esses testes não validam uma reunião de ponta a ponta nem a eficácia geral do padrão.
+Ainda em `previa/`, execute `node --test testes/aceite-persistencia.mjs` para reproduzir as [quatro falhas sintéticas](testes/aceite-persistencia.mjs). Depois de uma nova concessão, um bloco de áudio ou sinal de término anterior pode ser atribuído à fala seguinte. O registro de envio local não comprova recepção nem compreensão remota. O teste [sessao-isolada.mjs](testes/sessao-isolada.mjs) repete os casos com a opção ligada. Esses testes não validam uma reunião de ponta a ponta nem a eficácia geral do padrão.

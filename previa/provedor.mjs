@@ -91,6 +91,8 @@ export function criarProvedor({fornecer,modeloTexto=texto,uso=()=>{}},
   function fechar(codigo){
    if(fechada)return
    fechada=true
+   // Só um encerramento pedido libera o participante para outra sessão.
+   if(!codigo)canais.delete(autor)
    controles.clear()
    aguardando=undefined
    const porTurno={}

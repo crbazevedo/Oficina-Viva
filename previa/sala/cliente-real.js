@@ -1,11 +1,12 @@
 // Ponte entre a sala de voz e o coordenador Node local. Nenhum acesso do navegador à API externa.
 import {opcaoCaudas} from './caudas.js'
 import {montar} from './bancada.js'
+import {rotasLive} from './gemini.js'
 const $=id=>document.getElementById(id)
 const ws=new WebSocket('ws://'+location.host+'/sala')
 const enviados=[]
 let caudas
-const canais=new Map(),pendentes=new Map()
+const pendentes=new Map()
 let proximo=0,bancada,usada=false,pronta=false,finalizada=false,seq=0
 const avisar=texto=>{$('ajuda').textContent=texto;$('estado').textContent=texto}
 function mandar(op,dados={}){
@@ -45,15 +46,7 @@ async function* estruturar(autor,corpo,{signal}){
  }
  if(erro)throw erro
 }
-function abrirFluxo(autor,receber,{privada}){
- if(privada||canais.has(autor))throw Error('Canal extra indisponível')
- canais.set(autor,receber)
- return {enviar:(dados,turno,controle)=>mandar('live',{autor,dados,turno,controle}),
-  retirar:resposta=>mandar('retirar_voz',{autor,resposta}),fechar(){
-  canais.delete(autor)
-  if(ws.readyState===1)mandar('fimlive',{autor})
- }}
-}
+const {abrirFluxo,entregar}=rotasLive((op,dados)=>{if(op!=='fimlive'||ws.readyState===1)mandar(op,dados)})
 function falha(texto){
  pronta=false
  $('reuniao').disabled=true
@@ -80,6 +73,7 @@ async function carregar(contexto){
  bancada=montar({simulado:false,contexto,abrirFluxo,estruturar,privada:false,caudas,
   ganho:()=>Math.min(9,Math.max(0,Number($('ganho').value)||0)),
   diagnostico:()=>$('diagnostico').checked,
+  isolada:()=>$('isolada').checked,
   registrar:evento=>{
    const copia=structuredClone(evento)
    mandar('diario',{evento:copia})
@@ -120,6 +114,7 @@ async function carregar(contexto){
   usada=true
   registrarRota=aceitou&&opcao.checked&&diag.checked
   ajustarRota()
+  $('isolada').disabled=true
   caudas.iniciar()
   $('reuniao').disabled=true
   try{
@@ -145,8 +140,7 @@ ws.onmessage=({data})=>{
   const m=JSON.parse(data)
   if(m.op==='pronto')carregar(m.contexto).catch(()=>falha('A sala não ficou pronta. Confira o navegador.'))
   if(m.op==='isolado')bancada.porta.isolar(m.autor,m.codigo)
-  if(m.op==='retirada')canais.get(m.autor)?.(null,null,null,m)
-  if(m.op==='live')canais.get(m.autor)?.(m.dados,m.rx,m.concessao??null)
+  if(m.op==='retirada'||m.op==='live')entregar(m)
   if(m.op==='registro_omitido')avisar('Registro local de hipóteses indisponível.')
   if(m.op==='delta')pendentes.get(m.id)?.delta(m.dados)
   if(m.op==='resposta')pendentes.get(m.id)?.concluir(!m.erro,m.erro?Error('Operação inconclusiva'):m.resultado)

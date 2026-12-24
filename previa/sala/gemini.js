@@ -113,7 +113,7 @@ function uso(m){
 }
 export class Ponte {
  constructor(c,provedor){
-  this.c=c;this.s=c.s;this.a=c.autor;this.provedor=provedor
+  this.c=c;this.s=c.s;this.a=c.autor;this.provedor=provedor;this.isolada=provedor.isolada?.()===true
   this.cfg=provedor.contexto.instrucoes[this.a]
   this.silencio=provedor.contexto.reflexoes[this.a]
   this.bytes=0;this.seq=0;this.itens=[];this.ativos=new Map();this.estados=new Map()
@@ -122,11 +122,10 @@ export class Ponte {
   this.fonte=this.audio.fonte;this.entrada=this.audio.entrada
  }
  emitir(e){if(!this.fechada)this.c.receber({...e,origem:'ponte_local',simulado:this.provedor.simulado})}
- async sessao(instr,privada){
-  const s={privada,pronta:false,ouvindo:false}
+ async sessao(instr,privada,s={privada,pronta:false,ouvindo:false},ms=15000){
   let aceitar,negar
   const pronto=new Promise((ok,fail)=>{aceitar=ok;negar=fail})
-  const timeout=setTimeout(()=>negar(Error(this.a+' · sem setupComplete')),15000)
+  const timeout=setTimeout(()=>negar(Error(this.a+' · sem setupComplete')),ms)
   s.abortar=()=>negar(Error('Sessão encerrada antes de setupComplete'))
   this.estados.set(s,true)
   try{
@@ -154,14 +153,33 @@ export class Ponte {
   }catch(e){this.liberar(s);throw e}
   finally{clearTimeout(timeout)}
  }
- liberar(s){if(!this.estados.delete(s))return;s.desbloquear?.('fechado');if(!s.pronta)s.abortar();s.wire?.fechar()}
+ liberar(s,troca){if(!this.estados.delete(s))return;s.desbloquear?.('fechado');if(!s.pronta)s.abortar();s.wire?.fechar(troca)}
+ // Com sessões isoladas, cada sessão concede uma única fala. Depois dela, ou de
+ // um corte, o transporte inteiro é descartado e outra sessão passa a escutar.
+ // O que chegar da anterior não tem destino. Nada é atribuído por tempo ou conteúdo.
+ trocar(s){
+  if(!this.isolada||s!==this.principal||this.fechada)return
+  const nova=this.principal={privada:false,pronta:false,ouvindo:false,espera:[]}
+  this.liberar(s,true)
+  this.c.log('sessao_trocada',{turno:this.s.n})
+  // Até a confirmação, a escuta fica em espera local. Cinco segundos de PCM
+  // ainda cabem no orçamento de envio do provedor.
+  this.sessao(this.cfg,false,nova,5000).then(()=>{
+   const espera=nova.espera;nova.espera=null
+   for(const x of espera)this.rt(nova,...x)
+  }).catch(e=>{if(nova===this.principal)this.falha(e,'live_troca')})
+ }
  async abrir(){
   exigir(!this.principal&&!this.fechada,'Canal indisponível')
   this.principal=await this.sessao(this.cfg,false)
   return {id:'local-'+this.a,voz:vozes[this.a],modelo,instructions:this.cfg}
  }
  falha(e,codigo='live_resposta',detalhe){if(!this.fechada){if(this.s.isolar)this.s.isolar(this.a,codigo,codigo==='live_resposta'?detalhe:undefined);else{this.fechar();this.s.falhar(e)}}}
- rt(s,x,controle){exigir(s?.pronta&&!this.fechada,'Canal indisponível');s.wire.enviar({realtimeInput:x},this.s.n,controle)}
+ rt(s,x,controle,turno=this.s.n){
+  exigir((s?.pronta||s?.espera)&&!this.fechada,'Canal indisponível')
+  if(s.espera)s.espera.push([x,controle,turno])
+  else s.wire.enviar({realtimeInput:x},turno,controle)
+ }
  limpar(){this.base=this.bytes;this.blocos=[];this.ultimo=null}
  captar(pcm){
   const orador=this.s.oradorGemini,turno=this.s.n
@@ -333,6 +351,14 @@ export class Ponte {
  retirar(p){
   const s=p.sessao
   if(!s||s.privada||s.pedido!==p)return
+  if(this.isolada){
+   s.pedido=null
+   if(!s.espera){this.trocar(s);return}
+   // A concessão ainda não saiu daqui. Retirar só ela e manter o que foi ouvido.
+   s.espera=s.espera.filter(([,controle])=>controle?.id!==p.id)
+   s.ouvindo=p.comAtividade
+   return
+  }
   s.pedido=null;s.descartando=true;s.ultimaResposta=p.id
   if(!s.wire.retirar)return
   s.retirando={id:p.id,atividade:p.comAtividade,turno:this.s.n,inicioAtividade:p.inicioAtividade}
@@ -348,7 +374,7 @@ export class Ponte {
   // O terminal pode ter chegado antes do início do áudio já agendado.
   const ceo=motivo==='prioridade_ceo'
   const p=ceo?this.ativos.get(this.c.pedido?.rid):this.principal?.pedido
-  if(!p||!p.voz||p.sessao!==this.principal||!this.ativos.has(p.id))return false
+  if(!p||!p.voz||!p.sessao||p.sessao.privada||!this.ativos.has(p.id))return false
   const agendado=ceo&&p.medicao?.inicioAgendado!=null
   if((p.iniciado||this.c.pedido?.inicio!=null)&&!agendado)return false
   const semSom=!agendado||this.s.ctx.currentTime<p.medicao.inicioAgendado
@@ -492,6 +518,7 @@ export class Ponte {
    this.concluir(p,[{content:[{transcript:p.texto}]}],p.uso)
    if(s.privada)this.liberar(s)
    this.finalizarPlayer(p)
+   this.trocar(s)
   }
  }
  // Só o pedido local entrega PCM e sela a própria fila, na mesma pilha.
@@ -607,14 +634,35 @@ export class Ponte {
  }
 }
 
+// Rotas Live entre o navegador e o coordenador local. O número acompanha cada
+// mensagem, para que uma atrasada não alcance a sessão seguinte do mesmo participante.
+export function rotasLive(mandar){
+ const canais=new Map()
+ let numero=0
+ return {
+  abrirFluxo(autor,receber,{privada}){
+   if(privada||canais.has(autor))throw Error('Canal extra indisponível')
+   const sessao=++numero
+   canais.set(autor,{sessao,receber})
+   return {enviar:(dados,turno,controle)=>mandar('live',{autor,sessao,dados,turno,controle}),
+    retirar(resposta){mandar('retirar_voz',{autor,resposta})},
+    fechar(troca){canais.delete(autor);mandar('fimlive',{autor,...(troca?{troca:true}:{})})}}
+  },
+  entregar(m){
+   const canal=canais.get(m.autor)
+   if(m.op==='retirada')canal?.receber(null,null,null,m)
+   else if(canal?.sessao===m.sessao)canal?.receber(m.dados,m.rx,m.concessao??null)
+  }}
+}
+
 // A aplicação injeta somente as operações de bancada. Não resolve URLs,
 // credenciais, microfone, conta, arquivos pessoais ou um modelo implícito.
-export function adaptar({contexto,abrirFluxo,estruturar,criarAudio=audioWeb,post,privada=false,decidirConvite,abrirMic,simulado,gravarBloco,registrar,ganho,diagnostico,caudas}){
+export function adaptar({contexto,abrirFluxo,estruturar,criarAudio=audioWeb,post,privada=false,isolada,decidirConvite,abrirMic,simulado,gravarBloco,registrar,ganho,diagnostico,caudas}){
  exigir(typeof simulado==='boolean'&&[abrirFluxo,estruturar,criarAudio,post].every(x=>typeof x==='function'),'Transporte incompleto')
  if(!simulado)exigir(!privada&&[decidirConvite,abrirMic,gravarBloco].every(x=>typeof x==='function'),'Sala real incompleta')
  for(const a of Object.keys(vozes))exigir(contexto?.instrucoes?.[a]&&contexto.reflexoes?.[a],'Pré-leitura incompleta')
  const ativos=new Set(),chamado=destinatario(decidirConvite,{simulado,escutar:(m,n)=>escutaCEO(estruturar,m,n)})
- const provedor={contexto,abrirFluxo,estruturar,criarAudio,privada,simulado,caudas,ouvir:chamado.ouvir}
+ const provedor={contexto,abrirFluxo,estruturar,criarAudio,privada,isolada,simulado,caudas,ouvir:chamado.ouvir}
  let mesa,erro
  return Object.freeze({simulado,privada,chamado,gravarBloco,registrar,ganho,diagnostico,caudas,
   isolar(a,codigo){mesa?.isolar(a,codigo)},
