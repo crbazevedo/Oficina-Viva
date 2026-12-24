@@ -23,6 +23,8 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.62.1
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      # A primeira abertura do Chrome na máquina demora mais que o limite dos testes.
+      - run: google-chrome --headless --no-sandbox --dump-dom about:blank > /dev/null
       # As vozes do Mac não existem aqui: os testes que dependem delas são pulados.
       - run: make check
       - name: Prévia
