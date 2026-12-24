@@ -50,6 +50,27 @@ test('isolada · escuta durante a reabertura chega em ordem à nova sessão',asy
  assert.deepEqual(f.enviados.slice(antes).filter(x=>x!=='setup'),['activityStart','text','audio','audio'])
 })
 
+test('isolada · corte durante a reabertura retira a concessão e mantém o que foi ouvido',async t=>{
+ const f=await isolada(t),a=fala(f,2)
+ f.emitir(pcm);f.emitir(fim)
+ const s=f.sockets[1],emitir=s.emit.bind(s),retidas=[]
+ s.emit=(...x)=>{retidas.push(x);return true}
+ await a;await tick()
+ const antes=f.enviados.length
+ f.m.n=3;f.m.oradorGemini='produto'
+ f.c.ponte.limpar();f.c.ponte.captar(new Int16Array(128))
+ const b=fala(f,4)
+ assert(await f.m.microfone(true));assert.equal((await b).motivo,'prioridade_ceo')
+ await f.m.microfone(false)
+ s.emit=emitir;for(const x of retidas)emitir(...x)
+ await tick()
+ assert.deepEqual(f.enviados.slice(antes),['activityStart','text','audio'])
+ assert.equal(f.sockets.length,2);assert.equal(f.m.ausentes.size,0)
+ const c=fala(f,5);f.emitir(pcm);f.emitir(fim)
+ assert((await c).texto,'a vez seguinte funciona na mesma sessão')
+ assert.deepEqual(f.enviados.slice(antes+3,antes+5),['text','activityEnd'])
+})
+
 test('isolada · falha na reabertura isola só o participante',async t=>{
  const f=await isolada(t),a=fala(f,2)
  f.emitir(pcm);f.emitir(fim);f.sockets[1].emit('error',Error('rede'))

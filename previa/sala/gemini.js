@@ -351,7 +351,14 @@ export class Ponte {
  retirar(p){
   const s=p.sessao
   if(!s||s.privada||s.pedido!==p)return
-  if(this.isolada){s.pedido=null;this.trocar(s);return}
+  if(this.isolada){
+   s.pedido=null
+   if(!s.espera){this.trocar(s);return}
+   // A concessão ainda não saiu daqui. Retirar só ela e manter o que foi ouvido.
+   s.espera=s.espera.filter(([,controle])=>controle?.id!==p.id)
+   s.ouvindo=p.comAtividade
+   return
+  }
   s.pedido=null;s.descartando=true;s.ultimaResposta=p.id
   if(!s.wire.retirar)return
   s.retirando={id:p.id,atividade:p.comAtividade,turno:this.s.n,inicioAtividade:p.inicioAtividade}

@@ -61,7 +61,7 @@ O prazo de 800 ms cobre apenas a negociação. Um novo fragmento registrado pode
 Por padrão, cada agente usa a mesma conexão de voz durante toda a reunião. A opção **Uma sessão de voz por fala**, desligada por padrão na tela de entrada, encerra a conexão depois de cada fala ou corte e abre outra para escutar a sala. O que chegar atrasado da anterior é descartado pela origem, sem depender de tempo ou conteúdo.
 
 - Três das quatro falhas sintéticas deixam de ocorrer. Um bloco repetido dentro da mesma conexão ainda toca duas vezes.
-- A nova sessão recebe a pré-leitura e o histórico em texto. O som ouvido antes da última fala do agente não é reenviado.
+- A nova sessão recebe a pré-leitura e o histórico em texto. O som ouvido antes da última fala ou corte do agente não é reenviado.
 - Se a reabertura passar de cinco segundos ou falhar, o agente sai da reunião, como em outras quedas de voz.
 - São mais conexões por reunião. Custo, demora e efeito na conversa não foram medidos com voz real.
 
