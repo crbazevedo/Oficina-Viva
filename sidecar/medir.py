@@ -297,8 +297,8 @@ def painel(r):
     return (_CABECALHO + f'<small>Oficina Viva · {escape(str(r["estado"]))}</small>'
             '<h1>O tempo entre as vozes</h1>'
             f'<p>{len(r["segmentos"])} trechos conferidos no canal, sem sobreposição.</p></header>'
-            + grupo("entre_turnos", "Passagens de turno") + grupo("internas", "Dentro do mesmo turno")
-            + painel_participacao(r["participacao"]) + '<footer><p>As barras mostram o intervalo audível no WAV original. O relógio do canal mede '
+            + painel_participacao(r["participacao"]) + grupo("entre_turnos", "Passagens de turno") + grupo("internas", "Dentro do mesmo turno")
+            + '<footer><p>As barras mostram o intervalo audível no WAV original. O relógio do canal mede '
             'apenas a distância entre arquivos. O MP4 tem uma segunda medição após a codificação.</p>'
             f'<p>{r["metodo"]} O traço indica uma pausa indeterminada.</p>'
             '<a href="pausas.json">Abrir medições e verificações de integridade</a></footer></main></html>')
