@@ -34,7 +34,10 @@ export function ligarMotor(pauta,pedir,falhar){
    let retorno
    try{retorno=await pedir(operacao,corpo,{signal:AbortSignal.timeout(operacao==='decisions'?5000:12000)})}
    catch{retorno={erro:'inconclusivo'}}
-   if(!fim)enviar({rpc,...retorno})
+   if(fim)return
+   // Uma resposta grande demais para o motor só inutiliza a própria consulta.
+   try{enviar({rpc,...retorno})}
+   catch(e){if(e.message!=='motor_limite')throw e;enviar({rpc,erro:'inconclusivo'})}
    return
   }
   const a=aguardando.get(m.id)

@@ -1,6 +1,8 @@
 // Exercita os componentes da sala com avaliações roteirizadas, sem modelo.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { ligarMotor } from '../motor.mjs'
 import { Impressoes } from '../sala/impressoes.js'
 import { podeFechar } from '../sala/conselho.js'
 
@@ -73,4 +75,21 @@ test('uma consulta exige votos recebidos, sem fila, pendência ou intervenção'
     { fila: ['produto'] }, { pendencias: ['teclado'] }, { voz: 'Obrigado.' }]) {
     assert.equal(podeFechar({ ...consulta, ...mudanca }), false)
   }
+})
+
+test('uma resposta acima de 256 KiB deixa apenas a própria consulta inconclusiva', { timeout: 10000 }, async t => {
+  const pauta = JSON.parse(readFileSync(new URL('../exemplo/pauta.json', import.meta.url)))
+  const falhas = []
+  let pedidos = 0
+  const motor = ligarMotor(pauta, async () =>
+    ({ resultado: { sobra: ++pedidos === 1 ? 'x'.repeat(256 * 1024) : '' } }), c => falhas.push(c))
+  t.after(() => motor.fechar())
+  const { objetivo } = await motor.contexto
+  const consultar = () => motor.post('/investigar', { entrada:
+    { trecho: 'Resultado do piloto', autor: 'qualidade', turno: 1, orador: 'produto', objetivo } })
+  assert.equal((await consultar()).erro, 'decisions_inconclusivo')
+  // A consulta seguinte ainda chega ao provedor pelo mesmo motor.
+  await consultar()
+  assert.equal(pedidos, 2)
+  assert.deepEqual(falhas, [])
 })
