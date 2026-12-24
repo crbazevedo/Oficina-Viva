@@ -34,12 +34,19 @@ jobs:
           node --test testes/conversa.mjs
           python3 -I -S -B testes/pauta.py
       # Quatro falhas de atribuição de áudio são conhecidas (ver previa/README.md).
-      # Se o número mudar, para mais ou para menos, este passo falha e pede atenção.
+      # Se mudar qual teste falha, ou o motivo, este passo falha e pede atenção.
       - name: Falhas conhecidas da prévia
         working-directory: previa
         run: |
-          saida=$(node --test --test-reporter=tap testes/aceite-persistencia.mjs || true)
-          echo "$saida"
-          echo "$saida" | grep -qx '# fail 4' && echo "$saida" | grep -qx '# pass 0' || {
+          node --test --test-reporter=tap testes/aceite-persistencia.mjs > saida.tap || true
+          cat saida.tap
+          cat > esperado.txt <<'FIM'
+          not ok 1 - segurança · PCM de A após despacho de B
+          not ok 2 - segurança · PCM de A cancelado após despacho de B
+          not ok 3 - segurança · terminal de A após despacho de B
+          not ok 4 - segurança · duplicata de PCM em B após despacho de B
+          FIM
+          grep -E '^(not )?ok ' saida.tap | diff esperado.txt - \
+            && [ "$(grep -c "code: 'ERR_ASSERTION'" saida.tap)" = 4 ] || {
             echo '::error::As quatro falhas conhecidas mudaram. Atualize a lista e o README.'; exit 1; }
           echo '::notice::Quatro falhas conhecidas de atribuição de áudio continuam em aberto.'
