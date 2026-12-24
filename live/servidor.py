@@ -223,6 +223,7 @@ class Sala(BaseHTTPRequestHandler):
             n=int(self.headers['Content-Length'])
             if not 0<n<=(32000000 if self.path=='/gravar' else (6200000 if self.path=='/finalizar' else 64000)):raise ValueError()
             raw=self.rfile.read(n)
+            if len(raw)!=n:raise ValueError()
             if self.path=='/gravar':
                 uid=self.headers['X-Registro']
                 iniciou(uid)
