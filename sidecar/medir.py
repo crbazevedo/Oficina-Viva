@@ -120,6 +120,51 @@ def resumo(trocas):
                 sensibilidade={str(db): estatisticas(trocas, f"db{db}") for db in DB})
 
 
+def mudou(antes, depois):
+    """Compara só o texto, sem caixa nem espaços. None quando falta uma das propostas."""
+    textos = [p and p["texto"] for p in (antes, depois)]
+    if not all(textos):
+        return None
+    a, b = (" ".join(str(t).casefold().split()) for t in textos)
+    return a != b
+
+
+def participacao(eventos, trilhas):
+    """Tempo de voz e propostas em torno de cada corte. Mostra sequência, nunca causa."""
+    voz = {a: sum(t["fim"] - t["inicio"] for t in trilhas if t["autor"] == a) for a in NOMES}
+    total = sum(voz.values())
+    propostas, cortes, lendo = [], [], None
+    for i, e in enumerate(eventos):
+        tipo, turno = e["tipo"], e.get("turno")
+        if tipo == "concessao":
+            lendo = turno if e.get("acao") == "consultar" else None
+        elif tipo == "legenda" and lendo is not None and turno == lendo:
+            # A primeira frase da consulta é a proposta, mesmo se um corte impedir a votação.
+            propostas.append(dict(indice=i, turno=turno, texto=e.get("texto"), votada=False))
+            lendo = None
+        elif tipo == "consulta":
+            if propostas and not propostas[-1]["votada"] and propostas[-1]["turno"] == turno:
+                propostas[-1].update(votada=True, texto=e.get("proposta") or propostas[-1]["texto"])
+            else:
+                propostas.append(dict(indice=i, turno=turno, texto=e.get("proposta"), votada=True))
+        elif tipo == "interrupcao":
+            cortes.append((i, e))
+    lista = []
+    for i, e in cortes:
+        # O corte só é audível se a próxima voz do canal for a de quem interrompeu.
+        seguinte = next((f for f in eventos[i:] if f["tipo"] == "fala"), None)
+        antes = next((p for p in reversed(propostas) if p["indice"] < i), None)
+        depois = next((p for p in propostas if p["indice"] > i), None)
+        lista.append(dict(ms=e["ms"], autor=e.get("autor"), titular=e.get("titular"),
+                          audivel=bool(seguinte and seguinte["autor"] == e.get("autor")),
+                          antes=antes, depois=depois, mudou=mudou(antes, depois)))
+    contadas = (eventos[-1].get("metricas") or {}).get("interrupcoes")
+    # Sem eventos, só a contagem do fim distingue nenhum corte de um registro antigo.
+    return dict(voz_total_ms=total,
+                participantes=[dict(autor=a, voz_ms=n, parcela=n / total) for a, n in voz.items()],
+                interrupcoes=lista if lista or contadas == 0 else None, contadas_no_fim=contadas)
+
+
 def analisar(pasta):
     eventos = [json.loads(s) for s in (pasta / "eventos.jsonl").read_text(encoding="utf8").splitlines()]
     partes = conferir(pasta, eventos)
@@ -147,7 +192,8 @@ def analisar(pasta):
                 sha256=hashes, prova_montagem=prova.exists(), segmentos=partes,
                 sem_sobreposicao=True, metodo="RMS em duas janelas consecutivas de 20 ms a −42 dBFS, mono a 8 kHz.",
                 entre_turnos=resumo([x for x in trocas if not x["interna"]]),
-                internas=resumo([x for x in trocas if x["interna"]]), transicoes=trocas)
+                internas=resumo([x for x in trocas if x["interna"]]), transicoes=trocas,
+                participacao=participacao(eventos, partes))
 
 
 def segundos(n):
@@ -173,9 +219,52 @@ a.row b{font-size:19px;color:var(--ink)}
 .bar{display:block;grid-column:1/-1;background:#273d4c;border-radius:20px;position:relative;height:7px;margin:4px 0}
 .bar:after{content:'';background:#eef9ff;width:1px;height:13px;position:absolute;left:var(--meta);top:-3px}
 .bar i{display:block;height:100%;border-radius:20px;background:var(--ink)}
+.voz .bar:after{display:none}.corte{border-top:1px solid #233b4c;padding-bottom:12px}.corte p{overflow-wrap:anywhere}
 .hora{font-variant-numeric:tabular-nums;font-size:13px;color:#9daeba}
 footer{margin-top:28px}footer a{display:block;margin:8px 0}
 </style><main><header><a href="Conselho.mp4">▶ Assistir ao conselho</a>"""
+
+
+def painel_participacao(p):
+    partes = ['<h2>Participação</h2><article class="voz">'
+              f'<small>Parcela de {segundos(p["voz_total_ms"])} de voz, sem contar as pausas</small>']
+    for v in p["participantes"]:
+        parcela = f'{100 * v["parcela"]:.1f}'
+        partes.append(f"""<div class="row" style="--ink:#94e7ce"><span>{NOMES[v["autor"]]}</span>
+<b>{segundos(v["voz_ms"])} · {parcela.replace(".", ",")}%</b><span class="bar"><i style="width:{parcela}%"></i></span></div>""")
+    partes.append("</article><h2>Interrupções audíveis</h2>")
+    lista, contadas = p["interrupcoes"], p["contadas_no_fim"]
+    if lista is None:
+        return "".join(partes) + "<p>não registrado</p>"
+
+    def nome(a):
+        return "não registrado" if a is None else escape(NOMES.get(a, str(a)))
+
+    def proposta(rotulo, q):
+        texto = escape(str(q["texto"])) if q and q["texto"] else "não registrado"
+        nota = " (lida, sem ir a voto)" if q and not q["votada"] else ""
+        return f"<p><b>{rotulo}{nota}:</b> {texto}</p>"
+    audiveis = [c for c in lista if c["audivel"]]
+    if audiveis:
+        partes.append("<article><small>Toque para ouvir · A ordem dos fatos não prova a causa</small>")
+    else:
+        partes.append("<p>Nenhuma interrupção audível no registro.</p>")
+    for c in audiveis:
+        ponto = c["ms"] // 1000
+        leitura = {None: "O registro não basta para dizer se a proposta mudou.",
+                   True: "O texto da proposta mudou depois da interrupção. O registro não mostra por quê.",
+                   False: "O texto da proposta seguinte é o mesmo."}[c["mudou"]]
+        partes.append(f"""<div class="corte"><a class="row" style="--ink:#f6bf79;border:0"
+href="Conselho.mp4#t={max(0, c["ms"] / 1000 - 2.5):.3f}"><span>{nome(c["autor"])} interrompeu · Falava: {nome(c["titular"])}</span>
+<b>{ponto//60:02}:{ponto%60:02}</b></a>{proposta("Antes", c["antes"])}{proposta("Depois", c["depois"])}<small>{leitura}</small></div>""")
+    if audiveis:
+        partes.append("</article>")
+    if len(audiveis) < len(lista):
+        partes.append(f"<p>Cortes sem a voz de quem interrompeu logo em seguida: {len(lista) - len(audiveis)}.</p>")
+    if contadas is not None and contadas != len(lista):
+        partes.append(f"<p>O fim da sessão conta {escape(str(contadas))} e o registro mostra {len(lista)}. "
+                      "A lista pode estar incompleta.</p>")
+    return "".join(partes)
 
 
 def painel(r):
@@ -208,7 +297,7 @@ def painel(r):
     return (_CABECALHO + f'<small>Oficina Viva · {escape(str(r["estado"]))}</small>'
             '<h1>O tempo entre as vozes</h1>'
             f'<p>{len(r["segmentos"])} trechos conferidos no canal, sem sobreposição.</p></header>'
-            + grupo("entre_turnos", "Passagens de turno") + grupo("internas", "Dentro do mesmo turno")
+            + painel_participacao(r["participacao"]) + grupo("entre_turnos", "Passagens de turno") + grupo("internas", "Dentro do mesmo turno")
             + '<footer><p>As barras mostram o intervalo audível no WAV original. O relógio do canal mede '
             'apenas a distância entre arquivos. O MP4 tem uma segunda medição após a codificação.</p>'
             f'<p>{r["metodo"]} O traço indica uma pausa indeterminada.</p>'

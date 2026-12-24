@@ -90,6 +90,7 @@ Os serviços escutam no endereço de loopback. O acesso móvel e o início autom
 
 A prévia tem [testes offline próprios](previa/README.md#experimente-uma-conversa-sem-abrir-a-sala), fora de `make check`.
 
+- Cada pull request roda `make check` e os testes offline da prévia no GitHub, sem chaves nem modelos. Os testes que usam as vozes do Mac só rodam no Mac. As quatro falhas conhecidas da prévia aparecem no registro, sem bloquear.
 - `make check` testa os contratos, a preparação simulada e o Estúdio. Os testes de navegador exigem as dependências indicadas na [instalação do Estúdio](estudio/README.md).
 - `make check-media` acrescenta o navegador e a conversão de mídia com FFmpeg. Não chama modelos.
 - [Gravar uma sessão](protocolo/README.md#gravar-uma-sessão-live) inicia chamadas reais. Use uma pasta de captura nova por sessão.

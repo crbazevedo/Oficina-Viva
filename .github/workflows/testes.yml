@@ -1,0 +1,52 @@
+name: Testes offline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # A mesma instalação do README. Os testes usam o Chrome que já vem na máquina.
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      # A primeira abertura do Chrome na máquina demora mais que o limite dos testes.
+      - run: google-chrome --headless --no-sandbox --dump-dom about:blank > /dev/null
+      # As vozes do Mac não existem aqui: os testes que dependem delas são pulados.
+      - run: make check
+      - name: Prévia
+        working-directory: previa
+        run: |
+          python3 -I -S -B iniciar.py --conferir
+          node --test testes/conversa.mjs
+          python3 -I -S -B testes/pauta.py
+      # Quatro falhas de atribuição de áudio são conhecidas (ver previa/README.md).
+      # Se mudar qual teste falha, ou o motivo, este passo falha e pede atenção.
+      - name: Falhas conhecidas da prévia
+        working-directory: previa
+        run: |
+          node --test --test-reporter=tap testes/aceite-persistencia.mjs > saida.tap || true
+          cat saida.tap
+          cat > esperado.txt <<'FIM'
+          not ok 1 - segurança · PCM de A após despacho de B
+          not ok 2 - segurança · PCM de A cancelado após despacho de B
+          not ok 3 - segurança · terminal de A após despacho de B
+          not ok 4 - segurança · duplicata de PCM em B após despacho de B
+          FIM
+          grep -E '^(not )?ok ' saida.tap | diff esperado.txt - \
+            && [ "$(grep -c "code: 'ERR_ASSERTION'" saida.tap)" = 4 ] || {
+            echo '::error::As quatro falhas conhecidas mudaram. Atualize a lista e o README.'; exit 1; }
+          echo '::notice::Quatro falhas conhecidas de atribuição de áudio continuam em aberto.'
