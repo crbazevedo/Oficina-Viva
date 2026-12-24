@@ -57,6 +57,8 @@ python3 -B sidecar/ata.py "$SAIDA/sala"
 
 A auditoria confere a origem dos comandos e horários do servidor. Não prova a interpretação de cada participante. Não confunda quantidade de mãos levantadas com intervenções que alteraram decisões. Uma mudança exige comparar o teor da proposta, o que foi dito e a resposta ou votação posterior.
 
+O medir.py acrescenta ao gráfico das pausas a participação de cada pessoa, inclusive de quem não falou, e as interrupções audíveis com a proposta lida antes e depois. A comparação é textual e mostra apenas a ordem dos fatos. Uma mudança depois de uma interrupção não prova que ela foi a causa. O que falta em registros antigos aparece como `não registrado`.
+
 ## Regras da versão 2
 
 - Ao ficar sem candidatos, o facilitador prepara uma reserva em paralelo às últimas escutas. A primeira candidatura válida ganha prioridade. Se todos preferirem ouvir, a reserva ainda precisa corresponder ao mesmo turno e ao mesmo conjunto de trechos públicos.

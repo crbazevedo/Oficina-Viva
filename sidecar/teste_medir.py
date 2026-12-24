@@ -94,11 +94,75 @@ class Pausas(unittest.TestCase):
         self.assertEqual(r["transicoes"][1]["pausa_ms"], 1000)
         self.assertTrue(all(v["ate_1s"] == 1 for v in t["sensibilidade"].values()))
         self.assertEqual(medir.painel(r).count('href="Conselho.mp4#t='), 3)
+        self.assertIn("Participação", medir.painel(r))
         (self.p / "provas-mp4").mkdir()
         (self.p / "provas-mp4" / "verificacao.json").write_text(
             '{"original":{"audio_sha256":"invalido"},"mp4":{"sha256":"invalido"}}')
         with self.assertRaisesRegex(ValueError, "após a montagem"):
             medir.analisar(self.p)
+
+
+def fala(ms, autor, turno, texto, corte=None):
+    ev = [dict(tipo="fala", ms=ms, autor=autor, turno=turno, duracao_ms=1000),
+          dict(tipo="legenda", ms=ms + 1000, autor=autor, turno=turno, texto=texto)]
+    if corte:
+        ev.append(dict(tipo="interrupcao", ms=ms + 1000, autor=corte, titular=autor, turno=turno))
+    return ev
+
+
+def consulta(ms, turno, texto, corte=None):
+    ev = [dict(tipo="concessao", ms=ms, autor="chief", turno=turno, acao="consultar"),
+          *fala(ms, "chief", turno, texto, corte)]
+    return ev if corte else ev + [dict(tipo="consulta", ms=ms + 1000, turno=turno, proposta=texto)]
+
+
+class Participacao(unittest.TestCase):
+    def medir(self, *eventos, **fim):
+        eventos = [*eventos, dict(tipo="fim", ms=99000, **fim)]
+        trilhas = [dict(inicio=e["ms"], fim=e["ms"] + e["duracao_ms"], autor=e["autor"])
+                   for e in eventos if e["tipo"] == "fala"]
+        r = medir.participacao(eventos, trilhas)
+        return r, medir.painel_participacao(r)
+
+    def test_quem_nao_falou_aparece_com_zero(self):
+        r, html = self.medir(*fala(0, "produto", 1, "a"), *fala(2000, "chief", 2, "b"),
+                             *fala(4000, "chief", 2, "c"), metricas=dict(interrupcoes=0))
+        self.assertEqual([p["voz_ms"] for p in r["participantes"]], [1000, 0, 0, 2000])
+        self.assertIn("2,00 s · 66,7%", html)
+        self.assertEqual(html.count("0,00 s · 0,0%"), 2)
+        self.assertIn("Nenhuma interrupção audível", html)
+
+    def test_proposta_antes_e_depois_sem_afirmar_causa(self):
+        # O segundo corte atinge a leitura da proposta, antes de abrir a votação.
+        r, html = self.medir(*consulta(0, 1, "Usar <b>dez</b>"), *fala(4000, "produto", 2, "a", "qualidade"),
+                             *fala(6000, "qualidade", 3, "b"), *consulta(8000, 4, "Usar doze", "engenharia"),
+                             *fala(10000, "engenharia", 5, "c"), *consulta(12000, 6, "usar  doze"))
+        a, b = r["interrupcoes"]
+        self.assertEqual((a["antes"]["texto"], a["depois"]["texto"], a["mudou"]),
+                         ("Usar <b>dez</b>", "Usar doze", True))
+        self.assertEqual((b["antes"]["votada"], b["depois"]["votada"], b["mudou"]), (False, True, False))
+        self.assertIn('href="Conselho.mp4#t=2.500"', html)
+        self.assertIn("mudou depois da interrupção. O registro não mostra por quê", html)
+        self.assertIn("Usar &lt;b&gt;dez&lt;/b&gt;", html)
+        self.assertNotIn("<b>dez", html)
+
+    def test_registro_antigo_ou_insuficiente(self):
+        r, html = self.medir(*fala(0, "chief", 1, "a"))
+        self.assertIsNone(r["interrupcoes"])
+        self.assertIn("não registrado", html)
+        r, html = self.medir(*fala(0, "chief", 1, "a", "<i>x"), *fala(2000, "<i>x", 2, "b"),
+                             dict(tipo="consulta", ms=3000, turno=3), metricas=dict(interrupcoes=2))
+        self.assertIsNone(r["interrupcoes"][0]["mudou"])
+        self.assertEqual(html.count("</b> não registrado"), 2)
+        self.assertIn("não basta para dizer", html)
+        self.assertIn("conta 2 e o registro mostra 1", html)
+        self.assertNotIn("<i>x", html)
+
+    def test_corte_sem_voz_em_seguida_nao_e_audivel(self):
+        r, html = self.medir(*fala(0, "chief", 1, "a", "produto"))
+        self.assertFalse(r["interrupcoes"][0]["audivel"])
+        self.assertNotIn("Conselho.mp4#t=", html)
+        self.assertIn("logo em seguida: 1", html)
 
 
 if __name__ == "__main__":
