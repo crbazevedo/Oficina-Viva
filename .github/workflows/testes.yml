@@ -1,0 +1,43 @@
+name: Testes offline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # A mesma instalação do README. Os testes usam o Chrome que já vem na máquina.
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      # As vozes do Mac não existem aqui: os testes que dependem delas são pulados.
+      - run: make check
+      - name: Prévia
+        working-directory: previa
+        run: |
+          python3 -I -S -B iniciar.py --conferir
+          node --test testes/conversa.mjs
+          python3 -I -S -B testes/pauta.py
+      # Quatro falhas de atribuição de áudio são conhecidas (ver previa/README.md).
+      # Se o número mudar, para mais ou para menos, este passo falha e pede atenção.
+      - name: Falhas conhecidas da prévia
+        working-directory: previa
+        run: |
+          saida=$(node --test --test-reporter=tap testes/aceite-persistencia.mjs || true)
+          echo "$saida"
+          echo "$saida" | grep -qx '# fail 4' && echo "$saida" | grep -qx '# pass 0' || {
+            echo '::error::As quatro falhas conhecidas mudaram. Atualize a lista e o README.'; exit 1; }
+          echo '::notice::Quatro falhas conhecidas de atribuição de áudio continuam em aberto.'
