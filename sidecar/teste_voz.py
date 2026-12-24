@@ -37,6 +37,26 @@ class Voz(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 voz.sintetizar("chief", "Qual é a decisão?")
 
+    def test_nome_curto_ou_longo_na_lista_do_mac(self):
+        self.addCleanup(voz._instaladas.cache_clear)
+        curtos = [v.split(" (")[0] for v in voz.VOZES.values()]
+        for sufixo in ("", " (Portuguese (Brazil))"):
+            for ausente in (None, *curtos):
+                # O macOS 27 repete linhas. Outro idioma ou variante não substitui a voz.
+                linhas = [n + sufixo + " pt_BR    # Olá." for n in curtos if n != ausente] * 2
+                linhas += [f"{ausente} (English (US)) en_US    # Hi.", f"{ausente} (Enhanced) pt_BR    # Olá."]
+                lista = subprocess.CompletedProcess([], 0, "\n".join(linhas).encode("utf8"))
+                voz._instaladas.cache_clear()
+                for autor, nome in zip(voz.VOZES, curtos):
+                    with self.subTest(sufixo=sufixo, ausente=ausente, autor=autor), \
+                            patch.object(voz.subprocess, "run", return_value=lista), \
+                            patch.object(voz, "_pcm", return_value=b"som"):
+                        if nome == ausente:
+                            with self.assertRaisesRegex(RuntimeError, "ausente"):
+                                voz.sintetizar(autor, "Oi.")
+                        else:
+                            self.assertEqual(voz.sintetizar(autor, "Oi."), b"som")
+
     def test_delimitadores_e_opcoes_nao_controlam_say(self):
         with patch.object(voz, "_instaladas", return_value=set(voz.VOZES.values())), \
                 patch.object(voz.subprocess, "run", side_effect=subprocess.TimeoutExpired([], 8)) as executar:

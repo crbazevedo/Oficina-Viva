@@ -17,6 +17,8 @@ PALAVRAS_B = ('bicicleta', 'garrafa', 'tesoura', 'tapete', 'barco', 'pipoca',
               'abacaxi', 'camisa', 'moeda', 'tijolo', 'boneca', 'machado')
 MINUTOS = {5:'cinco', 7:'sete', 8:'oito', 10:'dez', 12:'doze', 15:'quinze',
            18:'dezoito', 20:'vinte', 30:'trinta'}
+RITMOS = (190, 200)
+LIMITE = 12*24000
 # A duração fixa está no meio. O valor corrigido cruza o fixo e muda a margem.
 TRIOS = tuple((antes, fixo, depois)
               for antes, fixo, depois in itertools.permutations(MINUTOS, 3)
@@ -39,20 +41,31 @@ def _questao(a, b, trio, corrigida):
                 texto=texto, corrigida=corrigida, inicial=inicial)
 
 
-def _sintetizar(temp, texto):
-    """A voz local só produz o estímulo externo. Nenhuma resposta passa por aqui."""
+def _locucao(temp, texto, ritmo):
     aiff = temp / 'voz.aiff'
     wav = temp / 'pcm.wav'
-    subprocess.run(['/usr/bin/say', '-v', 'Luciana', '-r', '190', '-o', str(aiff), texto],
+    subprocess.run(['/usr/bin/say', '-v', 'Luciana', '-r', str(ritmo), '-o', str(aiff), texto],
                    check=True, timeout=10, capture_output=True)
     subprocess.run(['/usr/bin/afconvert', '-f', 'WAVE', '-d', 'LEI16@24000', '-c', '1',
                     str(aiff), str(wav)], check=True, timeout=10, capture_output=True)
     with wave.open(str(wav), 'rb') as som:
         n = som.getnframes()
         pcm = som.readframes(n)
-        if (som.getparams()[:3] != (1, 2, 24000) or not 24000 <= n <= 288000
+        if (som.getparams()[:3] != (1, 2, 24000) or n < 24000
                 or len(pcm) != 2*n or not any(pcm)):
-            raise ValueError('Locução inválida ou com duração acima de 12 segundos.')
+            raise ValueError('Locução inválida.')
+    return n, pcm
+
+
+def _sintetizar(temp, texto):
+    """A voz local só produz o estímulo externo. Nenhuma resposta passa por aqui."""
+    # Em 190, os enunciados mais longos chegam a 12,2 s. Reler inteiro, sem cortar.
+    for ritmo in RITMOS:
+        n, pcm = _locucao(temp, texto, ritmo)
+        if n <= LIMITE:
+            break
+    else:
+        raise ValueError('Locução com duração acima de 12 segundos.')
     # Remover chunks extras do afconvert, mantendo o sinal PCM.
     with wave.open(str(temp / 'desafio.wav'), 'wb') as saida:
         saida.setparams((1, 2, 24000, n, 'NONE', 'not compressed'))

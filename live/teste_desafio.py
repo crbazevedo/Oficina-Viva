@@ -11,6 +11,9 @@ import wave
 import desafio as d
 
 
+SO_NO_MAC = unittest.skipUnless(Path('/usr/bin/say').exists(), 'precisa das vozes do Mac')
+
+
 class TesteDesafio(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -75,6 +78,28 @@ class TesteDesafio(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             d.gerar(self.pasta)
 
+    def test_releitura_dentro_do_limite(self):
+        n = d.LIMITE
+        for duracoes, ritmos in (({190:n}, [190]), ({190:n+1, 200:n}, [190,200]),
+                                 ({190:n+1, 200:n+1}, [190,200])):
+            with self.subTest(duracoes=duracoes), patch.object(
+                    d, '_locucao', side_effect=lambda t,x,r:(duracoes[r],b'\1\0'*duracoes[r])) as ler:
+                if min(duracoes.values()) > n:
+                    with self.assertRaises(ValueError):
+                        d._sintetizar(self.pasta,'...')
+                else:
+                    self.assertEqual(d._sintetizar(self.pasta,'...'),12000)
+                    with wave.open(str(self.audio),'rb') as w:
+                        self.assertEqual(w.getnframes(),n)
+                self.assertEqual([c.args[2] for c in ler.call_args_list],ritmos)
+
+    @SO_NO_MAC
+    def test_enunciado_mais_longo_com_a_voz_real(self):
+        # O maior medido entre as palavras e os trios: 12,2 s em 190 e 11,7 s em 200.
+        texto = d._questao('sapato','bicicleta',(18,7,5),'verde')['texto']
+        self.assertLessEqual(d._sintetizar(self.pasta,texto),12000)
+
+    @SO_NO_MAC
     def test_locucao_real_local(self):
         pasta = self.pasta / 'ensaio'
         with patch.object(d.secrets, 'choice', side_effect=['montanha','bicicleta',(18,20,30),'verde']):
